@@ -1,6 +1,6 @@
 # MemStats
 
-A macOS menu bar app that shows who is using your memory: top users, apps and processes, plus pressure, swap and a short history.
+A lightweight macOS menu bar app that shows which users, apps and processes are using your RAM, plus memory pressure, swap and a short history, all in one popover.
 
 Website: [memstats.chungxon.dev](https://memstats.chungxon.dev/)
 
