@@ -91,8 +91,11 @@ Work in a temporary worktree outside the repo, for example
 2. `sitemap.xml`: set the `<lastmod>` of `/` to today (`YYYY-MM-DD`).
 3. Describe the user-visible changes from the CHANGELOG in the matching feature cards, and in the
    FAQ when users would ask about them. Do not add claims about other apps to the comparison
-   table unless checked against their public pages.
-4. Screenshots, only when the UI changed: dark appearance, fake data (users alice, bob and carol),
+   table unless checked against their public pages. When the CHANGELOG renames an app button or
+   menu item, update every page that names it (`privacy.html` lists the menu and Settings actions
+   that open the browser). Leave the site's own nav buttons alone.
+4. Screenshots, only when the UI changed, and only the ones showing changed text or layout
+   (`settings.webp` shows the Popover sections footer): dark appearance, fake data (users alice, bob and carol),
    one section cropped to 732 px wide, saved as WebP with `cwebp -q 85`. Give every `<img>` its
    real `width` and `height`, `loading="lazy"`, `decoding="async"` and a descriptive `alt`.
    To render the popover with fake data, add a temporary Swift Testing file to `MemStatsTests`
