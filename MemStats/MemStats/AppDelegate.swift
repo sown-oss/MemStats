@@ -446,7 +446,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     settings.target = self
 
     let supportUs = NSMenuItem(
-      title: AppLocalization.string("Sponsor MemStats…", language: language),
+      title: AppLocalization.string("Support Us…", language: language),
       action: #selector(openSupportUs),
       keyEquivalent: ""
     )

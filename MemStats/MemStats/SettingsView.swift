@@ -49,7 +49,7 @@ struct SettingsView: View {
       } header: {
         Text("Popover sections")
       } footer: {
-        Text("Pick sections, order and style. At least one stays on.")
+        Text("Choose which sections show, their order and style. At least one stays shown.")
           .font(.footnote)
           .foregroundStyle(.secondary)
       }
@@ -89,7 +89,7 @@ struct SettingsView: View {
         }
       } footer: {
         Text(
-          "With the popover closed, RAM updates at most every \(MemStatsAppState.SamplingKind.memory.idleMinimumInterval) s and top processes every \(MemStatsAppState.SamplingKind.process.idleMinimumInterval) s. Shorter intervals use more CPU, mostly for top processes."
+          "With the popover closed, RAM updates at most every \(MemStatsAppState.SamplingKind.memory.idleMinimumInterval) seconds and top processes at most every \(MemStatsAppState.SamplingKind.process.idleMinimumInterval) seconds. Shorter intervals use more CPU, mostly for top processes."
         )
         .font(.footnote)
         .foregroundStyle(.secondary)
@@ -155,9 +155,9 @@ struct SettingsView: View {
 
       Section {
         HStack {
-          Text("Sponsor")
+          Text("Support Us")
           Spacer()
-          Button("Sponsor MemStats…") {
+          Button("Sponsor this project") {
             openURL(AppLinks.sponsorURL)
           }
         }

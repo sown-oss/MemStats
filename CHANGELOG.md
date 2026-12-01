@@ -6,7 +6,8 @@ All notable changes to MemStats are documented here.
 
 ### Changed
 
-- Shorter text in Settings and the popover. Support Us is now Sponsor MemStats.
+- Shorter text in Settings and the popover.
+- Chinese (Simplified) names the Top sections as rankings (用户排行, 应用排行, 进程排行).
 
 ### Fixed
 

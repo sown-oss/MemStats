@@ -1376,6 +1376,52 @@
         }
       }
     },
+    "Choose which sections show, their order and style. At least one stays shown." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle, welche Bereiche erscheinen, ihre Reihenfolge und ihren Stil. Mindestens einer bleibt sichtbar."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige qué secciones se muestran, su orden y su estilo. Al menos una queda visible."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez les sections affichées, leur ordre et leur style. Au moins une reste affichée."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "表示するセクションと、その順序やスタイルを選びます。少なくとも1つは表示されたままです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "표시할 섹션과 순서, 스타일을 선택합니다. 최소 하나는 항상 표시됩니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chọn mục hiển thị, thứ tự và kiểu. Luôn giữ ít nhất một mục."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "选择要显示的分区及其顺序和样式。至少保留一个分区。"
+          }
+        }
+      }
+    },
     "Clear filter" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -3621,13 +3667,13 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Số mục trong Top ứng dụng"
+            "value" : "Số ứng dụng hiển thị"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "顶级应用数量"
+            "value" : "显示的应用数量"
           }
         }
       }
@@ -3669,13 +3715,13 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Số mục trong Top tiến trình"
+            "value" : "Số tiến trình hiển thị"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "顶级进程数量"
+            "value" : "显示的进程数量"
           }
         }
       }
@@ -4005,52 +4051,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在浏览器中打开 GitHub。错误报告会自动填入 App、Mac 和设置信息。"
-          }
-        }
-      }
-    },
-    "Pick sections, order and style. At least one stays on." : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bereiche, Reihenfolge und Stil wählen. Mindestens einer bleibt an."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elige secciones, orden y estilo. Al menos una queda visible."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choisissez les sections, l’ordre et le style. Au moins une reste affichée."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "セクション、順序、スタイルを選択します。少なくとも1つは表示されます。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "섹션, 순서, 스타일을 선택합니다. 최소 하나는 켜져 있습니다."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chọn mục, thứ tự và kiểu. Luôn giữ ít nhất một mục."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "选择分区、顺序和样式。至少保留一个。"
           }
         }
       }
@@ -5327,94 +5327,141 @@
         }
       }
     },
-    "Sponsor" : {
+    "Sponsor this project" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sponsoring"
+            "value" : "Dieses Projekt sponsern"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Patrocinio"
+            "value" : "Patrocinar este proyecto"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Soutien"
+            "value" : "Soutenir ce projet"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "支援"
+            "value" : "このプロジェクトを支援"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "후원"
+            "value" : "이 프로젝트 후원"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ủng hộ"
+            "value" : "Tài trợ dự án này"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "赞助"
+            "value" : "赞助此项目"
           }
         }
       }
     },
-    "Sponsor MemStats…" : {
+    "Support Us" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MemStats sponsern…"
+            "value" : "Unterstützen"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Patrocinar MemStats…"
+            "value" : "Apóyanos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Soutenir MemStats…"
+            "value" : "Nous soutenir"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MemStatsを支援…"
+            "value" : "応援する"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MemStats 후원…"
+            "value" : "후원하기"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ủng hộ MemStats…"
+            "value" : "Ủng hộ chúng tôi"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "赞助 MemStats…"
+            "value" : "支持我们"
+          }
+        }
+      }
+    },
+    "Support Us…" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unterstützen …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apóyanos…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nous soutenir…"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "応援する…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "후원하기…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ủng hộ chúng tôi…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "支持我们…"
           }
         }
       }
@@ -5837,7 +5884,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "顶级应用"
+            "value" : "应用排行"
           }
         }
       }
@@ -5930,7 +5977,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "顶级进程"
+            "value" : "进程排行"
           }
         }
       }
@@ -6024,7 +6071,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "顶级用户"
+            "value" : "用户排行"
           }
         }
       }
@@ -6208,13 +6255,13 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khoảng cập nhật Top tiến trình"
+            "value" : "Khoảng thời gian cập nhật tiến trình"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "顶级进程更新间隔"
+            "value" : "进程排行更新间隔"
           }
         }
       }
@@ -6595,48 +6642,48 @@
         }
       }
     },
-    "With the popover closed, RAM updates at most every %lld s and top processes every %lld s. Shorter intervals use more CPU, mostly for top processes." : {
+    "With the popover closed, RAM updates at most every %lld seconds and top processes at most every %lld seconds. Shorter intervals use more CPU, mostly for top processes." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bei geschlossenem Popover wird der RAM höchstens alle %1$lld s und die Top-Prozesse alle %2$lld s aktualisiert. Kürzere Intervalle verbrauchen mehr CPU, vor allem für Top-Prozesse."
+            "value" : "Bei geschlossenem Popover wird der RAM höchstens alle %1$lld Sekunden und die Top-Prozesse höchstens alle %2$lld Sekunden aktualisiert. Kürzere Intervalle verbrauchen mehr CPU, vor allem für Top-Prozesse."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Con el popover cerrado, la RAM se actualiza como máximo cada %1$lld s y los procesos principales cada %2$lld s. Los intervalos cortos usan más CPU, sobre todo por los procesos principales."
+            "value" : "Con el popover cerrado, la RAM se actualiza como máximo cada %1$lld segundos y los procesos principales como máximo cada %2$lld segundos. Los intervalos cortos usan más CPU, sobre todo por los procesos principales."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fenêtre contextuelle fermée, la RAM est mise à jour au plus toutes les %1$lld s et les processus principaux toutes les %2$lld s. Des intervalles courts utilisent plus de CPU, surtout pour les processus principaux."
+            "value" : "Fenêtre contextuelle fermée, la RAM est mise à jour au plus toutes les %1$lld secondes et les processus principaux au plus toutes les %2$lld secondes. Des intervalles courts utilisent plus de CPU, surtout pour les processus principaux."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ポップオーバーを閉じている間、RAMは最大%1$lld秒ごと、上位プロセスは%2$lld秒ごとに更新されます。間隔が短いほどCPUを多く使います（主に上位プロセス）。"
+            "value" : "ポップオーバーを閉じている間、RAMは最短%1$lld秒、上位プロセスは最短%2$lld秒の間隔で更新されます。間隔が短いほどCPUを多く使います（主に上位プロセス）。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "팝오버가 닫혀 있으면 RAM은 최대 %1$lld초마다, 상위 프로세스는 %2$lld초마다 업데이트됩니다. 간격이 짧을수록 CPU를 더 사용하며, 주로 상위 프로세스 때문입니다."
+            "value" : "팝오버가 닫혀 있으면 RAM은 최소 %1$lld초, 상위 프로세스는 최소 %2$lld초 간격으로 업데이트됩니다. 간격이 짧을수록 CPU를 더 사용하며, 주로 상위 프로세스 때문입니다."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khi popover đóng, RAM cập nhật tối đa một lần mỗi %1$lld giây, Top tiến trình mỗi %2$lld giây. Khoảng ngắn hơn tốn CPU hơn, chủ yếu do Top tiến trình."
+            "value" : "Khi popover đóng, RAM cập nhật tối đa một lần mỗi %1$lld giây, Top tiến trình tối đa một lần mỗi %2$lld giây. Khoảng ngắn hơn tốn CPU hơn, chủ yếu do Top tiến trình."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "弹出窗口关闭时，RAM 最多每 %1$lld 秒更新一次，顶级进程每 %2$lld 秒更新一次。间隔越短，CPU 占用越多，主要来自顶级进程。"
+            "value" : "弹出窗口关闭时，RAM 最多每 %1$lld 秒更新一次，进程排行最多每 %2$lld 秒更新一次。间隔越短，CPU 占用越多，主要来自进程排行。"
           }
         }
       }
