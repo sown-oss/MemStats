@@ -18,14 +18,17 @@ struct DonutSectionView: View {
     GroupBox {
       VStack(alignment: .leading, spacing: 10) {
         if slices.isEmpty {
-          Text("Loading chart data…")
+          Text("Loading…")
             .font(.footnote)
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity, minHeight: 150, alignment: .center)
 
-          Text(memorySummary)
-            .font(.footnote)
-            .foregroundStyle(.secondary)
+          // Without stats the summary is "Loading…" too, so skip it instead of showing it twice.
+          if stats != nil {
+            Text(memorySummary)
+              .font(.footnote)
+              .foregroundStyle(.secondary)
+          }
         } else {
           ZStack {
             chart
@@ -180,7 +183,7 @@ struct DonutSectionView: View {
 
   private var memorySummary: String {
     guard let stats else {
-      return AppLocalization.string("Loading memory data…", language: language)
+      return AppLocalization.string("Loading…", language: language)
     }
     return AppLocalization.formatted(
       "Used %@ / %@",

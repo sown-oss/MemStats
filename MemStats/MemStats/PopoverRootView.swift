@@ -270,7 +270,7 @@ struct PopoverRootView: View {
         .font(.footnote)
 
         if memoryVM.history.isEmpty {
-          Text("Loading history data…")
+          Text("Loading…")
             .font(.footnote)
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity, minHeight: 120, alignment: .center)
@@ -919,7 +919,7 @@ struct PopoverRootView: View {
       return AppLocalization.string("The process is no longer running.", language: language)
     case .processChanged:
       return AppLocalization.string(
-        "The process changed since the last sample. Nothing was quit.", language: language)
+        "The process changed. Nothing was quit.", language: language)
     case .notOwned:
       return AppLocalization.string("You can only quit your own processes.", language: language)
     case .protected:

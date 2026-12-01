@@ -2,6 +2,16 @@
 
 All notable changes to MemStats are documented here.
 
+## [Unreleased]
+
+### Changed
+
+- Shorter text in Settings and the popover. Support Us is now Sponsor MemStats.
+
+### Fixed
+
+- The Open at Login tooltip now points to System Settings > General > Login Items.
+
 ## [1.3.1] - 13/11/2026
 
 Fixes a crash in four languages and MemStats' own memory growth on macOS 27, and adds a bug report form.

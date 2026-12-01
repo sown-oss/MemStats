@@ -413,7 +413,7 @@ maxSamples = min(600, ceil(600 / memoryInterval)) // 120 at the default 5s
 ### Signaling (`ProcessTerminator`)
 
 * The process is read with `sysctl(KERN_PROC_PID)` when Quit is chosen: real uid, start time and short name. It works for every user's processes without privileges
-* A process that started after the snapshot that showed it (the time before `top` ran) is a reused PID and is refused (`The process changed since the last sample. Nothing was quit.`)
+* A process that started after the snapshot that showed it (the time before `top` ran) is a reused PID and is refused (`The process changed. Nothing was quit.`)
 * Right before signaling, each process is read again: same start time, uid equal to `getuid()`, not protected
 * Regular GUI apps: `NSRunningApplication.terminate()` (Quit, same as the Dock) or `forceTerminate()` (Force Quit). Agents, helpers and other processes, or when the request cannot be sent: `kill` with SIGTERM (Quit) or SIGKILL (Force Quit), since agents often ignore the quit request
 * Quit on an app signals only its regular GUI processes when it has any, since its helpers exit with it and the app can still save its work. Otherwise, and always for Force Quit, every own process of the app is signaled
@@ -589,7 +589,7 @@ closes the popover. When the popup is open, ⌘, opens Settings directly and clo
 * Stored in `UserDefaults`, applied right away. A stored value outside the options falls back to the default.
 * `top` takes about 1.4s per run, so the process interval starts at 3s. Short intervals cost more CPU, mostly for the process timer.
 * Window: a self-managed `NSWindow` + `NSHostingController` (the app is an `LSUIElement` accessory, and opening a SwiftUI `Settings` scene from an `NSMenu` is not reliable). Opening it activates the app and brings the window to the front; reopening reuses the same window. ⌘Q and ⌘W close Settings only, without terminating the app. The popup handles the same shortcuts locally. The app is terminated from the context menu's Quit item, including its ⌘Q equivalent while the menu is open.
-* Layout: `Form` with `.formStyle(.grouped)` and `.menu` pickers, grouped by topic (theme and language, popover sections, glass, intervals, row counts, Open at Login + Show System Users, About, Support Us).
+* Layout: `Form` with `.formStyle(.grouped)` and `.menu` pickers, grouped by topic (theme and language, popover sections, glass, intervals, row counts, Open at Login + Show System Users, About, Sponsor). The context menu and Settings both use `Sponsor MemStats…` to open GitHub Sponsors.
 * Popover sections: one row per section with a checkbox (a long translated name truncates with "…" and shows in full on hover), a style picker in a fixed-width column (Top Users has none, so its slot stays empty to keep the move buttons aligned), then Move Up and Move Down. The picker is greyed out while its section is hidden. The last shown section's checkbox is disabled, so the popover is never empty. Reset to Default restores all sections in the default order; it keeps the chart styles.
 * About section: the app version and build, plus two buttons that only open the browser (the app makes no network request):
   * Check for Updates… opens `github.com/sown-oss/MemStats/releases/latest`. There is no version check; the user compares it with the version shown above.

@@ -420,7 +420,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
       )
       openAtLogin.state = .mixed
       openAtLogin.toolTip = AppLocalization.string(
-        "Approve in System Settings > Login Items, or click to cancel", language: language
+        "Approve in System Settings > General > Login Items, or click to cancel",
+        language: language
       )
     } else {
       openAtLogin.state = loginItemService.isEnabled ? .on : .off
@@ -445,7 +446,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     settings.target = self
 
     let supportUs = NSMenuItem(
-      title: AppLocalization.string("Support Us…", language: language),
+      title: AppLocalization.string("Sponsor MemStats…", language: language),
       action: #selector(openSupportUs),
       keyEquivalent: ""
     )

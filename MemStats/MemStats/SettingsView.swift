@@ -49,11 +49,9 @@ struct SettingsView: View {
       } header: {
         Text("Popover sections")
       } footer: {
-        Text(
-          "Choose which sections the popover shows, their order and their style. At least one stays shown."
-        )
-        .font(.footnote)
-        .foregroundStyle(.secondary)
+        Text("Pick sections, order and style. At least one stays on.")
+          .font(.footnote)
+          .foregroundStyle(.secondary)
       }
 
       Section {
@@ -73,11 +71,9 @@ struct SettingsView: View {
           .labelsHidden()
         }
       } footer: {
-        Text(
-          "Uses a translucent native material that reveals the desktop behind the window. Reduce Transparency in Accessibility keeps the solid background for readability."
-        )
-        .font(.footnote)
-        .foregroundStyle(.secondary)
+        Text("Shows the desktop behind the window. Off when Reduce Transparency is on.")
+          .font(.footnote)
+          .foregroundStyle(.secondary)
       }
 
       Section {
@@ -93,7 +89,7 @@ struct SettingsView: View {
         }
       } footer: {
         Text(
-          "While the popover is closed, RAM updates at most every \(MemStatsAppState.SamplingKind.memory.idleMinimumInterval) seconds and top processes at most every \(MemStatsAppState.SamplingKind.process.idleMinimumInterval) seconds. Short intervals use more CPU, mostly for top processes."
+          "With the popover closed, RAM updates at most every \(MemStatsAppState.SamplingKind.memory.idleMinimumInterval) s and processes every \(MemStatsAppState.SamplingKind.process.idleMinimumInterval) s. Shorter intervals use more CPU."
         )
         .font(.footnote)
         .foregroundStyle(.secondary)
@@ -119,7 +115,7 @@ struct SettingsView: View {
       } footer: {
         if loginItemService.requiresApproval {
           Text(
-            "Open at Login needs approval in System Settings > General > Login Items. Turn it off to cancel."
+            "Approve in System Settings > General > Login Items, or turn it off to cancel."
           )
           .font(.footnote)
           .foregroundStyle(.secondary)
@@ -151,26 +147,16 @@ struct SettingsView: View {
             openURL(bugReportURL)
           }
         }
-      } footer: {
-        Text(
-          "Check for Updates opens the latest release on GitHub. Report a Bug opens a new GitHub issue with your app and macOS versions filled in."
-        )
-        .font(.footnote)
-        .foregroundStyle(.secondary)
       }
 
       Section {
         HStack {
-          Text("Support Us")
+          Text("Sponsor")
           Spacer()
-          Button("Sponsor this project") {
+          Button("Sponsor MemStats…") {
             openURL(AppLinks.sponsorURL)
           }
         }
-      } footer: {
-        Text("Support MemStats development on GitHub Sponsors.")
-          .font(.footnote)
-          .foregroundStyle(.secondary)
       }
     }
     .formStyle(.grouped)
