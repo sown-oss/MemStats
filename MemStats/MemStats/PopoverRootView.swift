@@ -919,7 +919,7 @@ struct PopoverRootView: View {
       return AppLocalization.string("The process is no longer running.", language: language)
     case .processChanged:
       return AppLocalization.string(
-        "The process changed. Nothing was quit.", language: language)
+        "The list was out of date. Nothing was quit.", language: language)
     case .notOwned:
       return AppLocalization.string("You can only quit your own processes.", language: language)
     case .protected:

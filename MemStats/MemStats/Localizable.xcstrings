@@ -953,95 +953,95 @@
         }
       }
     },
-    "Approve in System Settings > General > Login Items, or click to cancel" : {
+    "Approve in System Settings > General > Login Items & Extensions, or click to cancel" : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In Systemeinstellungen > Allgemein > Anmeldeobjekte genehmigen oder zum Abbrechen klicken"
+            "value" : "In Systemeinstellungen > Allgemein > Anmeldeobjekte & Erweiterungen genehmigen oder zum Abbrechen klicken"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aprueba en Ajustes del Sistema > General > Ítems de inicio o haz clic para cancelar"
+            "value" : "Aprueba en Ajustes del Sistema > General > Ítems de inicio y extensiones o haz clic para cancelar"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Autorisez dans Réglages Système > Général > Éléments d’ouverture, ou cliquez pour annuler"
+            "value" : "Autorisez dans Réglages Système > Général > Ouverture et extensions, ou cliquez pour annuler"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "システム設定 > 一般 > ログイン項目で承認するか、クリックしてキャンセル"
+            "value" : "システム設定 > 一般 > ログイン項目と機能拡張で承認するか、クリックしてキャンセル"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "시스템 설정 > 일반 > 로그인 항목에서 승인하거나 클릭하여 취소"
+            "value" : "시스템 설정 > 일반 > 로그인 항목 및 확장 프로그램에서 승인하거나 클릭하여 취소"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Phê duyệt trong Cài đặt hệ thống > Cài đặt chung > Mục đăng nhập hoặc bấm để hủy"
+            "value" : "Phê duyệt trong Cài đặt hệ thống > Cài đặt chung > Mục đăng nhập & Phần mở rộng hoặc bấm để hủy"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在系统设置 > 通用 > 登录项中批准，或点按以取消"
+            "value" : "在系统设置 > 通用 > 登录项与扩展中批准，或点按以取消"
           }
         }
       }
     },
-    "Approve in System Settings > General > Login Items, or turn it off to cancel." : {
+    "Approve in System Settings > General > Login Items & Extensions, or turn it off to cancel." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In Systemeinstellungen > Allgemein > Anmeldeobjekte genehmigen oder zum Abbrechen deaktivieren."
+            "value" : "In Systemeinstellungen > Allgemein > Anmeldeobjekte & Erweiterungen genehmigen oder zum Abbrechen deaktivieren."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aprueba en Ajustes del Sistema > General > Ítems de inicio o desactívalo para cancelar."
+            "value" : "Aprueba en Ajustes del Sistema > General > Ítems de inicio y extensiones o desactívalo para cancelar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Autorisez dans Réglages Système > Général > Éléments d’ouverture, ou désactivez pour annuler."
+            "value" : "Autorisez dans Réglages Système > Général > Ouverture et extensions, ou désactivez pour annuler."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "システム設定 > 一般 > ログイン項目で承認するか、オフにしてキャンセルします。"
+            "value" : "システム設定 > 一般 > ログイン項目と機能拡張で承認するか、オフにしてキャンセルします。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "시스템 설정 > 일반 > 로그인 항목에서 승인하거나 끄면 취소됩니다."
+            "value" : "시스템 설정 > 일반 > 로그인 항목 및 확장 프로그램에서 승인하거나 끄면 취소됩니다."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Phê duyệt trong Cài đặt hệ thống > Cài đặt chung > Mục đăng nhập, hoặc tắt để hủy."
+            "value" : "Phê duyệt trong Cài đặt hệ thống > Cài đặt chung > Mục đăng nhập & Phần mở rộng, hoặc tắt để hủy."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在系统设置 > 通用 > 登录项中批准，或关闭以取消。"
+            "value" : "在系统设置 > 通用 > 登录项与扩展中批准，或关闭以取消。"
           }
         }
       }
@@ -2734,49 +2734,49 @@
         }
       }
     },
-    "macOS needs your approval. Turn on MemStats in System Settings > General > Login Items." : {
+    "macOS needs your approval. Turn on MemStats in System Settings > General > Login Items & Extensions." : {
       "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS benötigt deine Genehmigung. Aktiviere MemStats in Systemeinstellungen > Allgemein > Anmeldeobjekte."
+            "value" : "macOS benötigt deine Genehmigung. Aktiviere MemStats in Systemeinstellungen > Allgemein > Anmeldeobjekte & Erweiterungen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS necesita tu aprobación. Activa MemStats en Ajustes del Sistema > General > Ítems de inicio."
+            "value" : "macOS necesita tu aprobación. Activa MemStats en Ajustes del Sistema > General > Ítems de inicio y extensiones."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS a besoin de votre autorisation. Activez MemStats dans Réglages Système > Général > Éléments d’ouverture."
+            "value" : "macOS a besoin de votre autorisation. Activez MemStats dans Réglages Système > Général > Ouverture et extensions."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOSの承認が必要です。システム設定 > 一般 > ログイン項目でMemStatsをオンにしてください。"
+            "value" : "macOSの承認が必要です。システム設定 > 一般 > ログイン項目と機能拡張でMemStatsをオンにしてください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS의 승인이 필요합니다. 시스템 설정 > 일반 > 로그인 항목에서 MemStats를 켜십시오."
+            "value" : "macOS의 승인이 필요합니다. 시스템 설정 > 일반 > 로그인 항목 및 확장 프로그램에서 MemStats를 켜십시오."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS cần bạn phê duyệt. Bật MemStats trong Cài đặt hệ thống > Cài đặt chung > Mục đăng nhập."
+            "value" : "macOS cần bạn phê duyệt. Bật MemStats trong Cài đặt hệ thống > Cài đặt chung > Mục đăng nhập & Phần mở rộng."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS 需要你的批准。请在系统设置 > 通用 > 登录项中打开 MemStats。"
+            "value" : "macOS 需要你的批准。请在系统设置 > 通用 > 登录项与扩展中打开 MemStats。"
           }
         }
       }
@@ -3621,7 +3621,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Số ứng dụng hàng đầu"
+            "value" : "Số mục trong Top ứng dụng"
           }
         },
         "zh-Hans" : {
@@ -3669,7 +3669,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Số tiến trình hàng đầu"
+            "value" : "Số mục trong Top tiến trình"
           }
         },
         "zh-Hans" : {
@@ -3959,6 +3959,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打开系统设置"
+          }
+        }
+      }
+    },
+    "Opens GitHub in your browser. Bug reports fill in app, Mac and settings details." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet GitHub im Browser. Fehlerberichte enthalten schon App-, Mac- und Einstellungsdetails."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre GitHub en el navegador. Los informes de errores incluyen datos de la app, el Mac y los ajustes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre GitHub dans votre navigateur. Les rapports de bug incluent les détails de l’app, du Mac et des réglages."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ブラウザでGitHubを開きます。バグ報告にはアプリ、Mac、設定の情報が自動で入ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "브라우저에서 GitHub을 엽니다. 버그 보고에는 앱, Mac, 설정 정보가 자동으로 채워집니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở GitHub trên trình duyệt. Báo lỗi tự điền thông tin app, máy Mac và cài đặt."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在浏览器中打开 GitHub。错误报告会自动填入 App、Mac 和设置信息。"
           }
         }
       }
@@ -5235,48 +5281,48 @@
         }
       }
     },
-    "Shows the desktop behind the window. Off when Reduce Transparency is on." : {
+    "Shows the desktop behind the window. Ignored when Reduce Transparency is on." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeigt den Schreibtisch hinter dem Fenster. Aus, wenn „Transparenz reduzieren“ aktiv ist."
+            "value" : "Zeigt den Schreibtisch hinter dem Fenster. Wird bei „Transparenz reduzieren“ ignoriert."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Muestra el escritorio detrás de la ventana. Se desactiva con Reducir transparencia."
+            "value" : "Muestra el escritorio detrás de la ventana. No se aplica con Reducir transparencia."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Affiche le bureau derrière la fenêtre. Désactivé avec Réduire la transparence."
+            "value" : "Affiche le bureau derrière la fenêtre. Sans effet avec Réduire la transparence."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ウインドウの背後のデスクトップを表示します。「透明度を下げる」がオンのときはオフです。"
+            "value" : "ウインドウの背後のデスクトップを表示します。「透明度を下げる」がオンのときは適用されません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "윈도우 뒤의 데스크탑을 보여줍니다. 투명도 감소를 켜면 꺼집니다."
+            "value" : "윈도우 뒤의 데스크탑을 보여줍니다. 투명도 감소를 켜면 적용되지 않습니다."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hiện màn hình nền phía sau cửa sổ. Tắt khi bật Giảm độ trong suốt."
+            "value" : "Hiện màn hình nền phía sau cửa sổ. Không áp dụng khi bật Giảm độ trong suốt."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "显示窗口后面的桌面。开启“降低透明度”时关闭。"
+            "value" : "显示窗口后面的桌面。开启“降低透明度”时不生效。"
           }
         }
       }
@@ -5514,49 +5560,49 @@
         }
       }
     },
-    "The process changed. Nothing was quit." : {
+    "The list was out of date. Nothing was quit." : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Prozess hat sich geändert. Es wurde nichts beendet."
+            "value" : "Die Liste war veraltet. Es wurde nichts beendet."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El proceso cambió. No se cerró nada."
+            "value" : "La lista estaba desactualizada. No se cerró nada."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le processus a changé. Rien n’a été quitté."
+            "value" : "La liste n’était plus à jour. Rien n’a été quitté."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "プロセスが変わりました。何も終了していません。"
+            "value" : "リストが古くなっていました。何も終了していません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "프로세스가 바뀌었습니다. 아무것도 종료하지 않았습니다."
+            "value" : "목록이 최신 상태가 아니었습니다. 아무것도 종료하지 않았습니다."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tiến trình đã thay đổi. Chưa thoát gì cả."
+            "value" : "Danh sách đã cũ. Chưa thoát gì cả."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "进程已变化。未退出任何进程。"
+            "value" : "列表已过期。未退出任何进程。"
           }
         }
       }
@@ -6162,7 +6208,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khoảng thời gian cập nhật tiến trình hàng đầu"
+            "value" : "Khoảng cập nhật Top tiến trình"
           }
         },
         "zh-Hans" : {
@@ -6549,48 +6595,48 @@
         }
       }
     },
-    "With the popover closed, RAM updates at most every %lld s and processes every %lld s. Shorter intervals use more CPU." : {
+    "With the popover closed, RAM updates at most every %lld s and top processes every %lld s. Shorter intervals use more CPU, mostly for top processes." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bei geschlossenem Popover wird der RAM höchstens alle %1$lld s und Prozesse alle %2$lld s aktualisiert. Kürzere Intervalle verbrauchen mehr CPU."
+            "value" : "Bei geschlossenem Popover wird der RAM höchstens alle %1$lld s und die Top-Prozesse alle %2$lld s aktualisiert. Kürzere Intervalle verbrauchen mehr CPU, vor allem für Top-Prozesse."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Con el popover cerrado, la RAM se actualiza como máximo cada %1$lld s y los procesos cada %2$lld s. Los intervalos cortos usan más CPU."
+            "value" : "Con el popover cerrado, la RAM se actualiza como máximo cada %1$lld s y los procesos principales cada %2$lld s. Los intervalos cortos usan más CPU, sobre todo por los procesos principales."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fenêtre contextuelle fermée, la RAM est mise à jour au plus toutes les %1$lld s et les processus toutes les %2$lld s. Des intervalles courts utilisent plus de CPU."
+            "value" : "Fenêtre contextuelle fermée, la RAM est mise à jour au plus toutes les %1$lld s et les processus principaux toutes les %2$lld s. Des intervalles courts utilisent plus de CPU, surtout pour les processus principaux."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ポップオーバーを閉じている間、RAMは最大%1$lld秒ごと、プロセスは%2$lld秒ごとに更新されます。間隔が短いほどCPUを多く使います。"
+            "value" : "ポップオーバーを閉じている間、RAMは最大%1$lld秒ごと、上位プロセスは%2$lld秒ごとに更新されます。間隔が短いほどCPUを多く使います（主に上位プロセス）。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "팝오버가 닫혀 있으면 RAM은 최대 %1$lld초마다, 프로세스는 %2$lld초마다 업데이트됩니다. 간격이 짧을수록 CPU를 더 사용합니다."
+            "value" : "팝오버가 닫혀 있으면 RAM은 최대 %1$lld초마다, 상위 프로세스는 %2$lld초마다 업데이트됩니다. 간격이 짧을수록 CPU를 더 사용하며, 주로 상위 프로세스 때문입니다."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khi popover đóng, RAM cập nhật tối đa một lần mỗi %1$lld giây, tiến trình mỗi %2$lld giây. Khoảng ngắn hơn tốn CPU hơn."
+            "value" : "Khi popover đóng, RAM cập nhật tối đa một lần mỗi %1$lld giây, Top tiến trình mỗi %2$lld giây. Khoảng ngắn hơn tốn CPU hơn, chủ yếu do Top tiến trình."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "弹出窗口关闭时，RAM 最多每 %1$lld 秒更新一次，进程每 %2$lld 秒更新一次。间隔越短，CPU 占用越多。"
+            "value" : "弹出窗口关闭时，RAM 最多每 %1$lld 秒更新一次，顶级进程每 %2$lld 秒更新一次。间隔越短，CPU 占用越多，主要来自顶级进程。"
           }
         }
       }
