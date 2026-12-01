@@ -420,7 +420,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
       )
       openAtLogin.state = .mixed
       openAtLogin.toolTip = AppLocalization.string(
-        "Approve in System Settings > General > Login Items, or click to cancel",
+        "Approve in System Settings > General > Login Items & Extensions, or click to cancel",
         language: language
       )
     } else {
@@ -600,7 +600,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
       "Allow MemStats to open at login", language: language
     )
     alert.informativeText = AppLocalization.string(
-      "macOS needs your approval. Turn on MemStats in System Settings > General > Login Items.",
+      "macOS needs your approval. Turn on MemStats in System Settings > General > Login Items & Extensions.",
       language: language
     )
     alert.addButton(withTitle: AppLocalization.string("Open System Settings", language: language))

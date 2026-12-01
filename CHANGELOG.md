@@ -10,7 +10,7 @@ All notable changes to MemStats are documented here.
 
 ### Fixed
 
-- The Open at Login tooltip now points to System Settings > General > Login Items.
+- Open at Login now points to System Settings > General > Login Items & Extensions, the pane name since macOS 15.
 
 ## [1.3.1] - 13/11/2026
 

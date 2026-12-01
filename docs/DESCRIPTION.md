@@ -105,7 +105,7 @@ All inside **one popup window**.
 
   * `UserDefaults`
 * The checkmark always reflects `SMAppService.mainApp.status` (re-read after each change and each time the menu opens)
-* If macOS needs approval (`.requiresApproval`), show an alert that opens System Settings > Login Items
+* If macOS needs approval (`.requiresApproval`), show an alert that opens System Settings > General > Login Items & Extensions
 * While approval is pending, the menu item reads `Open at Login (needs approval)` with a mixed checkmark, and the Settings toggle shows on with a note; clicking again unregisters, so a pending request can be cancelled
 * `Show System Users`: see §14.5
 * `Settings…`: opens the Settings window (§15)
@@ -413,7 +413,7 @@ maxSamples = min(600, ceil(600 / memoryInterval)) // 120 at the default 5s
 ### Signaling (`ProcessTerminator`)
 
 * The process is read with `sysctl(KERN_PROC_PID)` when Quit is chosen: real uid, start time and short name. It works for every user's processes without privileges
-* A process that started after the snapshot that showed it (the time before `top` ran) is a reused PID and is refused (`The process changed. Nothing was quit.`)
+* A process that started after the snapshot that showed it (the time before `top` ran) is a reused PID and is refused (`The list was out of date. Nothing was quit.`)
 * Right before signaling, each process is read again: same start time, uid equal to `getuid()`, not protected
 * Regular GUI apps: `NSRunningApplication.terminate()` (Quit, same as the Dock) or `forceTerminate()` (Force Quit). Agents, helpers and other processes, or when the request cannot be sent: `kill` with SIGTERM (Quit) or SIGKILL (Force Quit), since agents often ignore the quit request
 * Quit on an app signals only its regular GUI processes when it has any, since its helpers exit with it and the app can still save its work. Otherwise, and always for Force Quit, every own process of the app is signaled

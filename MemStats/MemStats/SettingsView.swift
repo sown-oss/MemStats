@@ -71,7 +71,7 @@ struct SettingsView: View {
           .labelsHidden()
         }
       } footer: {
-        Text("Shows the desktop behind the window. Off when Reduce Transparency is on.")
+        Text("Shows the desktop behind the window. Ignored when Reduce Transparency is on.")
           .font(.footnote)
           .foregroundStyle(.secondary)
       }
@@ -89,7 +89,7 @@ struct SettingsView: View {
         }
       } footer: {
         Text(
-          "With the popover closed, RAM updates at most every \(MemStatsAppState.SamplingKind.memory.idleMinimumInterval) s and processes every \(MemStatsAppState.SamplingKind.process.idleMinimumInterval) s. Shorter intervals use more CPU."
+          "With the popover closed, RAM updates at most every \(MemStatsAppState.SamplingKind.memory.idleMinimumInterval) s and top processes every \(MemStatsAppState.SamplingKind.process.idleMinimumInterval) s. Shorter intervals use more CPU, mostly for top processes."
         )
         .font(.footnote)
         .foregroundStyle(.secondary)
@@ -115,7 +115,7 @@ struct SettingsView: View {
       } footer: {
         if loginItemService.requiresApproval {
           Text(
-            "Approve in System Settings > General > Login Items, or turn it off to cancel."
+            "Approve in System Settings > General > Login Items & Extensions, or turn it off to cancel."
           )
           .font(.footnote)
           .foregroundStyle(.secondary)
@@ -147,6 +147,10 @@ struct SettingsView: View {
             openURL(bugReportURL)
           }
         }
+      } footer: {
+        Text("Opens GitHub in your browser. Bug reports fill in app, Mac and settings details.")
+          .font(.footnote)
+          .foregroundStyle(.secondary)
       }
 
       Section {
