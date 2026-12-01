@@ -148,7 +148,7 @@ struct SettingsView: View {
           }
         }
       } footer: {
-        Text("Opens GitHub in your browser. Bug reports fill in app, Mac and settings details.")
+        Text("Opens GitHub in your browser. Report a Bug fills in app, Mac and settings details.")
           .font(.footnote)
           .foregroundStyle(.secondary)
       }

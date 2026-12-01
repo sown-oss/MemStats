@@ -4009,7 +4009,7 @@
         }
       }
     },
-    "Opens GitHub in your browser. Bug reports fill in app, Mac and settings details." : {
+    "Opens GitHub in your browser. Report a Bug fills in app, Mac and settings details." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
