@@ -1,6 +1,6 @@
 # MemStats
 
-A lightweight macOS menu bar app focused on memory monitoring for multiple users: top users donut, top apps, top processes, memory pressure, swap and a short bounded history, all in one popover.
+A macOS menu bar app that shows who is using your memory: top users, apps and processes, plus pressure, swap and a short history.
 
 Website: [memstats.chungxon.dev](https://memstats.chungxon.dev/)
 
