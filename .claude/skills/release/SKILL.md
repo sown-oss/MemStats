@@ -82,9 +82,10 @@ and compare its SHA-256 with the notes.
 
 ## 4. Update the landing page
 
-The site (https://memstats.chungxon.dev/) is the `page` branch, deployed by Cloudflare Pages.
-Work in a temporary worktree outside the repo, for example
-`git worktree add <scratch>/page origin/page -B page`.
+The site (https://memstats.chungxon.dev/) is the `site/` folder of `main`, deployed by Cloudflare
+Workers Builds (Worker `memstats-site`) on each push to `main` that changes `site/`. Every path
+below is in `site/`. (Until 2026-12-03 the site was the `page` branch; that branch is kept but no
+longer deployed.)
 
 1. `index.html`: set `"softwareVersion"` in the JSON-LD and the `Version x.y.z.` note under the
    download buttons.
@@ -103,12 +104,11 @@ Work in a temporary worktree outside the repo, for example
    process provider that never returns, so no real `top` output reaches the image. Capture the
    window with `screencapture -l <windowNumber>`, then delete the file before committing.
 5. Commit as `docs(site): update for v<x.y.z>` with a body listing what changed, and push
-   `page`.
-6. Verify the deploy, not just the live page: the Cloudflare Pages check-run on the pushed commit
-   (`gh api repos/sown-oss/MemStats/commits/<sha>/check-runs`) must succeed, then the live
-   page must show the new version (`curl -s https://memstats.chungxon.dev/ | rg 'Version x.y.z'`).
-7. Remove the worktree with `git worktree remove <path>` and `git worktree prune`, never with
-   `--force`. Keep the `page` branch.
+   `main`.
+6. Verify the deploy, not just the live page: the `Workers Builds: memstats-site` check-run on the
+   pushed commit (`gh api repos/sown-oss/MemStats/commits/<sha>/check-runs`) must succeed, then
+   the live page must show the new version
+   (`curl -s https://memstats.chungxon.dev/ | rg 'Version x.y.z'`).
 
 ## 5. Report
 

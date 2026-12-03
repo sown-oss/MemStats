@@ -1,14 +1,14 @@
 #!/bin/bash
-# Puts the square promo video on the landing page (the `page` branch, see README.md):
-#   assets/demo.mp4          out/memstats-square.mp4 for the web: H.264 crf 26, +faststart
-#   assets/demo.webm         the same in VP9, the page's first source
-#   assets/demo-poster.webp  its poster: Top Users filtered by bob
+# Puts the square promo video on the landing page (site/ in the repo root, see README.md):
+#   site/assets/demo.mp4          out/memstats-square.mp4 for the web: H.264 crf 26, +faststart
+#   site/assets/demo.webm         the same in VP9, the page's first source
+#   site/assets/demo-poster.webp  its poster: Top Users filtered by bob
 # The square file fits the hero column and stays readable on a phone.
 # Run node render.mjs --only square first. Run from anywhere:
-#   bash docs/promo/site.sh <checkout of the page branch>
+#   bash docs/promo/site.sh
 set -euo pipefail
-PAGE=$(cd "${1:?usage: site.sh <checkout of the page branch>}" && pwd)
 cd "$(dirname "$0")"
+PAGE=$(cd ../../site && pwd)
 
 SRC=out/memstats-square.mp4
 POSTER_AT=11.0 # seconds: the Users scene with bob's slice picked

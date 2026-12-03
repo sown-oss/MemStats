@@ -33,22 +33,21 @@ bash gif.sh ../../assets/output.gif     # the repo README GIF: first 12 s of the
 
 ## On the site
 
-The hero of the landing page (the `page` branch) plays the square video: it fits the hero column
-and stays readable on a phone.
+The hero of the landing page (`site/` in the repo root) plays the square video: it fits the hero
+column and stays readable on a phone.
 
 ```sh
 node render.mjs --only square
-git worktree add <scratch>/page page    # outside the repo
-bash site.sh <scratch>/page
+bash site.sh
 ```
 
-`site.sh` writes `assets/demo.mp4` (H.264 `crf 26`, `+faststart`, about 0.9 MB), `assets/demo.webm`
-(VP9, about 0.7 MB), both 720x720, and `assets/demo-poster.webp` (Top Users filtered by bob, at 11 s).
-Commit those three files on `page`.
+`site.sh` writes `site/assets/demo.mp4` (H.264 `crf 26`, `+faststart`, about 0.9 MB),
+`site/assets/demo.webm` (VP9, about 0.7 MB), both 720x720, and `site/assets/demo-poster.webp`
+(Top Users filtered by bob, at 11 s). Commit those three files; a push to `main` deploys the site.
 
 ## How it is built
 
-The UI is drawn again in React from the app's screenshots (the `page` branch, `assets/`), at the
+The UI is drawn again in React from the app's screenshots (`site/assets/`), at the
 popover's own size in points, then scaled up, so it stays sharp at any size. The numbers are made up:
 a 16 GB Mac shared by alice, bob and guest. App icons are stand-in letters, not the apps' real icons.
 
