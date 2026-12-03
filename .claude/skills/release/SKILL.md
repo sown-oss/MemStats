@@ -1,6 +1,6 @@
 ---
 name: release
-description: Release a new MemStats version end to end. Bumps the version, dates the CHANGELOG, runs the checks, builds the zip and tag with scripts/release.sh, publishes the GitHub Release, and updates the landing page on the `page` branch. Use when the user asks to release, ship or publish a version (for example "release 1.3.0").
+description: Release a new MemStats version end to end. Bumps the version, dates the CHANGELOG, runs the checks, builds the zip and tag with scripts/release.sh, publishes the GitHub Release, and updates the landing page in `site/`. Use when the user asks to release, ship or publish a version (for example "release 1.3.0").
 argument-hint: "<x.y.z>"
 ---
 
@@ -84,8 +84,8 @@ and compare its SHA-256 with the notes.
 
 The site (https://memstats.chungxon.dev/) is the `site/` folder of `main`, deployed by Cloudflare
 Workers Builds (Worker `memstats-site`) on each push to `main` that changes `site/`. Every path
-below is in `site/`. (Until 2026-12-03 the site was the `page` branch; that branch is kept but no
-longer deployed.)
+below is in `site/`. (Until 2026-12-03 the site was the `page` branch. That branch is deleted;
+its history is in `main` under `site/`.)
 
 1. `index.html`: set `"softwareVersion"` in the JSON-LD and the `Version x.y.z.` note under the
    download buttons.
