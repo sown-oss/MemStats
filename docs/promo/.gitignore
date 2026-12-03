@@ -1,0 +1,3 @@
+node_modules/
+# Renders are not committed: they are made again from the code (README.md).
+out/
