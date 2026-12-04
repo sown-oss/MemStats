@@ -10,11 +10,15 @@
 <link rel="icon" href="/assets/icon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script>
+// Only light and dark: a first visit takes the system theme and saves it.
 (function () {
-  try {
-    var saved = localStorage.getItem('theme');
-    if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
-  } catch (e) {}
+  var saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  if (saved !== 'light' && saved !== 'dark') {
+    saved = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    try { localStorage.setItem('theme', saved); } catch (e) {}
+  }
+  document.documentElement.dataset.theme = saved;
 })();
 </script>
 <style>

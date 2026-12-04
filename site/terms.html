@@ -17,11 +17,15 @@
 <link rel="icon" href="/assets/icon.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script>
+// Only light and dark: a first visit takes the system theme and saves it.
 (function () {
-  try {
-    var saved = localStorage.getItem('theme');
-    if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
-  } catch (e) {}
+  var saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  if (saved !== 'light' && saved !== 'dark') {
+    saved = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    try { localStorage.setItem('theme', saved); } catch (e) {}
+  }
+  document.documentElement.dataset.theme = saved;
 })();
 </script>
 <style>
@@ -79,7 +83,7 @@ nav { display: flex; align-items: center; justify-content: space-between; paddin
 .theme-btn:hover { filter: brightness(0.96); }
 .theme-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .theme-btn svg { width: 18px; height: 18px; display: none; }
-.theme-btn[data-mode="auto"] .i-auto, .theme-btn[data-mode="light"] .i-light, .theme-btn[data-mode="dark"] .i-dark { display: block; }
+:root:not([data-theme="dark"]) .theme-btn .i-light, :root[data-theme="dark"] .theme-btn .i-dark { display: block; }
 .links a { text-decoration: none; white-space: nowrap; }
 .links a:hover { color: var(--text); }
 @media (max-width: 560px) { .links .opt { display: none; } }
@@ -210,8 +214,7 @@ main a:hover { color: var(--text); }
       <a class="opt" href="/#faq">FAQ</a>
       <a href="https://github.com/sown-oss/MemStats">GitHub</a>
       <a class="opt-sm" href="https://github.com/sown-oss/MemStats" rel="noopener">Support us</a>
-      <button class="theme-btn" type="button" id="theme-btn" data-mode="auto" aria-label="Theme: match system. Switch to light" title="Theme: match system">
-        <svg class="i-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>
+      <button class="theme-btn" type="button" id="theme-btn" aria-label="Switch theme">
         <svg class="i-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         <svg class="i-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
       </button>
@@ -263,24 +266,18 @@ main a:hover { color: var(--text); }
   var btn = document.getElementById('theme-btn');
   var metas = document.querySelectorAll('meta[name="theme-color"]');
   var colors = { light: '#f6f5f1', dark: '#121212' };
-  var labels = { auto: 'Theme: match system', light: 'Theme: light', dark: 'Theme: dark' };
-  var next = { auto: 'light', light: 'dark', dark: 'auto' };
+  var labels = { light: 'Theme: light', dark: 'Theme: dark' };
   var apply = function (mode) {
-    if (mode === 'auto') delete root.dataset.theme; else root.dataset.theme = mode;
-    metas.forEach(function (m) {
-      m.content = mode === 'auto' ? colors[m.media.indexOf('dark') > -1 ? 'dark' : 'light'] : colors[mode];
-    });
-    btn.dataset.mode = mode;
-    btn.setAttribute('aria-label', labels[mode] + '. Switch to ' + (next[mode] === 'auto' ? 'match system' : next[mode]));
+    root.dataset.theme = mode;
+    metas.forEach(function (m) { m.content = colors[mode]; });
+    btn.setAttribute('aria-label', labels[mode] + '. Switch to ' + (mode === 'dark' ? 'light' : 'dark'));
     btn.title = labels[mode];
   };
-  apply(root.dataset.theme || 'auto');
+  apply(root.dataset.theme === 'dark' ? 'dark' : 'light');
   btn.addEventListener('click', function () {
-    var mode = next[btn.dataset.mode];
+    var mode = root.dataset.theme === 'dark' ? 'light' : 'dark';
     apply(mode);
-    try {
-      if (mode === 'auto') localStorage.removeItem('theme'); else localStorage.setItem('theme', mode);
-    } catch (e) {}
+    try { localStorage.setItem('theme', mode); } catch (e) {}
   });
 })();
 </script>
