@@ -32,6 +32,12 @@ paid Apple Developer account of their own yet. The app stays outside the Mac App
   `UserDefaults` by bundle ID, so they should stay. MemStats uses no Keychain, no TCC permission
   and no sandbox, so nothing else is tied to the signature
 
+- [ ] Debug builds and tests sign with the personal free team `XU63Q33Z25`, which has no
+  certificate on the Mac used on 2026-12-15, so `xcodebuild test` fails to sign there. Tests ran
+  with `CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=`. Ask the owner: move Debug
+  and `MemStatsTests` to `S9RPAM8224` (as cross_clipboard does for every target), or keep the
+  override in the docs
+
 ## At the first notarized release
 
 The site goes live on each push to `main`, so change these with the release, not before:

@@ -26,6 +26,10 @@ The square render was the best of the 3 existing sizes for a Facebook feed. Meta
 - Draft filled on 2026-12-12 (Productivity, Open source). Anh publishes it. After publishing, the listing cannot be edited by the owner.
 - Ownership was verified with a Cloudflare TXT record in the `chungxon.dev` zone: name `_stoicrank.memstats`. Keep it while the listing exists; delete it if the listing is removed.
 
+## Dependabot alert on the promo video tools
+
+- [ ] Alert 2 (high, open on 2026-12-15): `ws` in `docs/promo/package-lock.json`, "Memory exhaustion DoS via unbounded automatic pong responses", fixed in `8.23.0`. Only the Remotion tooling uses it, the app does not ship it. Update the lock file (`npm update ws` or bump the Remotion packages), check that a render still works, then close the alert: <https://github.com/sown-oss/MemStats/security/dependabot/2>
+
 ## Feedback
 
 - Per-app RAM alert request: <https://github.com/sown-oss/MemStats/issues/14>. Waiting for comments before deciding.
