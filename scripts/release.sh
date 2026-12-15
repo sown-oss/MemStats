@@ -52,6 +52,18 @@ step() {
   printf '\n== %s\n' "$1"
 }
 
+# Zips the app with no extended attributes. Plain `ditto -c -k` stores
+# them as `._*` files; Finder's Archive Utility cannot put them back on
+# the symlinks inside a framework, leaves `._*` files there, and
+# Gatekeeper then says "Apple could not verify" the app.
+zip_app() {
+  ditto -c -k --keepParent --norsrc --noextattr --noqtn --noacl "$1" "$2"
+  listing=$(zipinfo -1 "$2")
+  if printf '%s\n' "$listing" | grep -Eq '(^|/)\._|^__MACOSX/'; then
+    fail "AppleDouble (._) files in $2: Finder would break the signature"
+  fi
+}
+
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --tag)
@@ -160,7 +172,7 @@ check_signature() {
 }
 
 notarize_with_profile() {
-  ditto -c -k --keepParent "$APP_PATH" "$TEMP_ROOT/notarize.zip"
+  zip_app "$APP_PATH" "$TEMP_ROOT/notarize.zip"
   # A refused submission exits non-zero: read its status and log below.
   result=$(xcrun notarytool submit "$TEMP_ROOT/notarize.zip" \
     --keychain-profile "$NOTARY_PROFILE" \
@@ -253,7 +265,7 @@ xcrun stapler validate "$APP_PATH"
 spctl --assess --type execute --verbose=2 "$APP_PATH"
 
 step "Zip"
-ditto -c -k --keepParent "$APP_PATH" "$TEMP_ZIP_PATH"
+zip_app "$APP_PATH" "$TEMP_ZIP_PATH"
 
 (cd "$TEMP_ROOT" && shasum -a 256 "$(basename "$TEMP_ZIP_PATH")" > "$(basename "$TEMP_CHECKSUM_PATH")")
 {
