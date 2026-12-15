@@ -6,6 +6,7 @@ All notable changes to MemStats are documented here.
 
 ### Changed
 
+- MemStats is now notarized by Apple, so it opens without Open Anyway. If Open at Login turns off after the update, turn it on again.
 - Shorter text in Settings and the popover.
 - Chinese (Simplified) names the Top sections as rankings (用户排行, 应用排行, 进程排行).
 

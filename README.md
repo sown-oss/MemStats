@@ -23,7 +23,9 @@ MemStats is distributed outside the Mac App Store, because it needs the App Sand
 
 ## First Launch
 
-MemStats is signed ad hoc and not notarized yet, so macOS blocks it the first time you open it. Use one of these:
+Releases after 1.3.1 are signed with a Developer ID and notarized by Apple. macOS asks once whether to open an app downloaded from the internet: click Open.
+
+1.3.1 and earlier are signed ad hoc and not notarized, so macOS blocks them the first time you open them. Use one of these:
 
 * Open the app once, then go to System Settings > Privacy & Security and click "Open Anyway" next to the MemStats message.
 * Or remove the quarantine flag in Terminal:

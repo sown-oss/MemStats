@@ -20,6 +20,9 @@ Stop and report if any of these fail:
   PRs for this release are already merged.
 - Tag `v<x.y.z>` does not exist locally or on `origin`, and `gh release view v<x.y.z>` fails.
 - `CHANGELOG.md` has an `## [Unreleased]` section with entries.
+- Signing works on this Mac: `security find-identity -v -p codesigning` lists "Developer ID
+  Application: INSPIREUI COMPANY LIMITED (S9RPAM8224)", and
+  `SKIP_NOTARIZE=1 ./scripts/release.sh --allow-dirty` passes (`docs/RELEASING.md` section 0).
 
 ## 1. Prepare the release commit
 
@@ -46,15 +49,20 @@ Stop and report if any of these fail:
 ./scripts/release.sh --tag
 ```
 
-It needs a clean tree. It writes `dist/MemStats-<x.y.z>.zip`, `.sha256` and
-`-RELEASE_NOTES.md`, and creates the local annotated tag `v<x.y.z>`. Then verify:
+It needs a clean tree. It signs with the Developer ID, notarizes through Xcode (or with
+`NOTARY_PROFILE=<profile>`) and staples, which takes a few minutes: run it with
+`run_in_background` and wait for it to exit. It writes `dist/MemStats-<x.y.z>.zip`, `.sha256` and
+`-RELEASE_NOTES.md`, and creates the local annotated tag `v<x.y.z>`. If notarizing fails, the tag
+is not created: fix the cause and run it again. Then verify:
 
 ```bash
 (cd dist && shasum -a 256 -c MemStats-<x.y.z>.sha256)
 unzip -l dist/MemStats-<x.y.z>.zip | head   # MemStats.app/ must be at the top level
 ```
 
-Unzip to a temporary folder and check that `CFBundleShortVersionString` and `CFBundleVersion` in
+Extract the zip to a temporary folder with `ditto -x -k` (not `unzip`, which breaks the `spctl`
+check). Check that `spctl -a -vv MemStats.app` says `accepted` and
+`source=Notarized Developer ID`, and that `CFBundleShortVersionString` and `CFBundleVersion` in
 `MemStats.app/Contents/Info.plist` match the new version and build number.
 
 ## 3. Publish
@@ -95,6 +103,8 @@ its history is in `main` under `site/`.)
    table unless checked against their public pages. When the CHANGELOG renames an app button or
    menu item, update every page that names it (`privacy.html` lists the menu and Settings actions
    that open the browser). Leave the site's own nav buttons alone.
+   For the first notarized release, also do the site items in `docs/DEVELOPER_ID_TODO.md`
+   (the "not notarized yet" text and the `xattr` card), and tick them there.
 4. Screenshots, only when the UI changed, and only the ones showing changed text or layout
    (`settings.webp` shows the Popover sections footer): dark appearance, fake data (users alice, bob and carol),
    one section cropped to 732 px wide, saved as WebP with `cwebp -q 85`. Give every `<img>` its

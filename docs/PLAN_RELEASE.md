@@ -22,6 +22,7 @@ Thứ tự ưu tiên:
 - Phân phối ngoài Mac App Store, chỉ qua GitHub Releases. Không lên Store vì sandbox phải tắt để chạy `top` và đọc process của user khác.
 - Bỏ Homebrew khỏi bản 1.0.0 (2026-10-04): app chưa ký Developer ID/notarize nên khó lên `homebrew/cask` chính thức. Khi ký được app thì thêm lại (tap riêng hoặc `homebrew/cask`).
 - Chưa có Apple Developer Program: bản 1.0.0 không notarize. README hướng dẫn mở app lần đầu ("Open Anyway" hoặc bỏ quarantine).
+- Từ bản sau 1.3.1 (quyết định 2026-12-15): ký Developer ID của team công ty `S9RPAM8224` và notarize, như cross_clipboard. Việc còn lại và cách chuyển sang tài khoản cá nhân sau này: `docs/DEVELOPER_ID_TODO.md`.
 - Không làm tự động cập nhật (Sparkle) hay tự check update nền. Settings có nút "Check for Updates" (mở thẳng trang release mới nhất trên GitHub, không so version, app không gọi mạng) và nút "Report a Bug" mở trang tạo issue trên GitHub (Task 16).
 - Hạ deployment target từ macOS 15.7 xuống 14.0 để hỗ trợ rộng hơn (API dùng tối đa macOS 14). Không giới hạn max, build bằng SDK mới nhất (Xcode 27).
 - Context menu giữ `About` / `Quit` như hiện tại (menu ngắn, icon đã thể hiện app).

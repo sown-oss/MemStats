@@ -1,9 +1,24 @@
 # MemStats release process
 
-This project publishes a zipped macOS app through GitHub Releases. The app is currently ad hoc
-signed and not notarized, so first launch needs the steps in `README.md` (Open Anyway, or removing
-the quarantine attribute). Those steps live in the README only: do not repeat them, or a
-`Distribution` section, in `CHANGELOG.md` or the release notes.
+This project publishes a zipped macOS app through GitHub Releases. Since the release after 1.3.1,
+the app is signed with the Developer ID of the company team `S9RPAM8224` and notarized by Apple
+(`docs/DEVELOPER_ID_TODO.md`). 1.3.1 and earlier were signed ad hoc. First launch steps live in
+`README.md` only: do not repeat them, or a `Distribution` section, in `CHANGELOG.md` or the
+release notes.
+
+## 0. Once per Mac
+
+- The "Developer ID Application: INSPIREUI COMPANY LIMITED (S9RPAM8224)" certificate with its
+  private key in the login keychain (`security find-identity -v -p codesigning`). Only the
+  Account Holder can make one: import the `.p12` exported from a Mac that has it.
+- Xcode signed in (Settings > Accounts) to an Apple ID on that team. The script notarizes through
+  it, so no app-specific password is needed.
+- Optional: a `notarytool` keychain profile, used when `NOTARY_PROFILE` is set. It shows the
+  notary log when Apple refuses a build:
+
+  ```bash
+  xcrun notarytool store-credentials memstats-notary --apple-id <Apple ID> --team-id S9RPAM8224
+  ```
 
 ## 1. Prepare the release
 
@@ -31,14 +46,28 @@ the quarantine attribute). Those steps live in the README only: do not repeat th
 5. Review the diff and make sure unrelated user changes are not included. The tagging command
    requires a clean worktree by default.
 
-## 2. Build the release artifact
-
-The script reads the version from Xcode, archives the app, verifies the ad hoc signature, creates
-the zip with `ditto`, and writes a SHA-256 file to `dist/`.
+## 2. Check the signing
 
 ```bash
-./scripts/release.sh
+SKIP_NOTARIZE=1 ./scripts/release.sh --allow-dirty
 ```
+
+It archives the app, exports it with the Developer ID and checks the signature (Developer ID,
+team, hardened runtime, no `get-task-allow`). It writes nothing to `dist/`. Notarizing takes a few
+minutes, so the full build runs once, in section 3.
+
+## 3. Commit, build and tag
+
+Commit the version, changelog and release workflow changes. Then build and tag:
+
+```bash
+./scripts/release.sh --tag
+```
+
+The script reads the version from Xcode, archives and exports the app, checks the signature,
+notarizes it (through Xcode, or with `NOTARY_PROFILE=<profile>`), staples the ticket, checks it
+with `spctl`, creates the zip with `ditto`, writes a SHA-256 file to `dist/`, and creates the
+annotated tag `v1.0.0` locally. It does not push anything automatically.
 
 Expected files for version `1.0.0`:
 
@@ -57,17 +86,6 @@ unzip -l dist/MemStats-1.0.0.zip
 ```
 
 The zip must contain `MemStats.app/` at its top level. Do not use Finder Compress or plain `zip`.
-
-## 3. Commit and create the tag
-
-After reviewing the artifact, commit the version, changelog and release workflow changes. Then
-create the annotated tag with the build script:
-
-```bash
-./scripts/release.sh --tag
-```
-
-The script creates `v1.0.0` locally. It does not push anything automatically.
 
 Push the branch and tag:
 
@@ -101,11 +119,13 @@ The script has already selected the `1.0.0` section and appended the checksum to
 
 1. Download the zip from the published release on a clean Mac.
 2. Verify its checksum against the value in the release notes.
-3. Unzip it and move `MemStats.app` to `/Applications`.
-4. Open the app. If macOS blocks it, use System Settings > Privacy & Security > Open Anyway, or:
+3. Extract it with Finder or `ditto -x -k` (the `unzip` command extracts an app that `spctl`
+   rejects, although the zip is fine) and move `MemStats.app` to `/Applications`.
+4. Open the app. macOS asks once whether to open an app downloaded from the internet, with no
+   Open Anyway step. Check the ticket:
 
    ```bash
-   xattr -dr com.apple.quarantine /Applications/MemStats.app
+   spctl -a -vv /Applications/MemStats.app   # accepted, source=Notarized Developer ID
    ```
 
 5. Smoke-test the menu bar item, donut, history, Settings, Open at Login, Show System Users,
