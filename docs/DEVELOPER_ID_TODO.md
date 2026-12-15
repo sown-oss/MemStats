@@ -21,11 +21,10 @@ paid Apple Developer account of their own yet. The app stays outside the Mac App
   "Developer ID Application: INSPIREUI COMPANY LIMITED (S9RPAM8224)"
 - [x] README, `docs/RELEASING.md`, the release skill and the CHANGELOG updated
 
-## Before the first notarized release
+## Before and after the first notarized release
 
-- [ ] Run the full build once without a tag (`./scripts/release.sh --allow-dirty`) to confirm the
-  notarize path on this app, then delete the test files in `dist/`. Not run yet: it sends a build
-  to Apple's notary service
+- [x] 1.3.2, the first notarized release (2026-12-15): `./scripts/release.sh --tag` notarized
+  through Xcode in about a minute; the downloaded zip is `accepted`, `source=Notarized Developer ID`
 - [ ] Agree with the company that its Developer ID signs this app: the company name shows in the
   signature, and the company can revoke the certificate
 - [ ] Test the update from 1.3.1 (ad hoc) to the notarized build on a Mac with Open at Login on:
@@ -37,11 +36,12 @@ paid Apple Developer account of their own yet. The app stays outside the Mac App
 
 The site goes live on each push to `main`, so change these with the release, not before:
 
-- [ ] `site/index.html`: the "Open it once" card with the `xattr` command and its Copy button, the
-  FAQ "Why does macOS block the first launch?", and the same FAQ text in the JSON-LD
-- [ ] `site/terms.html`: "The app is not notarized yet..."
-- [ ] `site/llms.txt`: "The build is not notarized yet..."
-- [ ] `docs/promo/unikorn/listing.md` step 3, and the live listing if it is already posted
+- [x] `site/index.html`: the "Open it once" card with the `xattr` command and its Copy button, the
+  FAQ "Why does macOS block the first launch?", and the same FAQ text in the JSON-LD (1.3.2)
+- [x] `site/terms.html`: "The app is not notarized yet..." (1.3.2)
+- [x] `site/llms.txt`: "The build is not notarized yet..." (1.3.2)
+- [x] `docs/promo/unikorn/listing.md` step 3 (1.3.2)
+- [ ] The live Unikorn listing, if it is already posted: same step 3 change
 - [ ] Ask the owner: bring back Homebrew (own tap or `homebrew/cask`), dropped on 2026-10-04
   because the app was not notarized
 

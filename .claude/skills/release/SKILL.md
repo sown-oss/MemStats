@@ -113,6 +113,12 @@ its history is in `main` under `site/`.)
    that hosts `PopoverRootView` in a borderless window with a stub `ProcessTerminating` and a
    process provider that never returns, so no real `top` output reaches the image. Capture the
    window with `screencapture -l <windowNumber>`, then delete the file before committing.
+   If `screencapture` fails from the test (it did on 2026-12-15, likely Screen Recording), draw
+   the window frame view instead: `window.contentView?.superview`,
+   `bitmapImageRepForCachingDisplay(in:)`, `cacheDisplay(in:to:)`, then write the PNG. It keeps
+   the title bar. Run the test with `CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=`
+   when the Debug team has no certificate on this Mac. Crop with `magick <in> -crop WxH+0+0`
+   (`sips -c` crops from the center).
 5. Commit as `docs(site): update for v<x.y.z>` with a body listing what changed, and push
    `main`.
 6. Verify the deploy, not just the live page: the `Workers Builds: memstats-site` check-run on the
