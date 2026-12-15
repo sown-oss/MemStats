@@ -58,7 +58,7 @@ Miễn phí và mã nguồn mở (MIT).
 LÀM THẾ NÀO ĐỂ BẮT ĐẦU
 1. Cần macOS 14 Sonoma trở lên, chip Apple Silicon hoặc Intel.
 2. Tải file MemStats zip trên GitHub Releases, giải nén, kéo app MemStats vào thư mục Applications.
-3. Lần đầu mở, macOS sẽ chặn vì app chưa notarize: vào System Settings > Privacy & Security, bấm "Open Anyway".
+3. Mở app. App đã được Apple notarize, macOS chỉ hỏi một lần: bấm Open.
 4. Bấm mục RAM trên menu bar để mở popover. Chuột phải để bật Open at Login.
 
 Báo lỗi: Settings > Report a Bug trong ứng dụng.
