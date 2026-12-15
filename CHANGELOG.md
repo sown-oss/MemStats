@@ -2,7 +2,9 @@
 
 All notable changes to MemStats are documented here.
 
-## [Unreleased]
+## [1.3.2] - 15/12/2026
+
+MemStats is now notarized by Apple, with shorter text and the right Login Items path on macOS 15 and later.
 
 ### Changed
 
