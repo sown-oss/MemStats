@@ -66,7 +66,8 @@ Commit the version, changelog and release workflow changes. Then build and tag:
 
 The script reads the version from Xcode, archives and exports the app, checks the signature,
 notarizes it (through Xcode, or with `NOTARY_PROFILE=<profile>`), staples the ticket, checks it
-with `spctl`, creates the zip with `ditto`, writes a SHA-256 file to `dist/`, and creates the
+with `spctl`, creates the zip with `ditto` without extended attributes (Finder would otherwise break the
+signature of any framework inside), writes a SHA-256 file to `dist/`, and creates the
 annotated tag `v1.0.0` locally. It does not push anything automatically.
 
 Expected files for version `1.0.0`:
@@ -119,8 +120,8 @@ The script has already selected the `1.0.0` section and appended the checksum to
 
 1. Download the zip from the published release on a clean Mac.
 2. Verify its checksum against the value in the release notes.
-3. Extract it with Finder or `ditto -x -k` (the `unzip` command extracts an app that `spctl`
-   rejects, although the zip is fine) and move `MemStats.app` to `/Applications`.
+3. Extract it with Finder, as users do (`ditto -x -k` can pass where Finder fails, and `unzip`
+   always gives an app that `spctl` rejects), and move `MemStats.app` to `/Applications`.
 4. Open the app. macOS asks once whether to open an app downloaded from the internet, with no
    Open Anyway step. Check the ticket:
 
