@@ -3,7 +3,7 @@
 Written 2026-12-15. MemStats 1.3.1 and earlier were signed ad hoc and not notarized, so first
 launch needed Open Anyway. From the release after 1.3.1, the GitHub Releases zip is signed with
 the Developer ID of the company team, INSPIREUI COMPANY LIMITED, Team ID `S9RPAM8224`, and
-notarized, the same flow as cross_clipboard (`scripts/release_macos.sh` there). The owner has no
+notarized. The owner has no
 paid Apple Developer account of their own yet. The app stays outside the Mac App Store
 (`docs/PLAN_RELEASE.md`), so App Store Connect app transfer does not apply.
 
@@ -35,7 +35,7 @@ paid Apple Developer account of their own yet. The app stays outside the Mac App
 - [ ] Debug builds and tests sign with the personal free team `XU63Q33Z25`, which has no
   certificate on the Mac used on 2026-12-15, so `xcodebuild test` fails to sign there. Tests ran
   with `CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=`. Ask the owner: move Debug
-  and `MemStatsTests` to `S9RPAM8224` (as cross_clipboard does for every target), or keep the
+  and `MemStatsTests` to `S9RPAM8224`, or keep the
   override in the docs
 
 ## At the first notarized release
