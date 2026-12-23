@@ -1,0 +1,9 @@
+# Recheck the "~35 MB" memory claim
+
+The site (home, FAQ and its JSON-LD, `llms.txt`), the README and `docs/promo` say about 35 MB with the popover closed. That was 30 minutes of MemStats 1.3.1 on 2026-11-13.
+
+Seen on 2026-12-23, same Mac (M1, 16 GB, macOS 26.6), 1.3.1 running for 40 days: `footprint` 114 MB, peak 150 MB. About 58 MB is `MALLOC_SMALL` and 33 MB "owned unmapped", mostly swapped out. `leaks` found only 93 KB, so no large leak is shown. The cause of the growth is unknown.
+
+- [ ] Install 1.3.2, use it normally for a few days, and note `footprint MemStats` daily, plus before and after opening the popover 20 times.
+- [ ] If it grows: find what is kept (Instruments Allocations, or `heap` before and after).
+- [ ] If it settles above 35 MB: change the claim everywhere listed above and say how long it was measured.
