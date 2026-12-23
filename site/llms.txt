@@ -11,6 +11,7 @@
 ## Pages
 
 - [Home](https://memstats.chungxon.dev/): features, comparison with Stats, iStat Menus and Menu Stats, install steps and FAQ
+- [RAM by user on a Mac](https://memstats.chungxon.dev/guides/mac-memory-by-user): Activity Monitor steps, a Terminal command that totals RAM per user, and what to do next
 - [Privacy](https://memstats.chungxon.dev/privacy): no data collected, no network use
 - [Terms](https://memstats.chungxon.dev/terms)
 
