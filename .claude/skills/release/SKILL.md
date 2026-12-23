@@ -98,6 +98,8 @@ its history is in `main` under `site/`.)
 1. `index.html`: set `"softwareVersion"` in the JSON-LD and the `Version x.y.z.` note under the
    download buttons.
 2. `sitemap.xml`: set the `<lastmod>` of `/` to today (`YYYY-MM-DD`).
+   `compare.html` names the version and date each app was checked. When you update it, recheck the
+   other apps too, and keep the table on `index.html` in line with it.
 3. Describe the user-visible changes from the CHANGELOG in the matching feature cards, and in the
    FAQ when users would ask about them. Do not add claims about other apps to the comparison
    table unless checked against their public pages. When the CHANGELOG renames an app button or
