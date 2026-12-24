@@ -75,6 +75,8 @@ final class MemStatsAppState: ObservableObject {
   @Published private(set) var processSamplingInterval: TimeInterval
   @Published private(set) var lastSamplingError: String?
   @Published private(set) var donutSlices: [DonutSlice] = []
+  /// Set before `donutSlices`, so a new slice never shows without its color.
+  @Published private(set) var userColorIndexes: [String: Int] = [:]
   @Published private(set) var growthHints: [MemoryGrowthHint] = []
   /// Whether `root` and `_*` system users are included in the sampled processes.
   @Published private(set) var showsSystemUsers: Bool
@@ -625,6 +627,17 @@ final class MemStatsAppState: ObservableObject {
       snapshots: processVM.allProcesses,
       tinyThreshold: 0.02
     )
+    let nextColors = DonutDataBuilder.assignPaletteIndexes(
+      visibleUsers: nextSlices.compactMap { slice in
+        if case .user(let user) = slice.category { return user }
+        return nil
+      },
+      previous: userColorIndexes,
+      paletteCount: PopoverStyle.userPalette.count
+    )
+    if nextColors != userColorIndexes {
+      userColorIndexes = nextColors
+    }
     if nextSlices != donutSlices {
       donutSlices = nextSlices
     }

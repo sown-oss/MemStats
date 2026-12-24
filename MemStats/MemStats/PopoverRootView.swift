@@ -191,11 +191,13 @@ struct PopoverRootView: View {
     case .topUsers:
       DonutSectionView(
         slices: appState.donutSlices,
+        userColorIndexes: appState.userColorIndexes,
         stats: memoryVM.currentStats,
         selectedUser: processVM.selectedUser,
         language: settings.language,
         glassBackgroundEnabled: useGlassBackground,
         glassOpacity: settings.glassOpacity,
+        style: $settings.topUsersStyle,
         onSelectUser: { processVM.selectedUser = $0 }
       )
     case .history:
@@ -318,7 +320,9 @@ struct PopoverRootView: View {
                     y: .value("Selected User", Double(sample.displayBytes)),
                     series: .value("Segment", "selected-user")
                   )
-                  .foregroundStyle(PopoverStyle.userColor(selectedUser))
+                  .foregroundStyle(
+                    PopoverStyle.userColor(selectedUser, indexes: appState.userColorIndexes)
+                  )
                   .lineStyle(StrokeStyle(lineWidth: 1.5, dash: [5, 3]))
                   .interpolationMethod(.linear)
                 }
@@ -389,7 +393,7 @@ struct PopoverRootView: View {
         ForEach(appState.growthHints.prefix(2)) { hint in
           HStack(spacing: 4) {
             RoundedRectangle(cornerRadius: 2)
-              .fill(PopoverStyle.userColor(hint.user))
+              .fill(PopoverStyle.userColor(hint.user, indexes: appState.userColorIndexes))
               .frame(width: 10, height: 10)
             Text(growthHintText(hint))
               .foregroundStyle(.secondary)
@@ -1019,7 +1023,7 @@ struct PopoverRootView: View {
     if settings.historyChartStyle == .line, let selectedUser = processVM.selectedUser {
       // Same color as the user's donut slice, so the dashed line is easy to match.
       legendItem(
-        color: PopoverStyle.userColor(selectedUser),
+        color: PopoverStyle.userColor(selectedUser, indexes: appState.userColorIndexes),
         label: AppLocalization.string("Selected", language: settings.language)
       )
     }
@@ -1080,13 +1084,14 @@ private struct QuitAccessibilityActions: ViewModifier {
 }
 
 /// A light background under the row the mouse is over, so it reads as one right-clickable row.
-private struct RowHoverHighlight: ViewModifier {
+struct RowHoverHighlight: ViewModifier {
+  var isEnabled = true
   @State private var isHovered = false
 
   func body(content: Content) -> some View {
     content
       .background {
-        if isHovered {
+        if isHovered, isEnabled {
           // Slightly wider than the row, so the text does not touch the edge.
           RoundedRectangle(cornerRadius: 4)
             .fill(Color.primary.opacity(0.08))

@@ -21,6 +21,27 @@ enum HistoryChartStyle: String, CaseIterable, Equatable, Identifiable {
   }
 }
 
+/// How Top Users draws the RAM split. The user list shows next to or below either chart.
+enum TopUsersStyle: String, CaseIterable, Equatable, Identifiable {
+  case donut
+  case bar
+
+  var id: Self { self }
+
+  var displayName: String {
+    switch self {
+    case .donut:
+      return "Donut"
+    case .bar:
+      return "Bar"
+    }
+  }
+
+  var toggled: TopUsersStyle {
+    self == .donut ? .bar : .donut
+  }
+}
+
 /// How Top Apps and Top Processes draw their rows.
 enum TopListStyle: String, CaseIterable, Equatable, Identifiable {
   case list

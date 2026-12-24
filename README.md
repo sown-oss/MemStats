@@ -34,7 +34,7 @@ Releases after 1.3.1 are signed with a Developer ID and notarized by Apple. macO
   xattr -dr com.apple.quarantine /Applications/MemStats.app
   ```
 
-After that, MemStats opens normally. It lives in the menu bar only (no Dock icon). Right-click (or Option-click) the menu bar item for Open at Login, Show System Users, Settings, About and Quit. The gear in the popover opens the same options menu next to the gear without closing the popover.
+After that, MemStats opens normally. It lives in the menu bar only (no Dock icon). Right-click (or Option-click) the menu bar item for Open at Login, Show System Users, Menu bar style, Settings, About and Quit. The gear in the popover opens the same options menu next to the gear without closing the popover.
 
 ## Quit Apps and Processes
 
@@ -49,7 +49,8 @@ Settings (⌘, in the menu bar item's menu) lets you change:
 * Update interval for RAM, pressure, swap, the menu bar and history (1 to 60s, default 5s)
 * Update interval for top processes (3 to 60s, default 5s)
 * Number of top apps and top processes shown (5 to 20, default 8)
-* Which popover sections are shown (Top Users, History, Top Apps, Top Processes), their order and their style: line or heatmap for History, list or treemap for Top Apps and Top Processes
+* What the menu bar shows: icon and RAM, icon and percent, percent only, icon only, or icon and size. The right-click menu has it too
+* Which popover sections are shown (Top Users, History, Top Apps, Top Processes), their order and their style: donut or bar for Top Users, line or heatmap for History, list or treemap for Top Apps and Top Processes
 * Open at Login and Show System Users
 
 Short intervals use more CPU, mostly the top processes interval, since each update runs `top` (about 1.4s of work). While the popover is closed, RAM updates at most every 15s and top processes at most every 60s.

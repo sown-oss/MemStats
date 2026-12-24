@@ -1,18 +1,22 @@
 import Charts
 import SwiftUI
 
-/// The "Top Users" donut. Hover state lives here, so moving the mouse over the chart only
+/// The "Top Users" section: a donut or a bar, with the user list. Hover state lives here, so moving the mouse over the chart only
 /// redraws this section, and only when the hovered slice changes.
 struct DonutSectionView: View {
   let slices: [DonutSlice]
+  let userColorIndexes: [String: Int]
   let stats: MemoryStats?
   let selectedUser: String?
   let language: AppLanguage
   let glassBackgroundEnabled: Bool
   let glassOpacity: Double
+  @Binding var style: TopUsersStyle
   let onSelectUser: (String?) -> Void
 
   @State private var hoveredSliceID: DonutSlice.ID?
+
+  private static let donutSize: CGFloat = 130
 
   var body: some View {
     GroupBox {
@@ -30,36 +34,30 @@ struct DonutSectionView: View {
               .foregroundStyle(.secondary)
           }
         } else {
-          ZStack {
-            chart
-              .frame(height: 170)
-
-            centerOverlay
-          }
-          // The hover/tap overlay is mouse only, so expose the slices and the filter to VoiceOver.
-          .accessibilityElement(children: .ignore)
-          .accessibilityLabel("Memory by user")
-          .accessibilityValue(accessibilityValue)
-          .accessibilityActions {
-            ForEach(userSlices) { slice in
-              let isSelected = selectedUser == slice.label
-              Button {
-                onSelectUser(isSelected ? nil : slice.label)
-              } label: {
-                Text(
-                  verbatim: isSelected
-                    ? AppLocalization.string("Clear filter", language: language)
-                    : AppLocalization.formatted(
-                      "Filter %@", language: language, slice.label
-                    ))
+          if style == .donut {
+            HStack(spacing: 12) {
+              ZStack {
+                chart
+                centerOverlay
               }
+              .frame(width: Self.donutSize, height: Self.donutSize)
+              .modifier(chartAccessibility)
+
+              userList
             }
+          } else {
+            usageBar
+              .modifier(chartAccessibility)
+
+            userList
           }
 
           HStack {
-            Text(focusSlice?.label ?? AppLocalization.string("All Users", language: language))
-              .font(.subheadline.weight(.semibold))
-              .lineLimit(1)
+            Text(
+              focusSlice.map(displayName) ?? AppLocalization.string("All Users", language: language)
+            )
+            .font(.subheadline.weight(.semibold))
+            .lineLimit(1)
             Spacer()
             // Higher priority keeps the numbers whole; a long user name truncates instead.
             Text(selectionSubtitle)
@@ -72,18 +70,28 @@ struct DonutSectionView: View {
       }
       .frame(maxWidth: .infinity, alignment: .leading)
     } label: {
-      // Overlay keeps the button out of the label's layout, so showing it does not push the box down.
+      // Overlay keeps the buttons out of the label's layout, so they do not push the box down.
       Text("Top Users")
         .font(.headline)
+        .lineLimit(1)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(alignment: .trailing) {
-          if selectedUser != nil {
-            Button("Clear Filter") {
-              onSelectUser(nil)
+          HStack(spacing: 6) {
+            // Left of the style button, so that one never moves.
+            if selectedUser != nil {
+              Button("Clear Filter") {
+                onSelectUser(nil)
+              }
             }
-            .buttonStyle(.bordered)
-            .controlSize(.small)
+            Button(
+              AppLocalization.string(style.toggled.displayName, language: language)
+            ) {
+              style = style.toggled
+            }
+            .help(AppLocalization.string("Change chart style", language: language))
           }
+          .buttonStyle(.bordered)
+          .controlSize(.small)
         }
     }
     .background(
@@ -98,6 +106,81 @@ struct DonutSectionView: View {
     }
   }
 
+  /// The chart's hover and tap are mouse only, so VoiceOver gets the slices and the filter here.
+  private var chartAccessibility: some ViewModifier {
+    UserChartAccessibility(
+      value: accessibilityValue,
+      users: userSlices.map(\.label),
+      selectedUser: selectedUser,
+      language: language,
+      onSelectUser: onSelectUser
+    )
+  }
+
+  /// One segment per slice, in the same order and colors as the donut.
+  private var usageBar: some View {
+    GeometryReader { geometry in
+      let spacing: CGFloat = 2
+      let width = max(geometry.size.width - spacing * CGFloat(max(slices.count - 1, 0)), 0)
+      let total = max(slices.reduce(0.0) { $0 + $1.angleValue }, 1)
+      HStack(spacing: spacing) {
+        ForEach(slices) { slice in
+          Rectangle()
+            .fill(PopoverStyle.sliceColor(slice, userIndexes: userColorIndexes))
+            .opacity(shouldDim(slice) ? 0.35 : 1)
+            .frame(width: width * slice.angleValue / total)
+            .contentShape(Rectangle())
+            .onHover { setHover(slice, isHovered: $0) }
+            .onTapGesture { toggleSelection(slice) }
+        }
+      }
+    }
+    .frame(height: 18)
+    .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
+  }
+
+  /// Everyone using RAM, largest first. A user row filters the lists like its slice does.
+  private var userList: some View {
+    VStack(alignment: .leading, spacing: 8) {
+      ForEach(slices.filter { $0.category != .free }) { slice in
+        userRow(slice)
+      }
+    }
+    .frame(maxWidth: .infinity, alignment: .leading)
+  }
+
+  private func userRow(_ slice: DonutSlice) -> some View {
+    let isUser = userSlices.contains(slice)
+    let isSelected = selectedSlice?.id == slice.id
+    return HStack(spacing: 6) {
+      RoundedRectangle(cornerRadius: 2)
+        .fill(PopoverStyle.sliceColor(slice, userIndexes: userColorIndexes))
+        .frame(width: 10, height: 10)
+      Text(displayName(slice))
+        .fontWeight(isSelected ? .semibold : .regular)
+        .lineLimit(1)
+        .truncationMode(.tail)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .help(displayName(slice))
+      Text(MemoryFormat.size(slice.bytes))
+        .foregroundStyle(.secondary)
+        .fixedSize()
+      Text(PopoverStyle.percentText(slice.fractionOfTotal))
+        .foregroundStyle(.secondary)
+        .frame(width: 32, alignment: .trailing)
+    }
+    .font(.footnote.monospacedDigit())
+    .contentShape(Rectangle())
+    // Only user rows can be clicked, so only they get the clickable highlight.
+    .modifier(RowHoverHighlight(isEnabled: isUser))
+    .onHover { setHover(slice, isHovered: $0) }
+    .onTapGesture { toggleSelection(slice) }
+    .accessibilityElement(children: .combine)
+    .accessibilityAddTraits(isUser ? .isButton : [])
+    .accessibilityAction { toggleSelection(slice) }
+    .accessibilityAddTraits(isSelected ? .isSelected : [])
+  }
+
   private var chart: some View {
     Chart(slices) { slice in
       SectorMark(
@@ -106,7 +189,7 @@ struct DonutSectionView: View {
         outerRadius: focusSlice?.id == slice.id ? .ratio(1.0) : .ratio(0.93),
         angularInset: 1
       )
-      .foregroundStyle(PopoverStyle.sliceColor(slice))
+      .foregroundStyle(PopoverStyle.sliceColor(slice, userIndexes: userColorIndexes))
       .opacity(shouldDim(slice) ? 0.35 : 1)
     }
     .chartLegend(.hidden)
@@ -140,15 +223,20 @@ struct DonutSectionView: View {
 
   private var centerOverlay: some View {
     VStack(spacing: 2) {
-      Text(focusSlice?.label ?? AppLocalization.string("Used RAM", language: language))
+      Text(focusSlice.map(displayName) ?? AppLocalization.string("Used RAM", language: language))
         .font(.caption.weight(.semibold))
         .foregroundStyle(.secondary)
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
       Text(centerValue)
         .font(.footnote.weight(.semibold))
         .monospacedDigit()
     }
-    .padding(.horizontal, 8)
-    .padding(.vertical, 6)
+    .padding(.horizontal, 2)
+    .padding(.vertical, 4)
+    // Narrow enough that the corners stay inside the hole (62% of the donut), so the box never
+    // covers the ring. A long user name truncates.
+    .frame(maxWidth: Self.donutSize * 0.49)
     .background(
       GlassSurfaceStyle.centerOverlayColor(
         glassEnabled: glassBackgroundEnabled,
@@ -157,6 +245,12 @@ struct DonutSectionView: View {
     )
     .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
     .allowsHitTesting(false)
+  }
+
+  /// User names stay as they are; the "Others", "Unattributed Used" and "Free" labels are ours.
+  private func displayName(_ slice: DonutSlice) -> String {
+    if case .user = slice.category { return slice.label }
+    return AppLocalization.string(slice.label, language: language)
   }
 
   private var userSlices: [DonutSlice] {
@@ -228,7 +322,7 @@ struct DonutSectionView: View {
         AppLocalization.formatted(
           "%@ %@, %@",
           language: language,
-          $0.label,
+          displayName($0),
           MemoryFormat.size($0.bytes),
           PopoverStyle.percentText($0.fractionOfTotal)
         )
@@ -248,13 +342,23 @@ struct DonutSectionView: View {
     }
   }
 
-  private func toggleSelection(at angle: Double?) {
-    guard
-      let pickedSlice = DonutDataBuilder.sliceForSelection(angleValue: angle, in: slices),
-      case .user(let user) = pickedSlice.category
-    else {
-      return
+  /// Leaving one row or segment can arrive after entering the next, so it only clears its own.
+  private func setHover(_ slice: DonutSlice, isHovered: Bool) {
+    if isHovered {
+      setHoveredSlice(slice)
+    } else if hoveredSliceID == slice.id {
+      setHoveredSlice(nil)
     }
+  }
+
+  private func toggleSelection(at angle: Double?) {
+    if let slice = DonutDataBuilder.sliceForSelection(angleValue: angle, in: slices) {
+      toggleSelection(slice)
+    }
+  }
+
+  private func toggleSelection(_ slice: DonutSlice) {
+    guard case .user(let user) = slice.category else { return }
     onSelectUser(selectedUser == user ? nil : user)
   }
 
@@ -284,5 +388,34 @@ struct DonutSectionView: View {
 
     let total = slices.reduce(0.0) { $0 + $1.angleValue }
     return (angle / (Double.pi * 2)) * total
+  }
+}
+
+/// Reads the chart as one element with a value listing every slice, plus filter actions.
+private struct UserChartAccessibility: ViewModifier {
+  let value: String
+  let users: [String]
+  let selectedUser: String?
+  let language: AppLanguage
+  let onSelectUser: (String?) -> Void
+
+  func body(content: Content) -> some View {
+    content
+      .accessibilityElement(children: .ignore)
+      .accessibilityLabel("Memory by user")
+      .accessibilityValue(value)
+      .accessibilityActions {
+        ForEach(users, id: \.self) { user in
+          let isSelected = selectedUser == user
+          Button {
+            onSelectUser(isSelected ? nil : user)
+          } label: {
+            Text(
+              verbatim: isSelected
+                ? AppLocalization.string("Clear filter", language: language)
+                : AppLocalization.formatted("Filter %@", language: language, user))
+          }
+        }
+      }
   }
 }

@@ -4,6 +4,8 @@ The site (home, FAQ and its JSON-LD, `llms.txt`), the README and `docs/promo` sa
 
 Seen on 2026-12-23, same Mac (M1, 16 GB, macOS 26.6), 1.3.1 running for 40 days: `footprint` 114 MB, peak 150 MB. About 58 MB is `MALLOC_SMALL` and 33 MB "owned unmapped", mostly swapped out. `leaks` found only 93 KB, so no large leak is shown. The cause of the growth is unknown.
 
-- [ ] Install 1.3.2, use it normally for a few days, and note `footprint MemStats` daily, plus before and after opening the popover 20 times.
+Seen on 2026-12-25, unreleased Release build (`dc9c1c2`), a few minutes only: `footprint` 18 MB before the popover was first opened, 58 MB closed after opening it several times, still 58 MB after 6 more open and close cycles (68 MB at one point). So opening the popover leaves memory behind once, not on every open. It does not explain the growth over days.
+
+- [ ] Install the next release, use it normally for a few days, and note `footprint MemStats` daily, plus before and after opening the popover 20 times.
 - [ ] If it grows: find what is kept (Instruments Allocations, or `heap` before and after).
 - [ ] If it settles above 35 MB: change the claim everywhere listed above and say how long it was measured.

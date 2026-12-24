@@ -2,6 +2,23 @@
 
 All notable changes to MemStats are documented here.
 
+## [Unreleased]
+
+### Added
+
+- Top Users lists everyone with their memory and share, next to the chart. Click a name to filter, as with a slice.
+- Top Users has a bar style. Switch with the button in its header or in Settings, like the other sections.
+- The menu bar item has 5 styles, from the icon alone to icon and size. Pick one in Settings or in the right-click menu.
+
+### Fixed
+
+- The Settings title and menu bar tooltip kept the previous language after switching languages.
+- User totals now count every process. Macs running more than 500 processes left the smallest ones out.
+- History could show a false "jumped" hint after a slow process update on a busy Mac.
+- Two users in Top Users could share a color, such as `root` and `_windowserver`.
+- The pink user color looked like the red of critical pressure. It is now closer to purple.
+- The Settings window no longer keeps updating after it is closed.
+
 ## [1.3.2] - 15/12/2026
 
 MemStats is now notarized by Apple, with shorter text and the right Login Items path on macOS 15 and later.

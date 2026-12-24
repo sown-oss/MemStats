@@ -87,20 +87,20 @@ struct MemStatsTests {
   private final class TopCommandRunnerSpy: @unchecked Sendable {
     private let lock = NSLock()
     private let resultForCall: (Int) throws -> String
-    private var recordedLimits: [Int] = []
+    private var recordedCalls = 0
 
     init(resultForCall: @escaping (Int) throws -> String) {
       self.resultForCall = resultForCall
     }
 
-    var limits: [Int] {
-      lock.withLock { recordedLimits }
+    var callCount: Int {
+      lock.withLock { recordedCalls }
     }
 
-    nonisolated func run(processLimit: Int, timeout _: DispatchTimeInterval) throws -> String {
+    nonisolated func run(timeout _: DispatchTimeInterval) throws -> String {
       let call = lock.withLock {
-        recordedLimits.append(processLimit)
-        return recordedLimits.count
+        recordedCalls += 1
+        return recordedCalls
       }
       return try resultForCall(call)
     }
@@ -682,6 +682,46 @@ struct MemStatsTests {
     #expect(DonutDataBuilder.paletteIndex(for: "root", paletteCount: 0) == 0)
   }
 
+  @Test func donutPaletteAssignmentGivesVisibleUsersDifferentColors() {
+    func assign(_ users: [String], _ previous: [String: Int] = [:]) -> [String: Int] {
+      DonutDataBuilder.assignPaletteIndexes(
+        visibleUsers: users, previous: previous, paletteCount: 8)
+    }
+
+    // These two hash to the same color.
+    #expect(
+      DonutDataBuilder.paletteIndex(for: "root", paletteCount: 8)
+        == DonutDataBuilder.paletteIndex(for: "_windowserver", paletteCount: 8))
+    let pair = assign(["root", "_windowserver"])
+    #expect(pair["root"] != pair["_windowserver"])
+    #expect(assign(["_windowserver", "root"]) == pair)
+
+    let eight = (0..<8).map { "user\($0)" }
+    #expect(Set(assign(eight).values).count == 8)
+    #expect(assign(eight + ["extra"]).values.allSatisfy { (0..<8).contains($0) })
+
+    // Still true once colors run out and have to repeat.
+    let full = assign(eight)
+    let crowded = assign(eight + ["aaa"], full)
+    let settled = assign(eight + ["aaa"], crowded)
+    #expect(settled == crowded)
+    #expect(eight.allSatisfy { settled[$0] == full[$0] })
+
+    // A newcomer never changes the color of a user already shown.
+    let root = assign(["root"])
+    let grown = assign(["_windowserver", "root"], root)
+    #expect(grown["root"] == root["root"])
+    #expect(grown["_windowserver"] != grown["root"])
+
+    // A user that drops out gets the same color back.
+    let without = assign(["_windowserver"], grown)
+    #expect(assign(["_windowserver", "root"], without) == grown)
+    #expect(
+      DonutDataBuilder.assignPaletteIndexes(
+        visibleUsers: ["root"], previous: [:], paletteCount: 0
+      ).isEmpty)
+  }
+
   @Test func historySegmentsPairAdjacentSamplesAndUseEndPressure() {
     let start = Date(timeIntervalSince1970: 1_000)
     let samples = [
@@ -808,6 +848,8 @@ struct MemStatsTests {
     #expect(HistoryHeatmapView.columnCount(for: 328) == 23)
     #expect(HistoryChartStyle.line.toggled == .heatmap)
     #expect(TopListStyle.list.toggled == .treemap)
+    #expect(TopUsersStyle.donut.toggled == .bar)
+    #expect(TopUsersStyle.bar.toggled == .donut)
     #expect(HistoryHeatmapView.columnCount(for: 10) == 0)
     #expect(HistoryHeatmapView.columnCount(for: 11) == 1)
     #expect(HistoryHeatmapView.columnCount(for: 24) == 1)
@@ -825,6 +867,22 @@ struct MemStatsTests {
     let critical = HistoryHeatmapCell(level: 2, pressureLevel: .critical)
     #expect(HistoryHeatmapView.color(for: normal) == HistoryHeatmapView.levelColor(2))
     #expect(HistoryHeatmapView.color(for: critical) != HistoryHeatmapView.levelColor(2))
+  }
+
+  @Test func settingsStoreFallsBackToTheDefaultForInvalidMenuBarStyle() {
+    let suiteName = "MemStatsTests.SettingsStore.MenuBarStyle"
+    let defaults = UserDefaults(suiteName: suiteName)!
+    defaults.removePersistentDomain(forName: suiteName)
+    defaults.set("bogus", forKey: SettingsStore.menuBarStyleKey)
+    #expect(SettingsStore(defaults: defaults).menuBarStyle == .iconAndRAM)
+  }
+
+  @Test func settingsStoreFallsBackToDonutForInvalidTopUsersStyle() {
+    let suiteName = "MemStatsTests.SettingsStore.TopUsersStyle"
+    let defaults = UserDefaults(suiteName: suiteName)!
+    defaults.removePersistentDomain(forName: suiteName)
+    defaults.set("bogus", forKey: SettingsStore.topUsersStyleKey)
+    #expect(SettingsStore(defaults: defaults).topUsersStyle == .donut)
   }
 
   @Test func settingsStoreFallsBackToLineForInvalidHistoryChartStyle() {
@@ -847,6 +905,8 @@ struct MemStatsTests {
     #expect(store.topProcessesCount == 8)
     #expect(store.theme == .system)
     #expect(store.language == .system)
+    #expect(store.menuBarStyle == .iconAndRAM)
+    #expect(store.topUsersStyle == .donut)
     #expect(store.historyChartStyle == .line)
     #expect(store.topAppsStyle == .list)
     #expect(store.topProcessesStyle == .list)
@@ -859,6 +919,8 @@ struct MemStatsTests {
     store.topProcessesCount = 20
     store.theme = .dark
     store.language = .vietnamese
+    store.menuBarStyle = .iconOnly
+    store.topUsersStyle = .bar
     store.historyChartStyle = .heatmap
     store.topAppsStyle = .treemap
     store.glassBackground = true
@@ -870,6 +932,8 @@ struct MemStatsTests {
     #expect(restored.topProcessesCount == 20)
     #expect(restored.theme == .dark)
     #expect(restored.language == .vietnamese)
+    #expect(restored.menuBarStyle == .iconOnly)
+    #expect(restored.topUsersStyle == .bar)
     #expect(restored.historyChartStyle == .heatmap)
     #expect(restored.topAppsStyle == .treemap)
     #expect(restored.topProcessesStyle == .list)
@@ -1356,12 +1420,22 @@ struct MemStatsTests {
     #expect(vm.displayName(for: vm.visibleProcesses[0]) == "b")
   }
 
-  @Test func menuBarPercentHasNoPadding() {
-    #expect(AppDelegate.percentText(5) == "5%")
-    #expect(AppDelegate.percentText(45) == "45%")
-    #expect(AppDelegate.percentText(100) == "100%")
-    #expect(AppDelegate.percentText(150) == "100%")
-    #expect(AppDelegate.percentText(nil) == "\u{2012}\u{2012}%")
+  @Test func menuBarTitleFollowsTheStyle() {
+    let used = UInt64(13.3 * MemoryFormat.bytesPerGigabyte)
+    func titles(_ percent: Int?, _ bytes: UInt64?) -> [String] {
+      MenuBarStyle.allCases.map { $0.title(percent: percent, usedBytes: bytes) }
+    }
+    #expect(titles(83, used) == ["RAM 83%", "83%", "83%", "", "13.3 GB"])
+    #expect(
+      titles(nil, nil) == [
+        "RAM \u{2012}\u{2012}%", "\u{2012}\u{2012}%", "\u{2012}\u{2012}%", "",
+        "\u{2012}\u{2012} GB",
+      ])
+    // No padding, and never above 100%.
+    #expect(MenuBarStyle.percentOnly.title(percent: 5, usedBytes: used) == "5%")
+    #expect(MenuBarStyle.percentOnly.title(percent: 150, usedBytes: used) == "100%")
+    // The item must never be empty, or there is nothing left to click.
+    #expect(MenuBarStyle.allCases.filter { !$0.showsIcon } == [.percentOnly])
   }
 
   @Test func growthHintIDsAreUniquePerUserAndKind() {
@@ -1390,21 +1464,15 @@ struct MemStatsTests {
     #expect(snapshots.map(\.pid) == [10, 11])
   }
 
-  @Test func topCommandUsesFastMemorySnapshotAndPositiveLimit() {
-    let arguments = ProcessSnapshotService.topCommandArguments(processLimit: 0)
-
+  /// A `-n` limit would leave small processes out of the user totals.
+  @Test func topCommandReadsEveryProcess() {
     #expect(
-      arguments == [
+      ProcessSnapshotService.topCommandArguments == [
         "-l", "1",
         "-F",
         "-o", "mem",
         "-stats", "pid,user,mem,command",
-        "-n", "1",
       ])
-    #expect(ProcessSnapshotService.primaryTopProcessLimit == 500)
-    #expect(
-      ProcessSnapshotService.fallbackTopProcessLimit < ProcessSnapshotService.primaryTopProcessLimit
-    )
   }
 
   @Test func processSnapshotUsesPrimaryCommandWhenItSucceeds() throws {
@@ -1416,10 +1484,10 @@ struct MemStatsTests {
     let snapshots = try service.fetchProcesses()
 
     #expect(snapshots.count == 1)
-    #expect(runner.limits == [500])
+    #expect(runner.callCount == 1)
   }
 
-  @Test func processSnapshotRetriesWithSmallerLimitAfterTimeout() throws {
+  @Test func processSnapshotRetriesOnceAfterTimeout() throws {
     let runner = TopCommandRunnerSpy { call in
       if call == 1 {
         throw ProcessSnapshotServiceError.commandTimedOut
@@ -1431,10 +1499,10 @@ struct MemStatsTests {
     let snapshots = try service.fetchProcesses()
 
     #expect(snapshots.count == 1)
-    #expect(runner.limits == [500, 150])
+    #expect(runner.callCount == 2)
   }
 
-  @Test func processSnapshotReportsFallbackFailure() {
+  @Test func processSnapshotReportsRetryFailure() {
     let runner = TopCommandRunnerSpy { call in
       if call == 1 {
         throw ProcessSnapshotServiceError.commandTimedOut
@@ -1446,7 +1514,7 @@ struct MemStatsTests {
     #expect(throws: ProcessSnapshotServiceError.commandFailed(1, "busy")) {
       try service.fetchProcesses()
     }
-    #expect(runner.limits == [500, 150])
+    #expect(runner.callCount == 2)
   }
 
   @MainActor @Test func appStateCoalescesRefreshesWhileSampling() async {
@@ -1735,6 +1803,79 @@ struct MemStatsTests {
     try await Task.sleep(for: .milliseconds(500))
     #expect(window.frame.width > 0)
     #expect(window.frame.height > 0)
+  }
+
+  /// Content left in the closed window would keep redrawing on every sample.
+  @MainActor @Test func settingsWindowReleasesContentAfterClose() async throws {
+    let window = SettingsWindow(
+      contentRect: NSRect(x: 0, y: 0, width: 440, height: 702),
+      styleMask: [.titled, .closable],
+      backing: .buffered,
+      defer: false
+    )
+    window.isReleasedWhenClosed = false
+    window.contentView = NSView()
+    window.makeContent = { NSHostingView(rootView: Text(verbatim: "Settings")) }
+    window.installContent()
+    window.orderFront(nil)
+    weak let firstContent = window.installedContent
+    #expect(firstContent != nil)
+
+    window.close()
+    // Reopened before the release runs, so the content stays.
+    window.orderFront(nil)
+    try await Task.sleep(for: .milliseconds(50))
+    #expect(window.installedContent != nil)
+
+    window.close()
+    try await Task.sleep(for: .milliseconds(200))
+    #expect(window.installedContent == nil)
+    #expect(window.contentView?.subviews.isEmpty == true)
+    #expect(firstContent == nil)
+
+    window.installContent()
+    #expect(window.installedContent != nil)
+  }
+
+  /// Rebuilding the content must not resize the reused window.
+  @MainActor @Test func settingsWindowKeepsItsSizeAfterReopen() async throws {
+    let suiteName = "settings-window-size-\(UUID())"
+    let defaults = try #require(UserDefaults(suiteName: suiteName))
+    defer { defaults.removePersistentDomain(forName: suiteName) }
+    let appState = MemStatsAppState(startSampling: false, defaults: defaults)
+    let window = SettingsWindow(
+      contentRect: NSRect(x: 0, y: 0, width: 440, height: 702),
+      styleMask: [.titled, .closable],
+      backing: .buffered,
+      defer: false
+    )
+    window.isReleasedWhenClosed = false
+    window.contentView = NSView()
+    window.makeContent = {
+      NSHostingView(
+        rootView: SettingsView(
+          appState: appState,
+          loginItemService: LoginItemService(defaults: defaults),
+          onToggleOpenAtLogin: {}
+        )
+      )
+    }
+    window.installContent()
+    window.setContentSize(NSSize(width: 440, height: 702))
+    window.orderFront(nil)
+    try await Task.sleep(for: .milliseconds(300))
+    let firstFrame = window.frame
+
+    window.close()
+    try await Task.sleep(for: .milliseconds(100))
+    #expect(window.installedContent == nil)
+
+    window.installContent()
+    window.orderFront(nil)
+    defer { window.close() }
+    try await Task.sleep(for: .milliseconds(300))
+    #expect(window.frame == firstFrame)
+    #expect(window.contentView?.frame.size == NSSize(width: 440, height: 702))
   }
 
   @Test func commandQAndWAreWindowDismissShortcuts() throws {

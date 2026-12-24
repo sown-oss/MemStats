@@ -75,7 +75,8 @@ All inside **one popup window**.
     * Color is baked into a non-template icon and an attributed title, because the active display's menu bar renders template content and `contentTintColor` as monochrome
     * Title uses monospaced digits with no padding; the item has a variable length and fits the text, so its width only changes when the digit count changes (for example 9% to 10%)
     * Before the first sample the title reads `RAM ‒‒%` (figure dashes) in a neutral color, instead of a green `RAM 0%`
-  * Tooltip and VoiceOver label: `Memory 45%, pressure Normal`
+  * Styles (`menuBarStyle`): `Icon and RAM` (default, above), `Icon and percent`, `Percent only`, `Icon only`, `Icon and size` (used RAM, one decimal, for example `13.3 GB`). All keep the pressure color. Picked in Settings or in the context menu's `Menu bar` submenu, which write the same setting
+  * Tooltip and VoiceOver label (the same for every style): `Memory 45%, pressure Normal`
 
 * Click:
   → show **popover (main UI)**
@@ -90,6 +91,7 @@ All inside **one popup window**.
 ```text
 • Open at Login [✓]
 • Show System Users [✓]
+• Menu bar ▸ (5 styles, see above)
 ---
 • Settings…   ⌘,
 • About
@@ -159,10 +161,11 @@ Process timer (top):                        default every 5s, setting 3-60s
   * Changing an interval in Settings works the same way: the new interval counts from the last sample.
   * Only one sample of a kind runs at a time. An immediate request while one is running marks one follow-up sample instead of queueing another run, so repeated `Refresh Now` clicks run `top` at most once more. A timer tick that lands during a running sample is skipped.
 * `Refresh Now` samples memory and processes immediately and pushes each timer's next tick a full interval out.
-* `top` gets 6s for the normal 500-process snapshot (it takes about 1.4s on an idle machine). If
-  that run times out, it is stopped and retried with 150 processes for up to 4s, so the process
-  section can still update during a busy system. Only a primary timeout triggers this fallback;
-  if the fallback fails, its error is surfaced. Other launch/read errors are surfaced directly.
+* `top` lists every process, with no `-n` limit: it reads them all either way (0.72s CPU for 150,
+  500 or all 840, measured 2026-12-24), and a limit hid small processes from the user totals. It
+  gets 6s. If that run times out, it is stopped and retried once for up to 4s. The retry is a full
+  snapshot too, since a shorter one lowers user totals and makes the next sample look like a sudden
+  jump. Only a timeout triggers the retry; if the retry fails, its error is surfaced. Other launch/read errors are surfaced directly.
   Including the one-second stop grace period, the worst-case retry path is about 12s. Output is
   only read after both pipe readers finish.
 * The `top` mem column can end with `+` or `-` (changed since the last sample); the marker is ignored, and values are clamped before converting to bytes.
@@ -185,7 +188,7 @@ Process timer (top):                        default every 5s, setting 3-60s
 
 * Runtime snapshot:
 
-  * keep a broader process set (for example top 500 from `top`) to support donut/user aggregation accurately
+  * keep every process from `top`, so donut and user totals are complete
 * UI list:
 
   * show the top N processes in the popover (Settings, default 8)
@@ -209,15 +212,26 @@ Process timer (top):                        default every 5s, setting 3-60s
 * If slice < 2% → merge into "Others"
 * Memory not covered by sampled processes → "Unattributed Used"
 * Sort users by memory DESC
-* User colors are picked with a stable hash (FNV-1a) so a user keeps the same color across launches
+* User colors are picked with a stable hash (FNV-1a) so a user keeps the same color across launches. When two users with their own slice hash to the same color, the newcomer (or the later name, when both appear together) takes a free color, and nobody changes color while visible. With more than 8 such users, colors repeat
 * "Others" is system gray; "Unattributed Used" is an opaque gray that is darker in light mode and lighter in dark mode, so it stays distinct from "Others" and keeps at least 3:1 contrast with the background
 
-### Center label
+### Chart style
+
+* Two styles: `Donut` (default, the user list sits to its right) and `Bar` (one horizontal bar, the user list sits below it)
+* A bordered button in the header and the Top Users row of Settings > Popover sections switch it, the same way as the other sections. Both write `topUsersStyle`. `Clear Filter` shows to the left of that button, so the button never moves
+* The bar uses the same slices, order, colors, hover and click as the donut
+
+### User list
+
+* One row per slice except "Free": swatch, name, memory and % of total RAM, in slice order. Long names truncate and show in full on hover
+* Hovering a row highlights its slice, and clicking a user row filters like clicking the slice. The selected user is semibold
+
+### Center label (donut only)
 
 * Default: `% used RAM`
 * Focused slice (hover or selected): slice label + `%`
 
-### Info row (below the donut)
+### Info row (below the chart and list)
 
 * Left: `All Users`, or the focused slice label
 * Right:
@@ -284,7 +298,7 @@ Process timer (top):                        default every 5s, setting 3-60s
 ### Chart style
 
 * Two styles: `Line` (default, described below) and `Heatmap`
-* A small bordered button in the History header (same placement as Clear Filter in Top Users, overlaid so it does not shift the layout) switches style; the History row of Settings > Popover sections has a matching picker. Both write the same persisted setting (`historyChartStyle`), so they never disagree
+* A small bordered button in the History header (overlaid so it does not shift the layout) switches style; the History row of Settings > Popover sections has a matching picker. Both write the same persisted setting (`historyChartStyle`), so they never disagree
 * Heatmap is a GitHub-style grid of 7 rows, filled column by column, newest sample in the last column; slots without a sample stay empty. It shows as many of the newest samples as fit the width
 * Green intensity has 4 levels, scaled to the lowest and highest used RAM in the visible samples (a flat window shows one mid level). Warning and critical samples use their pressure color instead
 * The heatmap is not scrollable and has no selected user series; its legend shows one Less to More key (4 green levels, then orange for warning and red for critical), used RAM and the pressure badge. VoiceOver reads the same "Memory history" summary as the line chart
@@ -487,7 +501,7 @@ DispatchQueue.global(qos: .utility)
 
 ### 11.2 Debounce updates
 
-* Applies to the menu bar title only: it is redrawn when used RAM moved by at least max(100 MB, 1% of total RAM) since the last redraw, or when the pressure level changed
+* Applies to the menu bar title only: it is redrawn when used RAM moved by at least max(100 MB, 1% of total RAM) since the last redraw, or when the pressure level changed. `Icon and size` is also redrawn whenever its rounded size changes
 * The popover updates on every sample (it is only sampled at the active interval while open)
 
 ---
@@ -576,8 +590,10 @@ closes the popover. When the popup is open, ⌘, opens Settings directly and clo
 | --- | --- | --- |
 | Update interval (RAM, pressure, swap, menu bar, history) | 1, 2, 3, 5, 10, 15, 30, 60s | 5s |
 | Update interval for top processes (`top`) | 3, 5, 10, 15, 30, 60s | 5s |
+| Menu bar | Icon and RAM / Icon and percent / Percent only / Icon only / Icon and size | Icon and RAM |
 | Popover sections: shown | Top Users, History, Top Apps, Top Processes | all shown |
 | Popover sections: order | Move Up / Move Down | Top Users, History, Top Apps, Top Processes |
+| Top users style (Top Users row) | Donut / Bar | Donut |
 | History chart style (History row) | Line / Heatmap | Line |
 | Top apps style (Top Apps row) | List / Treemap | List |
 | Top processes style (Top Processes row) | List / Treemap | List |
@@ -588,9 +604,9 @@ closes the popover. When the popup is open, ⌘, opens Settings directly and clo
 
 * Stored in `UserDefaults`, applied right away. A stored value outside the options falls back to the default.
 * `top` takes about 1.4s per run, so the process interval starts at 3s. Short intervals cost more CPU, mostly for the process timer.
-* Window: a self-managed `NSWindow` + `NSHostingController` (the app is an `LSUIElement` accessory, and opening a SwiftUI `Settings` scene from an `NSMenu` is not reliable). Opening it activates the app and brings the window to the front; reopening reuses the same window. ⌘Q and ⌘W close Settings only, without terminating the app. The popup handles the same shortcuts locally. The app is terminated from the context menu's Quit item, including its ⌘Q equivalent while the menu is open.
+* Window: a self-managed `NSWindow` + `NSHostingView` (the app is an `LSUIElement` accessory, and opening a SwiftUI `Settings` scene from an `NSMenu` is not reliable). Opening it activates the app and brings the window to the front; reopening reuses the same window. Its content is released after it closes and rebuilt when it opens, so it does not redraw while hidden. ⌘Q and ⌘W close Settings only, without terminating the app. The popup handles the same shortcuts locally. The app is terminated from the context menu's Quit item, including its ⌘Q equivalent while the menu is open.
 * Layout: `Form` with `.formStyle(.grouped)` and `.menu` pickers, grouped by topic (theme and language, popover sections, glass, intervals, row counts, Open at Login + Show System Users, About, Support Us). The context menu's `Support Us…` and the Settings button `Sponsor this project` open the GitHub repository page, whose Sponsor button lists the funding options from `.github/FUNDING.yml`.
-* Popover sections: one row per section with a checkbox (a long translated name truncates with "…" and shows in full on hover), a style picker in a fixed-width column (Top Users has none, so its slot stays empty to keep the move buttons aligned), then Move Up and Move Down. The picker is greyed out while its section is hidden. The last shown section's checkbox is disabled, so the popover is never empty. Reset to Default restores all sections in the default order; it keeps the chart styles.
+* Popover sections: one row per section with a checkbox (a long translated name truncates with "…" and shows in full on hover), a style picker in a fixed-width column, then Move Up and Move Down. The picker is greyed out while its section is hidden. The last shown section's checkbox is disabled, so the popover is never empty. Reset to Default restores all sections in the default order; it keeps the chart styles.
 * About section: the app version and build, plus two buttons that only open the browser (the app makes no network request):
   * Check for Updates… opens `github.com/sown-oss/MemStats/releases/latest`. There is no version check; the user compares it with the version shown above.
   * Report a Bug… opens the issue form `.github/ISSUE_TEMPLATE/bug_report.yml` (`issues/new?template=bug_report.yml`) with a `[Bug] ` title, the `bug` label and its Environment field (id `environment`) filled in: app version and build, macOS version, Mac model and architecture, the app language with the first three macOS languages, and the memory and process intervals, History style and glass setting. The form also asks for the kind of problem, a zipped `.ips` crash report and `footprint` / `ps` readings. A unit test checks that the form still has the field id the app fills in. `config.yml` keeps blank issues enabled, because Report a Bug in 1.3.0 and earlier opens a blank issue with a filled-in `body`.

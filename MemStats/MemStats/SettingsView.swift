@@ -33,6 +33,11 @@ struct SettingsView: View {
             Text(language.displayName).tag(language)
           }
         }
+        Picker("Menu bar", selection: $settings.menuBarStyle) {
+          ForEach(MenuBarStyle.allCases) { style in
+            Text(LocalizedStringKey(style.displayName)).tag(style)
+          }
+        }
       }
 
       Section {
@@ -207,14 +212,15 @@ struct SettingsView: View {
   /// Fits the longest style name ("Carte de chaleur") without truncating.
   private static let stylePickerWidth: CGFloat = 140
 
-  /// Top Users has no style, so its row keeps an empty slot to line up the move buttons.
   @ViewBuilder
   private func stylePicker(_ section: PopoverSection) -> some View {
     switch section {
     case .topUsers:
-      Color.clear
-        .frame(height: 1)
-        .accessibilityHidden(true)
+      Picker("Top users style", selection: $settings.topUsersStyle) {
+        ForEach(TopUsersStyle.allCases) { style in
+          Text(LocalizedStringKey(style.displayName)).tag(style)
+        }
+      }
     case .history:
       Picker("History chart style", selection: $settings.historyChartStyle) {
         ForEach(HistoryChartStyle.allCases) { style in
