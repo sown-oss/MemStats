@@ -39,6 +39,12 @@ document.getElementById('dark').onchange=e=>{
 
 SETS = [
     {
+        "dir": "app", "boards": "boards", "title": "MemStats screens",
+        "note": "Every screen and state of the app, with sample data.",
+        "colors": ("#F3F4F6", "#1C1F24", "#565C66", "#E1E5EB"),
+        "dark": True,
+    },
+    {
         "dir": "v1.4.0", "boards": "boards", "title": "MemStats 1.4.0 mockups",
         "note": "Options drawn on 2026-12-24, before the code. Dark only.",
         "colors": ("#F3F4F6", "#1C1F24", "#565C66", "#E1E5EB"),

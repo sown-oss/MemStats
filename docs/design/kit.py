@@ -18,7 +18,7 @@ GAP = 60
 
 
 class Kit:
-    def __init__(self, folder, css, fonts, lang="en"):
+    def __init__(self, folder, css, fonts="", lang="en"):
         self.folder = Path(folder)
         self.css = css.strip()
         self.fonts = fonts
@@ -39,7 +39,7 @@ class Kit:
 
     def board(self, name, title, body, size=PHONE):
         """Adds <name>.dc.html. `body` fills a fixed box of `size`."""
-        self.sections[-1][1].append((f"{name}.dc.html", title, body, size))
+        self.sections[-1][1].append((f"{name}.dc.html", title, body, size, self.lang))
 
     def save(self):
         out = self.folder / "boards"
@@ -49,8 +49,8 @@ class Kit:
         for section, boards in self.sections:
             canvas["sections"].append({"title": section, "boards": [b[0] for b in boards]})
             x = 0
-            for name, title, body, (w, h) in boards:
-                (out / name).write_text(self._page(title, body, w, h))
+            for name, title, body, (w, h), lang in boards:
+                (out / name).write_text(self._page(title, body, w, h, lang))
                 canvas["order"].append(name)
                 canvas["boards"][name] = {"x": x, "y": y, "w": w, "h": h, "title": title}
                 x += w + GAP
@@ -61,9 +61,10 @@ class Kit:
         (out / "canvas.json").write_text(json.dumps(canvas, ensure_ascii=False, indent=1) + "\n")
         print(len(canvas["order"]), "boards in", out)
 
-    def _page(self, title, body, w, h):
+    def _page(self, title, body, w, h, lang):
+        fonts = f'<link href="{html.escape(self.fonts)}" rel="stylesheet">\n' if self.fonts else ""
         return f"""<!doctype html>
-<html lang="{self.lang}">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <title>{html.escape(title)}</title>
@@ -76,8 +77,7 @@ theme();addEventListener('hashchange',theme);
 <body>
 <x-dc>
 <helmet>
-<link href="{html.escape(self.fonts)}" rel="stylesheet">
-<style>
+{fonts}<style>
 {self.css}
 </style>
 </helmet>
