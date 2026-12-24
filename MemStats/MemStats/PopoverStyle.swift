@@ -5,7 +5,12 @@ import SwiftUI
 enum PopoverStyle {
   /// Stable per-user color. Green, orange and red are left out so a user never looks like the
   /// "Free" slice or a pressure level.
-  static let userPalette: [Color] = [.blue, .purple, .mint, .indigo, .teal, .cyan, .pink, .brown]
+  static let userPalette: [Color] = [
+    .blue, .purple, .mint, .indigo, .teal, .cyan, magenta, .brown,
+  ]
+
+  /// System pink is close to the red of critical pressure, so this leans towards purple.
+  private static let magenta = Color(red: 0.85, green: 0.30, blue: 0.65)
 
   /// `indexes` holds the colors given to users with their own slice, see
   /// `DonutDataBuilder.assignPaletteIndexes`. Anyone else uses the plain hash.
