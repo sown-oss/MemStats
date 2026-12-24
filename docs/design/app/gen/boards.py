@@ -493,9 +493,9 @@ def menu(items, style, tick=False):
     return f'<div class="menu{" tick" if tick else ""}" style="{style}">{out}</div>'
 
 
-def status(text="83%", color="var(--green)", on=False):
+def status(text="RAM 83%", color="var(--green)", on=False, icon=True):
     back = "background:color-mix(in srgb,var(--ink) 14%,transparent);" if on else ""
-    return f'<span class="r mem" style="{back}color:{color}">{line(CHIP, 16, 1.2)}RAM {text}</span>'
+    return f'<span class="r mem" style="{back}color:{color}">{line(CHIP, 16, 1.2) if icon else ""}{text}</span>'
 
 
 def desktop(item, over="", glass=False):
@@ -504,10 +504,18 @@ def desktop(item, over="", glass=False):
     )
 
 
+# name, text, has an icon
+BAR_STYLES = [("Icon and RAM", "RAM 71%", True), ("Icon and percent", "71%", True), ("Percent only", "71%", False), ("Icon only", "", True), ("Icon and size", "11.3 GB", True)]
+
+
+def style_menu(picked="Icon and RAM"):
+    return menu([(n, None, "✓" if n == picked else "", True) for n, _, _ in BAR_STYLES], f"right:{216 if lang == 'vi' else 181}px;top:80px", tick=True)
+
+
 def options(approval=False):
     login = ("Open at Login (needs approval)", None, "–", True) if approval else ("Open at Login", None, "✓", True)
     return menu(
-        [login, ("Show System Users", None, "✓", True), None, ("Settings…", "⌘,", "", True), "Support Us…", "About", ("Quit", "⌘Q", "", True)],
+        [login, ("Show System Users", None, "✓", True), ("Menu bar", "›", "", True), None, ("Settings…", "⌘,", "", True), "Support Us…", "About", ("Quit", "⌘Q", "", True)],
         "right:20px;top:30px", tick=True,
     )
 
@@ -558,7 +566,7 @@ def settings(rows, glass=False, approval=False, reset=True, language="English", 
     slow = slow.replace("%1$lld", "15").replace("%2$lld", "60").replace("%lld", "15", 1).replace("%lld", "60")
     gap = '<div style="height:10px"></div>'
     body = (
-        group(pick("Theme", t(theme)), pick("Language", language))
+        group(pick("Theme", t(theme)), pick("Language", language), pick("Menu bar", t("Icon and RAM")))
         + f'<div class="b" style="padding:31px 10px 9.500px">{t("Popover sections")}</div>' + f'<div class="grp">{sections}</div>'
         + foot(t("Choose which sections show, their order and style. At least one stays shown."))
         + group(*glass_rows) + foot(t("Shows the desktop behind the window. Ignored when Reduce Transparency is on."))
@@ -587,7 +595,7 @@ FORCE = ("Unsaved changes will be lost.", "Processes of other users keep running
 
 def on_desktop(content, glass=False):
     over = f'<div class="arrow" style="right:240px;top:30px"></div><div class="pop" style="right:60px;top:40px">{content}</div>'
-    return desktop(status("71%", on=True) + '<span style="width:52px"></span>', over, glass)
+    return desktop(status("RAM 71%", on=True) + '<span style="width:52px"></span>', over, glass)
 
 
 def at_bottom(content):
@@ -645,17 +653,20 @@ kit.board("Quit-fails", "Every failure text", '<div style="padding:16px;width:38
 
 kit.section("Menu bar")
 BAR = (440, 250)
-kit.board("Bar-menu", "Options menu", desktop(status("71%", on=True), options()), BAR)
-kit.board("Bar-approval", "Options, login needs approval", desktop(status("71%", on=True), options(True)), BAR)
-STATES = [("83%", "var(--green)", "Normal"), ("91%", "var(--orange)", "Warning"), ("97%", "var(--red)", "Critical"), ("‒‒%", "var(--mid)", "Before the first sample")]
+kit.board("Bar-menu", "Options menu", desktop(status("RAM 71%", on=True), options()), BAR)
+kit.board("Bar-approval", "Options, login needs approval", desktop(status("RAM 71%", on=True), options(True)), BAR)
+kit.board("Bar-styles-menu", "Options menu, picking a style", desktop(status("RAM 71%", on=True), options() + style_menu()), BAR)
+kit.board("Bar-styles", "The 5 menu bar styles", '<div style="padding:14px 20px;font-size:13px">' + "".join(
+    f'<div class="r" style="height:40px"><span style="width:180px">{status(v, icon=i)}</span><span class="m">{t(n)}</span></div>' for n, v, i in BAR_STYLES) + "</div>", (440, 228))
+STATES = [("RAM 83%", "var(--green)", "Normal"), ("RAM 91%", "var(--orange)", "Warning"), ("RAM 97%", "var(--red)", "Critical"), ("RAM ‒‒%", "var(--mid)", "Before the first sample")]
 kit.board("Bar-states", "Menu bar item states", '<div style="padding:18px 20px;font-size:13px">' + "".join(
     f'<div class="r" style="height:48px"><span style="width:180px">{status(v, c)}</span><span class="m">{n}</span></div>' for v, c, n in STATES) + "</div>", (440, 228))
 
 kit.section("Settings")
 DEFAULT = [("Top Users", "Donut", True), ("History", "Line", True), ("Top Apps", "List", True), ("Top Processes", "List", True)]
 CUSTOM = [("Top Users", "Bar", True), ("History", "Heatmap", True), ("Top Processes", "List", True), ("Top Apps", "List", False)]
-kit.board("Set-1", "Settings, default (the window shows 734 pt, the rest scrolls)", settings(DEFAULT, reset=False), (440, 1150))
-kit.board("Set-2", "Settings, changed, login needs approval", settings(CUSTOM, glass=True, approval=True), (440, 1272))
+kit.board("Set-1", "Settings, default (the window shows 734 pt, the rest scrolls)", settings(DEFAULT, reset=False), (440, 1188))
+kit.board("Set-2", "Settings, changed, login needs approval", settings(CUSTOM, glass=True, approval=True), (440, 1310))
 NOTE = (440, 300)
 kit.board("Alert-1", "Login needs approval", alert("Allow MemStats to open at login", "macOS needs your approval. Turn on MemStats in System Settings > General > Login Items & Extensions.", "Open System Settings", "Cancel"), NOTE)
 kit.board("Alert-2", "Login could not change", alert("Could not update Open at Login", "Operation not permitted", "OK"), NOTE)
@@ -665,6 +676,7 @@ lang = kit.lang = "vi"
 kit.board("Vi-1", "Popover", popover(top_users(), history(), top_apps(), top_processes()), SIZE)
 kit.board("Vi-2", "Lists", popover(top_apps(), top_processes()), SIZE)
 kit.board("Vi-3", "Confirm Force Quit", popover(top_apps(swap={"Safari": lambda _: ask(t("Force Quit “%@”?", "Safari"), FORCE, "Force Quit")}), top_processes()), SIZE)
-kit.board("Vi-4", "Options menu", desktop(status("71%", on=True), options()), BAR)
-kit.board("Vi-5", "Settings", settings(DEFAULT, reset=False, language="Tiếng Việt"), (440, 1150))
+kit.board("Vi-4", "Options menu", desktop(status("RAM 71%", on=True), options()), BAR)
+kit.board("Vi-6", "Options menu, picking a style", desktop(status("RAM 71%", on=True), options() + style_menu()), BAR)
+kit.board("Vi-5", "Settings", settings(DEFAULT, reset=False, language="Tiếng Việt"), (440, 1188))
 kit.save()

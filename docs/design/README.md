@@ -21,7 +21,6 @@ After adding or renaming a 1.4.0 board, only the second command is needed.
 
 - App icons are simple drawings, not the real ones.
 - Settings show the whole page. The window is 734 pt high and scrolls.
-- The menu bar styles added after December 25, 2026 have no board yet.
 - The alerts and the glass background were drawn from the code, not checked against a running app.
 
 No images here: the HTML shows the same thing.

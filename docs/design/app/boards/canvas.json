@@ -33,6 +33,8 @@
   "Quit-fails.dc.html",
   "Bar-menu.dc.html",
   "Bar-approval.dc.html",
+  "Bar-styles-menu.dc.html",
+  "Bar-styles.dc.html",
   "Bar-states.dc.html",
   "Set-1.dc.html",
   "Set-2.dc.html",
@@ -42,6 +44,7 @@
   "Vi-2.dc.html",
   "Vi-3.dc.html",
   "Vi-4.dc.html",
+  "Vi-6.dc.html",
   "Vi-5.dc.html"
  ],
  "boards": {
@@ -269,8 +272,22 @@
    "h": 250,
    "title": "Options, login needs approval"
   },
-  "Bar-states.dc.html": {
+  "Bar-styles-menu.dc.html": {
    "x": 1000,
+   "y": 2700,
+   "w": 440,
+   "h": 250,
+   "title": "Options menu, picking a style"
+  },
+  "Bar-styles.dc.html": {
+   "x": 1500,
+   "y": 2700,
+   "w": 440,
+   "h": 228,
+   "title": "The 5 menu bar styles"
+  },
+  "Bar-states.dc.html": {
+   "x": 2000,
    "y": 2700,
    "w": 440,
    "h": 228,
@@ -280,14 +297,14 @@
    "x": 0,
    "y": 3070,
    "w": 440,
-   "h": 1150,
+   "h": 1188,
    "title": "Settings, default (the window shows 734 pt, the rest scrolls)"
   },
   "Set-2.dc.html": {
    "x": 500,
    "y": 3070,
    "w": 440,
-   "h": 1272,
+   "h": 1310,
    "title": "Settings, changed, login needs approval"
   },
   "Alert-1.dc.html": {
@@ -306,37 +323,44 @@
   },
   "Vi-1.dc.html": {
    "x": 0,
-   "y": 4462,
+   "y": 4500,
    "w": 380,
    "h": 540,
    "title": "Popover"
   },
   "Vi-2.dc.html": {
    "x": 440,
-   "y": 4462,
+   "y": 4500,
    "w": 380,
    "h": 540,
    "title": "Lists"
   },
   "Vi-3.dc.html": {
    "x": 880,
-   "y": 4462,
+   "y": 4500,
    "w": 380,
    "h": 540,
    "title": "Confirm Force Quit"
   },
   "Vi-4.dc.html": {
    "x": 1320,
-   "y": 4462,
+   "y": 4500,
    "w": 440,
    "h": 250,
    "title": "Options menu"
   },
-  "Vi-5.dc.html": {
+  "Vi-6.dc.html": {
    "x": 1820,
-   "y": 4462,
+   "y": 4500,
    "w": 440,
-   "h": 1150,
+   "h": 250,
+   "title": "Options menu, picking a style"
+  },
+  "Vi-5.dc.html": {
+   "x": 2320,
+   "y": 4500,
+   "w": 440,
+   "h": 1188,
    "title": "Settings"
   }
  },
@@ -396,6 +420,8 @@
    "boards": [
     "Bar-menu.dc.html",
     "Bar-approval.dc.html",
+    "Bar-styles-menu.dc.html",
+    "Bar-styles.dc.html",
     "Bar-states.dc.html"
    ]
   },
@@ -415,6 +441,7 @@
     "Vi-2.dc.html",
     "Vi-3.dc.html",
     "Vi-4.dc.html",
+    "Vi-6.dc.html",
     "Vi-5.dc.html"
    ]
   }

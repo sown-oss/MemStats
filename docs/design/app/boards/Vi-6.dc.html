@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Options menu, picking a style</title>
+<script src="./support.js"></script>
+<script>
+function theme(){document.documentElement.classList.toggle('dark',location.hash==='#dark')}
+theme();addEventListener('hashchange',theme);
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+:root{--win:#fff;--box:#f7f7f7;--btn:#ebebeb;--fbtn:#e4e4e4;--line:#e6e6e6;--fline:#ebebeb;--ink:rgba(0,0,0,.85);
+--mid:rgba(0,0,0,.5);--dim:rgba(0,0,0,.26);--grid:rgba(0,0,0,.27);--empty:rgba(0,0,0,.08);--hover:rgba(0,0,0,.08);
+--gray:#8e8e93;--green:#34c759;--orange:#ff8d28;--red:#ff383c;--teal:#00c3d0;--mint:#00c8b3;--brown:#ac7f5e;
+--rest:#636366;--accent:#007aff;--mat:rgba(238,238,238,.8);--menu:rgba(246,246,246,.92);--edge:rgba(0,0,0,.16);
+--off:#dcdcdc;--glass:rgba(255,255,255,.52);--wall:linear-gradient(160deg,#9cc3ee,#c9b6ea 55%,#f2b9b4)}
+.dark{--win:#1e1e1e;--box:#252525;--btn:#303030;--fbtn:#363636;--line:#343434;--fline:#2f2f2f;--ink:rgba(255,255,255,.85);
+--mid:rgba(255,255,255,.55);--dim:rgba(255,255,255,.25);--grid:rgba(255,255,255,.25);--empty:rgba(255,255,255,.08);
+--hover:rgba(255,255,255,.08);--gray:#98989d;--green:#30d158;--orange:#ff9230;--red:#ff4245;--teal:#00d2e0;--mint:#00dac3;
+--brown:#b78a66;--rest:#c6c6c9;--mat:rgba(44,44,44,.8);--menu:rgba(44,44,44,.92);--edge:rgba(255,255,255,.22);
+--off:#424242;--glass:rgba(30,30,30,.52);--wall:linear-gradient(160deg,#1d3557,#3b2a5e 55%,#6b2f42);color-scheme:dark}
+*{box-sizing:border-box}body{margin:0}
+.screen{position:relative;overflow:hidden;background:var(--win);color:var(--ink);
+font:10px/13px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.r{display:flex;align-items:center}.g{flex:1}.m{color:var(--mid)}.b{font-weight:600}.w{white-space:nowrap}
+.top{height:45px;border-bottom:1px solid var(--line);padding:0 16px;position:relative}
+.top b{position:absolute;left:0;right:0;text-align:center;font:600 15px/20px -apple-system,system-ui,sans-serif}
+.body{padding:14px 16px 0}
+.sec{margin-bottom:10px}
+.head{height:20px;margin-bottom:1px;padding-left:10px;gap:8px}
+.head h3{margin:0;font:700 13px/16px -apple-system,system-ui,sans-serif;white-space:nowrap}.head h3 i{font-style:normal;color:var(--mid);font-weight:600}
+.btn{height:20px;border-radius:5px;background:var(--btn);padding:0 10px;font-size:11px;line-height:20px;white-space:nowrap}
+.box{background:var(--box);border-radius:12px;padding:5px;position:relative}
+.list>*+*{margin-top:8px}
+.sw{width:10px;height:10px;border-radius:2px;flex:none}
+.th{font-weight:600;color:var(--mid)}
+.row{height:16px;border-radius:4px}.row.on{background:var(--hover);box-shadow:0 0 0 3px var(--hover)}
+.num{text-align:right;color:var(--mid);flex:none}
+.mono{font-family:ui-monospace,Menlo,monospace;color:var(--mid)}
+.tile{position:absolute;border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+gap:1px;overflow:hidden;white-space:nowrap}
+.tile .r{gap:3px;font-weight:600}.tile::before{content:"";position:absolute;inset:0;background:var(--t);opacity:var(--o)}
+.tile>*{position:relative}
+.ask{border-radius:6px;border:1px solid color-mix(in srgb,var(--red) 50%,transparent);padding:8px;
+background:color-mix(in srgb,var(--red) 2%,var(--mat));backdrop-filter:blur(8px)}
+.ask p{margin:0 0 4px}.ask .r{justify-content:flex-end;gap:8px}
+.ask .btn{background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.ask .btn.go{background:var(--red);color:#fff}
+.err{color:var(--red)}
+.pill{background:var(--mat);border-radius:9px;padding:2px 6px;gap:4px;display:inline-flex;align-items:center;backdrop-filter:blur(8px)}
+.menu{position:absolute;background:var(--menu);border:1px solid var(--edge);border-radius:12px;padding:5px;
+box-shadow:0 8px 24px rgba(0,0,0,.28);font-size:13px;line-height:22px;backdrop-filter:blur(20px);z-index:3}
+.menu div{display:flex;padding:0 11px;white-space:nowrap;border-radius:6px}.menu.tick div{padding-left:22px;position:relative}
+.menu.tick i{position:absolute;left:7px;font-style:normal}.menu .off{color:var(--dim)}
+.menu kbd{font:inherit;color:var(--mid);margin-left:auto;padding-left:28px}.menu hr{border:0;border-top:1px solid var(--edge);margin:5px 11px}
+.form{padding:20px;font-size:13px;line-height:16px}
+.grp{background:var(--box);border-radius:10px;padding:0 10px}
+.grp>.r{height:37.5px}.grp>.r.tall{height:45px}.grp>*+*{border-top:1px solid var(--fline)}
+.foot{font-size:10px;line-height:13px;color:var(--mid);padding:10px 10px 0;width:392px}
+.pick{width:20px;height:20px;border-radius:10px;background:var(--fbtn);display:flex;align-items:center;justify-content:center;margin:0 3px 0 12px}
+.fbtn{height:24px;border-radius:6px;background:var(--fbtn);padding:0 12px;line-height:24px}
+.tog{width:36px;height:16px;border-radius:8px;background:var(--off);padding:1px;display:flex}
+.tog::after{content:"";width:21px;height:14px;border-radius:7px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tog.on{background:var(--accent);justify-content:flex-end}
+.chk{width:16px;height:16px;border-radius:4px;background:var(--off);margin-right:5px;display:flex;align-items:center;justify-content:center}
+.chk.on{background:var(--accent);color:#fff}
+.bar{height:32px;padding:0 10px;font:600 13px/32px -apple-system,system-ui,sans-serif;gap:8px}
+.dot{width:12px;height:12px;border-radius:6px}
+.wall{position:absolute;inset:0;background:var(--wall)}
+.mb{position:absolute;left:0;right:0;top:0;height:28px;padding:0 14px;gap:16px;justify-content:flex-end;
+background:color-mix(in srgb,var(--win) 35%,transparent);font-size:13px;line-height:28px}
+.mem{gap:5px;padding:0 7px;height:22px;line-height:22px;border-radius:5px;font-weight:500}
+.pop{position:absolute;width:380px;height:540px;border-radius:14px;overflow:hidden;background:var(--win);
+box-shadow:0 0 0 .5px var(--edge),0 12px 40px rgba(0,0,0,.35)}
+.arrow{position:absolute;width:20px;height:10px;background:var(--win);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.gl .pop,.gl .arrow{background:var(--glass)}.gl .pop{backdrop-filter:blur(30px)}
+.gl .box{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.alert{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:260px;border-radius:18px;padding:18px 16px 16px;
+background:var(--menu);box-shadow:0 0 0 .5px var(--edge),0 16px 50px rgba(0,0,0,.35);font-size:11px;line-height:14px}
+.alert b{display:block;font-size:13px;line-height:16px;margin:12px 0 6px}
+.alert .do{height:28px;border-radius:14px;background:var(--fbtn);font-size:13px;line-height:28px;text-align:center;margin-top:8px}
+.alert .do.go{background:var(--accent);color:#fff}
+</style>
+</helmet>
+<div class="screen" style="width:440px;height:250px">
+<div class=""><div class="wall"></div><div class="r mb"><span class="r mem" style="background:color-mix(in srgb,var(--ink) 14%,transparent);color:var(--green)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;"><path d="M3 7h18v9H3zM7 10h3v3H7zM14 10h3v3h-3zM6 16v3M10 16v3M14 16v3M18 16v3"/></svg>RAM 71%</span><span>Th 6 25 thg 12  10:30</span></div><div class="menu tick" style="right:20px;top:30px"><div><i>✓</i>Mở khi đăng nhập</div><div><i>✓</i>Hiện người dùng hệ thống</div><div>Thanh menu<kbd>›</kbd></div><hr><div>Cài đặt…<kbd>⌘,</kbd></div><div>Ủng hộ chúng tôi…</div><div>Giới thiệu</div><div>Thoát<kbd>⌘Q</kbd></div></div><div class="menu tick" style="right:216px;top:80px"><div><i>✓</i>Biểu tượng và RAM</div><div>Biểu tượng và %</div><div>Chỉ %</div><div>Chỉ biểu tượng</div><div>Biểu tượng và dung lượng</div></div></div>
+</div>
+</x-dc>
+</body>
+</html>
