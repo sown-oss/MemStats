@@ -159,10 +159,11 @@ Process timer (top):                        default every 5s, setting 3-60s
   * Changing an interval in Settings works the same way: the new interval counts from the last sample.
   * Only one sample of a kind runs at a time. An immediate request while one is running marks one follow-up sample instead of queueing another run, so repeated `Refresh Now` clicks run `top` at most once more. A timer tick that lands during a running sample is skipped.
 * `Refresh Now` samples memory and processes immediately and pushes each timer's next tick a full interval out.
-* `top` gets 6s for the normal 500-process snapshot (it takes about 1.4s on an idle machine). If
-  that run times out, it is stopped and retried with 150 processes for up to 4s, so the process
-  section can still update during a busy system. Only a primary timeout triggers this fallback;
-  if the fallback fails, its error is surfaced. Other launch/read errors are surfaced directly.
+* `top` lists every process, with no `-n` limit: it reads them all either way (0.72s CPU for 150,
+  500 or all 840, measured 2026-12-24), and a limit hid small processes from the user totals. It
+  gets 6s. If that run times out, it is stopped and retried once for up to 4s. The retry is a full
+  snapshot too, since a shorter one lowers user totals and makes the next sample look like a sudden
+  jump. Only a timeout triggers the retry; if the retry fails, its error is surfaced. Other launch/read errors are surfaced directly.
   Including the one-second stop grace period, the worst-case retry path is about 12s. Output is
   only read after both pipe readers finish.
 * The `top` mem column can end with `+` or `-` (changed since the last sample); the marker is ignored, and values are clamped before converting to bytes.
@@ -185,7 +186,7 @@ Process timer (top):                        default every 5s, setting 3-60s
 
 * Runtime snapshot:
 
-  * keep a broader process set (for example top 500 from `top`) to support donut/user aggregation accurately
+  * keep every process from `top`, so donut and user totals are complete
 * UI list:
 
   * show the top N processes in the popover (Settings, default 8)

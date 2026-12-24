@@ -38,25 +38,18 @@ extension ProcessSnapshotServiceError: LocalizedError {
 
 struct ProcessSnapshotService: ProcessSnapshotProviding {
   typealias TopCommandRunner =
-    @Sendable (
-      _ processLimit: Int,
-      _ timeout: DispatchTimeInterval
-    ) throws -> String
+    @Sendable (_ timeout: DispatchTimeInterval) throws -> String
 
-  /// Keep the broad snapshot for normal runs so user totals and the donut retain coverage.
-  nonisolated static let primaryTopProcessLimit = 500
-  /// A smaller snapshot keeps the UI useful when `top` is slow under system load.
-  nonisolated static let fallbackTopProcessLimit = 150
-  /// `top -l 1 -n 500` is usually quick, but can be much slower when the system is busy.
+  /// `top` is usually quick, but can be much slower when the system is busy.
   nonisolated static let topCommandTimeout: DispatchTimeInterval = .seconds(6)
-  nonisolated static let fallbackTopCommandTimeout: DispatchTimeInterval = .seconds(4)
+  nonisolated static let retryTopCommandTimeout: DispatchTimeInterval = .seconds(4)
 
   private let topCommandRunner: TopCommandRunner
 
   init(topCommandRunner: TopCommandRunner? = nil) {
     self.topCommandRunner =
-      topCommandRunner ?? { processLimit, timeout in
-        try Self.runTopCommand(processLimit: processLimit, timeout: timeout)
+      topCommandRunner ?? { timeout in
+        try Self.runTopCommand(timeout: timeout)
       }
   }
 
@@ -64,7 +57,7 @@ struct ProcessSnapshotService: ProcessSnapshotProviding {
     includeRootUser: Bool = true,
     includeSystemUsers: Bool = true
   ) throws -> [ProcessSnapshot] {
-    let output = try runTopCommandWithFallback()
+    let output = try runTopCommandWithRetry()
     return TopProcessSnapshotParser.parse(
       topOutput: output,
       limit: nil,
@@ -78,7 +71,7 @@ struct ProcessSnapshotService: ProcessSnapshotProviding {
     includeRootUser: Bool = true,
     includeSystemUsers: Bool = true
   ) throws -> [ProcessSnapshot] {
-    let output = try runTopCommandWithFallback()
+    let output = try runTopCommandWithRetry()
     return TopProcessSnapshotParser.parse(
       topOutput: output,
       limit: limit,
@@ -87,29 +80,20 @@ struct ProcessSnapshotService: ProcessSnapshotProviding {
     )
   }
 
-  private nonisolated func runTopCommandWithFallback() throws -> String {
+  private nonisolated func runTopCommandWithRetry() throws -> String {
     do {
-      return try topCommandRunner(
-        Self.primaryTopProcessLimit,
-        Self.topCommandTimeout
-      )
+      return try topCommandRunner(Self.topCommandTimeout)
     } catch ProcessSnapshotServiceError.commandTimedOut {
-      // A slow primary sample should not make the process section unusable. Retry with enough
-      // rows for the visible lists while avoiding another expensive 500-process collection.
-      return try topCommandRunner(
-        Self.fallbackTopProcessLimit,
-        Self.fallbackTopCommandTimeout
-      )
+      // Retry the same full snapshot. A shorter list is not faster, and its lower user totals
+      // would make the next full sample look like a sudden jump.
+      return try topCommandRunner(Self.retryTopCommandTimeout)
     }
   }
 
-  private nonisolated static func runTopCommand(
-    processLimit: Int,
-    timeout: DispatchTimeInterval
-  ) throws -> String {
+  private nonisolated static func runTopCommand(timeout: DispatchTimeInterval) throws -> String {
     let process = Process()
     process.executableURL = URL(fileURLWithPath: "/usr/bin/top")
-    process.arguments = Self.topCommandArguments(processLimit: processLimit)
+    process.arguments = Self.topCommandArguments
 
     let outputPipe = Pipe()
     process.standardOutput = outputPipe
@@ -175,16 +159,15 @@ struct ProcessSnapshotService: ProcessSnapshotProviding {
     return output
   }
 
-  nonisolated static func topCommandArguments(processLimit: Int) -> [String] {
-    [
-      "-l", "1",
-      // Framework memory accounting is not used by the parser and can make top needlessly slow.
-      "-F",
-      "-o", "mem",
-      "-stats", "pid,user,mem,command",
-      "-n", String(max(processLimit, 1)),
-    ]
-  }
+  /// No `-n`: `top` reads every process either way, so a limit only hides memory from the user
+  /// totals without saving time.
+  nonisolated static let topCommandArguments = [
+    "-l", "1",
+    // Framework memory accounting is not used by the parser and can make top needlessly slow.
+    "-F",
+    "-o", "mem",
+    "-stats", "pid,user,mem,command",
+  ]
 }
 
 enum TopProcessSnapshotParser {

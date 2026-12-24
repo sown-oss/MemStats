@@ -87,20 +87,20 @@ struct MemStatsTests {
   private final class TopCommandRunnerSpy: @unchecked Sendable {
     private let lock = NSLock()
     private let resultForCall: (Int) throws -> String
-    private var recordedLimits: [Int] = []
+    private var recordedCalls = 0
 
     init(resultForCall: @escaping (Int) throws -> String) {
       self.resultForCall = resultForCall
     }
 
-    var limits: [Int] {
-      lock.withLock { recordedLimits }
+    var callCount: Int {
+      lock.withLock { recordedCalls }
     }
 
-    nonisolated func run(processLimit: Int, timeout _: DispatchTimeInterval) throws -> String {
+    nonisolated func run(timeout _: DispatchTimeInterval) throws -> String {
       let call = lock.withLock {
-        recordedLimits.append(processLimit)
-        return recordedLimits.count
+        recordedCalls += 1
+        return recordedCalls
       }
       return try resultForCall(call)
     }
@@ -1390,21 +1390,15 @@ struct MemStatsTests {
     #expect(snapshots.map(\.pid) == [10, 11])
   }
 
-  @Test func topCommandUsesFastMemorySnapshotAndPositiveLimit() {
-    let arguments = ProcessSnapshotService.topCommandArguments(processLimit: 0)
-
+  /// A `-n` limit would leave small processes out of the user totals.
+  @Test func topCommandReadsEveryProcess() {
     #expect(
-      arguments == [
+      ProcessSnapshotService.topCommandArguments == [
         "-l", "1",
         "-F",
         "-o", "mem",
         "-stats", "pid,user,mem,command",
-        "-n", "1",
       ])
-    #expect(ProcessSnapshotService.primaryTopProcessLimit == 500)
-    #expect(
-      ProcessSnapshotService.fallbackTopProcessLimit < ProcessSnapshotService.primaryTopProcessLimit
-    )
   }
 
   @Test func processSnapshotUsesPrimaryCommandWhenItSucceeds() throws {
@@ -1416,10 +1410,10 @@ struct MemStatsTests {
     let snapshots = try service.fetchProcesses()
 
     #expect(snapshots.count == 1)
-    #expect(runner.limits == [500])
+    #expect(runner.callCount == 1)
   }
 
-  @Test func processSnapshotRetriesWithSmallerLimitAfterTimeout() throws {
+  @Test func processSnapshotRetriesOnceAfterTimeout() throws {
     let runner = TopCommandRunnerSpy { call in
       if call == 1 {
         throw ProcessSnapshotServiceError.commandTimedOut
@@ -1431,10 +1425,10 @@ struct MemStatsTests {
     let snapshots = try service.fetchProcesses()
 
     #expect(snapshots.count == 1)
-    #expect(runner.limits == [500, 150])
+    #expect(runner.callCount == 2)
   }
 
-  @Test func processSnapshotReportsFallbackFailure() {
+  @Test func processSnapshotReportsRetryFailure() {
     let runner = TopCommandRunnerSpy { call in
       if call == 1 {
         throw ProcessSnapshotServiceError.commandTimedOut
@@ -1446,7 +1440,7 @@ struct MemStatsTests {
     #expect(throws: ProcessSnapshotServiceError.commandFailed(1, "busy")) {
       try service.fetchProcesses()
     }
-    #expect(runner.limits == [500, 150])
+    #expect(runner.callCount == 2)
   }
 
   @MainActor @Test func appStateCoalescesRefreshesWhileSampling() async {

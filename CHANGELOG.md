@@ -2,6 +2,13 @@
 
 All notable changes to MemStats are documented here.
 
+## [Unreleased]
+
+### Fixed
+
+- User totals now count every process. Macs running more than 500 processes left the smallest ones out.
+- History could show a false "jumped" hint after a slow process update on a busy Mac.
+
 ## [1.3.2] - 15/12/2026
 
 MemStats is now notarized by Apple, with shorter text and the right Login Items path on macOS 15 and later.
