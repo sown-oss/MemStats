@@ -33,6 +33,11 @@ struct SettingsView: View {
             Text(language.displayName).tag(language)
           }
         }
+        Picker("Menu bar", selection: $settings.menuBarStyle) {
+          ForEach(MenuBarStyle.allCases) { style in
+            Text(LocalizedStringKey(style.displayName)).tag(style)
+          }
+        }
       }
 
       Section {

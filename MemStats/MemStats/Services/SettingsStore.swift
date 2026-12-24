@@ -14,6 +14,7 @@ final class SettingsStore: ObservableObject {
   static let defaultRowCount = 8
   static let defaultTheme: AppTheme = .system
   static let defaultLanguage: AppLanguage = .system
+  static let defaultMenuBarStyle: MenuBarStyle = .iconAndRAM
   static let defaultTopUsersStyle: TopUsersStyle = .donut
   static let defaultHistoryChartStyle: HistoryChartStyle = .line
   static let defaultTopListStyle: TopListStyle = .list
@@ -28,6 +29,7 @@ final class SettingsStore: ObservableObject {
   static let topProcessesCountKey = "topProcessesCount"
   static let themeKey = "theme"
   static let languageKey = "language"
+  static let menuBarStyleKey = "menuBarStyle"
   static let topUsersStyleKey = "topUsersStyle"
   static let historyChartStyleKey = "historyChartStyle"
   static let topAppsStyleKey = "topAppsStyle"
@@ -80,6 +82,12 @@ final class SettingsStore: ObservableObject {
   @Published var language: AppLanguage {
     didSet {
       defaults.set(language.rawValue, forKey: Self.languageKey)
+    }
+  }
+
+  @Published var menuBarStyle: MenuBarStyle {
+    didSet {
+      defaults.set(menuBarStyle.rawValue, forKey: Self.menuBarStyleKey)
     }
   }
 
@@ -165,6 +173,7 @@ final class SettingsStore: ObservableObject {
       fallback: Self.defaultRowCount)
     theme = Self.readTheme(from: defaults)
     language = Self.readLanguage(from: defaults)
+    menuBarStyle = Self.readMenuBarStyle(from: defaults)
     topUsersStyle = Self.readTopUsersStyle(from: defaults)
     historyChartStyle = Self.readHistoryChartStyle(from: defaults)
     topAppsStyle = Self.readTopListStyle(Self.topAppsStyleKey, from: defaults)
@@ -228,6 +237,15 @@ final class SettingsStore: ObservableObject {
       return defaultLanguage
     }
     return language
+  }
+
+  private static func readMenuBarStyle(from defaults: UserDefaults) -> MenuBarStyle {
+    guard let rawValue = defaults.string(forKey: menuBarStyleKey),
+      let style = MenuBarStyle(rawValue: rawValue)
+    else {
+      return defaultMenuBarStyle
+    }
+    return style
   }
 
   private static func readTopUsersStyle(from defaults: UserDefaults) -> TopUsersStyle {

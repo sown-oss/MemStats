@@ -869,6 +869,14 @@ struct MemStatsTests {
     #expect(HistoryHeatmapView.color(for: critical) != HistoryHeatmapView.levelColor(2))
   }
 
+  @Test func settingsStoreFallsBackToTheDefaultForInvalidMenuBarStyle() {
+    let suiteName = "MemStatsTests.SettingsStore.MenuBarStyle"
+    let defaults = UserDefaults(suiteName: suiteName)!
+    defaults.removePersistentDomain(forName: suiteName)
+    defaults.set("bogus", forKey: SettingsStore.menuBarStyleKey)
+    #expect(SettingsStore(defaults: defaults).menuBarStyle == .iconAndRAM)
+  }
+
   @Test func settingsStoreFallsBackToDonutForInvalidTopUsersStyle() {
     let suiteName = "MemStatsTests.SettingsStore.TopUsersStyle"
     let defaults = UserDefaults(suiteName: suiteName)!
@@ -897,6 +905,7 @@ struct MemStatsTests {
     #expect(store.topProcessesCount == 8)
     #expect(store.theme == .system)
     #expect(store.language == .system)
+    #expect(store.menuBarStyle == .iconAndRAM)
     #expect(store.topUsersStyle == .donut)
     #expect(store.historyChartStyle == .line)
     #expect(store.topAppsStyle == .list)
@@ -910,6 +919,7 @@ struct MemStatsTests {
     store.topProcessesCount = 20
     store.theme = .dark
     store.language = .vietnamese
+    store.menuBarStyle = .iconOnly
     store.topUsersStyle = .bar
     store.historyChartStyle = .heatmap
     store.topAppsStyle = .treemap
@@ -922,6 +932,7 @@ struct MemStatsTests {
     #expect(restored.topProcessesCount == 20)
     #expect(restored.theme == .dark)
     #expect(restored.language == .vietnamese)
+    #expect(restored.menuBarStyle == .iconOnly)
     #expect(restored.topUsersStyle == .bar)
     #expect(restored.historyChartStyle == .heatmap)
     #expect(restored.topAppsStyle == .treemap)
@@ -1409,12 +1420,22 @@ struct MemStatsTests {
     #expect(vm.displayName(for: vm.visibleProcesses[0]) == "b")
   }
 
-  @Test func menuBarPercentHasNoPadding() {
-    #expect(AppDelegate.percentText(5) == "5%")
-    #expect(AppDelegate.percentText(45) == "45%")
-    #expect(AppDelegate.percentText(100) == "100%")
-    #expect(AppDelegate.percentText(150) == "100%")
-    #expect(AppDelegate.percentText(nil) == "\u{2012}\u{2012}%")
+  @Test func menuBarTitleFollowsTheStyle() {
+    let used = UInt64(13.3 * MemoryFormat.bytesPerGigabyte)
+    func titles(_ percent: Int?, _ bytes: UInt64?) -> [String] {
+      MenuBarStyle.allCases.map { $0.title(percent: percent, usedBytes: bytes) }
+    }
+    #expect(titles(83, used) == ["RAM 83%", "83%", "83%", "", "13.3 GB"])
+    #expect(
+      titles(nil, nil) == [
+        "RAM \u{2012}\u{2012}%", "\u{2012}\u{2012}%", "\u{2012}\u{2012}%", "",
+        "\u{2012}\u{2012} GB",
+      ])
+    // No padding, and never above 100%.
+    #expect(MenuBarStyle.percentOnly.title(percent: 5, usedBytes: used) == "5%")
+    #expect(MenuBarStyle.percentOnly.title(percent: 150, usedBytes: used) == "100%")
+    // The item must never be empty, or there is nothing left to click.
+    #expect(MenuBarStyle.allCases.filter { !$0.showsIcon } == [.percentOnly])
   }
 
   @Test func growthHintIDsAreUniquePerUserAndKind() {

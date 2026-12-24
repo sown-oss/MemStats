@@ -28,6 +28,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     loginItemService.syncWithSystem()
     observeTheme()
     observeLanguage()
+    observeMenuBarStyle()
     observeGlassBackground()
     applyTheme(appState.settings.theme)
     configureStatusItem()
@@ -114,7 +115,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     button.action = #selector(handleStatusItemClick)
     button.sendAction(on: [.leftMouseUp, .rightMouseUp])
     // No sample yet: show a neutral placeholder instead of a green 0%.
-    applyStatusAppearance(to: button, usagePercent: nil, pressure: nil)
+    applyStatusAppearance(to: button, usagePercent: nil, usedBytes: nil, pressure: nil)
 
     statusItem = item
   }
@@ -140,9 +141,28 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
   private func observeLanguage() {
     appState.settings.$language
       .removeDuplicates()
+      // `@Published` emits before the value is stored, and these read it from the settings.
+      .receive(on: DispatchQueue.main)
       .sink { [weak self] _ in
-        self?.refreshLocalizedStatusItem()
+        self?.refreshStatusItem()
         self?.refreshLocalizedSettingsWindow()
+      }
+      .store(in: &cancellables)
+  }
+
+  private func observeMenuBarStyle() {
+    appState.settings.$menuBarStyle
+      .removeDuplicates()
+      .receive(on: DispatchQueue.main)
+      .sink { [weak self] _ in
+        self?.refreshStatusItem()
+        // The item changes width, so an open popover would no longer line up with it.
+        DispatchQueue.main.async {
+          guard let self, let window = self.popupWindow, window.isVisible,
+            let button = self.statusItem?.button
+          else { return }
+          self.positionPopup(window, under: button)
+        }
       }
       .store(in: &cancellables)
   }
@@ -154,11 +174,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     .store(in: &cancellables)
   }
 
-  private func refreshLocalizedStatusItem() {
+  private func refreshStatusItem() {
     guard let button = statusItem?.button else { return }
     applyStatusAppearance(
       to: button,
       usagePercent: lastDisplayedUsagePercent,
+      usedBytes: lastDisplayedUsedBytes,
       pressure: lastDisplayedPressureLevel
     )
   }
@@ -186,11 +207,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
   private func updateStatusItemIfNeeded(with stats: MemoryStats) {
     guard let button = statusItem?.button else { return }
 
-    let shouldUpdate = shouldRefreshStatus(
-      currentUsedBytes: stats.usedBytes,
-      totalBytes: stats.totalBytes,
-      pressureLevel: stats.pressureLevel
-    )
+    let style = appState.settings.menuBarStyle
+    // The size has a finer step than the threshold on Macs with a lot of RAM.
+    let sizeChanged =
+      style == .iconAndSize
+      && style.title(percent: nil, usedBytes: stats.usedBytes)
+        != style.title(percent: nil, usedBytes: lastDisplayedUsedBytes)
+    let shouldUpdate =
+      sizeChanged
+      || shouldRefreshStatus(
+        currentUsedBytes: stats.usedBytes,
+        totalBytes: stats.totalBytes,
+        pressureLevel: stats.pressureLevel
+      )
 
     guard shouldUpdate else { return }
 
@@ -198,7 +227,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
       stats.totalBytes > 0
       ? Int((Double(stats.usedBytes) / Double(stats.totalBytes) * 100).rounded())
       : 0
-    applyStatusAppearance(to: button, usagePercent: usagePercent, pressure: stats.pressureLevel)
+    applyStatusAppearance(
+      to: button, usagePercent: usagePercent, usedBytes: stats.usedBytes,
+      pressure: stats.pressureLevel)
 
     lastDisplayedUsedBytes = stats.usedBytes
     lastDisplayedPressureLevel = stats.pressureLevel
@@ -211,19 +242,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
   private func applyStatusAppearance(
     to button: NSStatusBarButton,
     usagePercent: Int?,
+    usedBytes: UInt64?,
     pressure: MemoryPressureLevel?
   ) {
     let tint = pressure?.color ?? .secondaryLabelColor
     let language = appState.settings.language
-    let percentText = Self.percentText(usagePercent)
+    let style = appState.settings.menuBarStyle
     let image = NSImage(systemSymbolName: "memorychip", accessibilityDescription: "RAM")?
       .withSymbolConfiguration(NSImage.SymbolConfiguration(paletteColors: [tint]))
     image?.isTemplate = false
 
     button.contentTintColor = nil
-    button.image = image
+    button.image = style.showsIcon ? image : nil
+    // No padding: the item has a variable length, so it fits the text tightly.
     button.attributedTitle = NSAttributedString(
-      string: "RAM \(percentText)",
+      string: style.title(percent: usagePercent, usedBytes: usedBytes),
       attributes: [
         .foregroundColor: tint,
         // Monospaced digits keep the width stable while the digit count stays the same.
@@ -250,13 +283,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
     button.toolTip = description
     button.setAccessibilityLabel(description)
-  }
-
-  /// No padding: the status item has a variable length, so it fits the text tightly.
-  /// The placeholder uses figure dashes (as wide as a digit) to match a two-digit value.
-  nonisolated static func percentText(_ percent: Int?) -> String {
-    let digits = percent.map { String(min(max($0, 0), 100)) } ?? "\u{2012}\u{2012}"
-    return digits + "%"
   }
 
   private func shouldRefreshStatus(
@@ -316,9 +342,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
       opacity: appState.settings.glassOpacity
     )
 
-    guard let buttonWindow = button.window else { return }
+    guard button.window != nil else { return }
     // After the guard, so content is never left in a window that does not open.
     installPopupContent(in: window)
+    positionPopup(window, under: button)
+    window.makeKeyAndOrderFront(nil)
+    appState.setPopoverPresented(true)
+    installOutsideClickMonitors()
+  }
+
+  private func positionPopup(_ window: NSWindow, under button: NSStatusBarButton) {
+    guard let buttonWindow = button.window else { return }
     let buttonFrame = buttonWindow.convertToScreen(button.convert(button.bounds, to: nil))
     let visibleFrame = buttonWindow.screen?.visibleFrame ?? NSScreen.main?.visibleFrame ?? .zero
     let x = min(
@@ -327,9 +361,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     )
     let y = max(buttonFrame.minY + 2 - window.frame.height, visibleFrame.minY)
     window.setFrameOrigin(NSPoint(x: x, y: y))
-    window.makeKeyAndOrderFront(nil)
-    appState.setPopoverPresented(true)
-    installOutsideClickMonitors()
   }
 
   private func closePopup() {
@@ -438,6 +469,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
       "Include root and _* system accounts", language: language
     )
 
+    let menuBar = NSMenuItem(
+      title: AppLocalization.string("Menu bar", language: language), action: nil, keyEquivalent: ""
+    )
+    let menuBarStyles = NSMenu()
+    for style in MenuBarStyle.allCases {
+      let item = NSMenuItem(
+        title: AppLocalization.string(style.displayName, language: language),
+        action: #selector(selectMenuBarStyle),
+        keyEquivalent: ""
+      )
+      item.target = self
+      item.representedObject = style.rawValue
+      item.state = appState.settings.menuBarStyle == style ? .on : .off
+      menuBarStyles.addItem(item)
+    }
+    menuBar.submenu = menuBarStyles
+
     let settings = NSMenuItem(
       title: AppLocalization.string("Settings…", language: language),
       action: #selector(showSettings),
@@ -466,7 +514,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     )
     quit.target = self
 
-    menu.items = [openAtLogin, showSystemUsers, .separator(), settings, supportUs, about, quit]
+    menu.items = [
+      openAtLogin, showSystemUsers, menuBar, .separator(), settings, supportUs, about, quit,
+    ]
     return menu
   }
 
@@ -493,6 +543,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
   private func toggleShowSystemUsers(_ sender: NSMenuItem) {
     appState.setShowsSystemUsers(!appState.showsSystemUsers)
     sender.state = appState.showsSystemUsers ? .on : .off
+  }
+
+  @objc
+  private func selectMenuBarStyle(_ sender: NSMenuItem) {
+    guard let rawValue = sender.representedObject as? String,
+      let style = MenuBarStyle(rawValue: rawValue)
+    else { return }
+    appState.settings.menuBarStyle = style
   }
 
   /// A self-managed window, since opening a SwiftUI `Settings` scene from an accessory app's

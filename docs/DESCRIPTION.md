@@ -75,7 +75,8 @@ All inside **one popup window**.
     * Color is baked into a non-template icon and an attributed title, because the active display's menu bar renders template content and `contentTintColor` as monochrome
     * Title uses monospaced digits with no padding; the item has a variable length and fits the text, so its width only changes when the digit count changes (for example 9% to 10%)
     * Before the first sample the title reads `RAM ‒‒%` (figure dashes) in a neutral color, instead of a green `RAM 0%`
-  * Tooltip and VoiceOver label: `Memory 45%, pressure Normal`
+  * Styles (`menuBarStyle`): `Icon and RAM` (default, above), `Icon and percent`, `Percent only`, `Icon only`, `Icon and size` (used RAM, one decimal, for example `13.3 GB`). All keep the pressure color. Picked in Settings or in the context menu's `Menu bar` submenu, which write the same setting
+  * Tooltip and VoiceOver label (the same for every style): `Memory 45%, pressure Normal`
 
 * Click:
   → show **popover (main UI)**
@@ -90,6 +91,7 @@ All inside **one popup window**.
 ```text
 • Open at Login [✓]
 • Show System Users [✓]
+• Menu bar ▸ (5 styles, see above)
 ---
 • Settings…   ⌘,
 • About
@@ -499,7 +501,7 @@ DispatchQueue.global(qos: .utility)
 
 ### 11.2 Debounce updates
 
-* Applies to the menu bar title only: it is redrawn when used RAM moved by at least max(100 MB, 1% of total RAM) since the last redraw, or when the pressure level changed
+* Applies to the menu bar title only: it is redrawn when used RAM moved by at least max(100 MB, 1% of total RAM) since the last redraw, or when the pressure level changed. `Icon and size` is also redrawn whenever its rounded size changes
 * The popover updates on every sample (it is only sampled at the active interval while open)
 
 ---
@@ -588,6 +590,7 @@ closes the popover. When the popup is open, ⌘, opens Settings directly and clo
 | --- | --- | --- |
 | Update interval (RAM, pressure, swap, menu bar, history) | 1, 2, 3, 5, 10, 15, 30, 60s | 5s |
 | Update interval for top processes (`top`) | 3, 5, 10, 15, 30, 60s | 5s |
+| Menu bar | Icon and RAM / Icon and percent / Percent only / Icon only / Icon and size | Icon and RAM |
 | Popover sections: shown | Top Users, History, Top Apps, Top Processes | all shown |
 | Popover sections: order | Move Up / Move Down | Top Users, History, Top Apps, Top Processes |
 | Top users style (Top Users row) | Donut / Bar | Donut |
