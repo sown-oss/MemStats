@@ -33,6 +33,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     applyTheme(appState.settings.theme)
     configureStatusItem()
     observeMemoryStats()
+    observeStatusItemFrame()
   }
 
   private func makePopupWindow() -> GlassPopoverWindow {
@@ -129,6 +130,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
       .store(in: &cancellables)
   }
 
+  /// Keeps an open popover under the item when its width changes. macOS resizes the item's window
+  /// first and moves it later, so this waits for the move instead of the change that caused it.
+  private func observeStatusItemFrame() {
+    NotificationCenter.default.publisher(for: NSWindow.didMoveNotification)
+      .sink { [weak self] notification in
+        guard let self, let button = self.statusItem?.button, let itemWindow = button.window,
+          notification.object as? NSWindow === itemWindow,
+          let popup = self.popupWindow, popup.isVisible,
+          // The item's window can move to another display, but an open popover stays put.
+          popup.screen == itemWindow.screen
+        else { return }
+        self.positionPopup(popup, under: button)
+      }
+      .store(in: &cancellables)
+  }
+
   private func observeTheme() {
     appState.settings.$theme
       .removeDuplicates()
@@ -156,13 +173,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
       .receive(on: DispatchQueue.main)
       .sink { [weak self] _ in
         self?.refreshStatusItem()
-        // The item changes width, so an open popover would no longer line up with it.
-        DispatchQueue.main.async {
-          guard let self, let window = self.popupWindow, window.isVisible,
-            let button = self.statusItem?.button
-          else { return }
-          self.positionPopup(window, under: button)
-        }
       }
       .store(in: &cancellables)
   }
