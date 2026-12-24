@@ -1,0 +1,100 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "AppHint.dc.html": {
+      "h": 202,
+      "title": "App hint: under the app that grew",
+      "w": 380,
+      "x": 920,
+      "y": 700
+    },
+    "Main.dc.html": {
+      "h": 380,
+      "title": "Users A: donut + list below",
+      "w": 380,
+      "x": 0,
+      "y": 0
+    },
+    "MemoryA.dc.html": {
+      "h": 134,
+      "title": "Memory A: one line in Top Users",
+      "w": 380,
+      "x": 0,
+      "y": 700
+    },
+    "MemoryB.dc.html": {
+      "h": 134,
+      "title": "Memory B: bar in History (recommended)",
+      "w": 380,
+      "x": 460,
+      "y": 700
+    },
+    "MenuBar.dc.html": {
+      "h": 272,
+      "title": "Menu bar: 5 choices in Settings",
+      "w": 620,
+      "x": 0,
+      "y": 1320
+    },
+    "UsersB.dc.html": {
+      "h": 230,
+      "title": "Users B: small donut + list beside (recommended)",
+      "w": 380,
+      "x": 460,
+      "y": 0
+    },
+    "UsersC.dc.html": {
+      "h": 230,
+      "title": "Users C: bar + list, no donut",
+      "w": 380,
+      "x": 920,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-24T03:00:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "t1": {
+      "kind": "title1",
+      "maxW": 1300,
+      "text": "1. Danh sách user",
+      "w": 240,
+      "x": 0,
+      "y": -240
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 1300,
+      "text": "2. Chi tiết RAM và hint theo app",
+      "w": 240,
+      "x": 0,
+      "y": 450
+    },
+    "t3": {
+      "kind": "title1",
+      "maxW": 1300,
+      "text": "3. Menu bar",
+      "w": 240,
+      "x": 0,
+      "y": 1070
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "UsersB.dc.html",
+    "UsersC.dc.html",
+    "MemoryA.dc.html",
+    "MemoryB.dc.html",
+    "AppHint.dc.html",
+    "MenuBar.dc.html"
+  ],
+  "pages": [],
+  "title": "MemStats 1.4.0 mockups"
+}

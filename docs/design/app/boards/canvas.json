@@ -1,0 +1,422 @@
+{
+ "title": "app",
+ "order": [
+  "Pop-1.dc.html",
+  "Pop-2.dc.html",
+  "Pop-3.dc.html",
+  "Pop-4.dc.html",
+  "Pop-5.dc.html",
+  "Pop-6.dc.html",
+  "Pop-7.dc.html",
+  "Filter-1.dc.html",
+  "Filter-2.dc.html",
+  "Filter-3.dc.html",
+  "Filter-4.dc.html",
+  "Filter-5.dc.html",
+  "State-loading.dc.html",
+  "State-empty.dc.html",
+  "State-hint.dc.html",
+  "State-error.dc.html",
+  "Quit-menu.dc.html",
+  "Quit-other.dc.html",
+  "Quit-protected.dc.html",
+  "Quit-app.dc.html",
+  "Quit-confirm.dc.html",
+  "Quit-force.dc.html",
+  "Quit-force-pid.dc.html",
+  "Quit-helper.dc.html",
+  "Quit-force-map.dc.html",
+  "Quit-progress.dc.html",
+  "Quit-progress-map.dc.html",
+  "Quit-failed.dc.html",
+  "Quit-failed-map.dc.html",
+  "Quit-fails.dc.html",
+  "Bar-menu.dc.html",
+  "Bar-approval.dc.html",
+  "Bar-states.dc.html",
+  "Set-1.dc.html",
+  "Set-2.dc.html",
+  "Alert-1.dc.html",
+  "Alert-2.dc.html",
+  "Vi-1.dc.html",
+  "Vi-2.dc.html",
+  "Vi-3.dc.html",
+  "Vi-4.dc.html",
+  "Vi-5.dc.html"
+ ],
+ "boards": {
+  "Pop-1.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 380,
+   "h": 540,
+   "title": "Default sections"
+  },
+  "Pop-2.dc.html": {
+   "x": 440,
+   "y": 0,
+   "w": 380,
+   "h": 540,
+   "title": "Bar and heatmap, memory warning"
+  },
+  "Pop-3.dc.html": {
+   "x": 880,
+   "y": 0,
+   "w": 380,
+   "h": 540,
+   "title": "Apps and processes as lists"
+  },
+  "Pop-4.dc.html": {
+   "x": 1320,
+   "y": 0,
+   "w": 380,
+   "h": 540,
+   "title": "Apps and processes as treemaps"
+  },
+  "Pop-5.dc.html": {
+   "x": 1760,
+   "y": 0,
+   "w": 760,
+   "h": 600,
+   "title": "Under the menu bar item"
+  },
+  "Pop-6.dc.html": {
+   "x": 2580,
+   "y": 0,
+   "w": 760,
+   "h": 600,
+   "title": "Glass background"
+  },
+  "Pop-7.dc.html": {
+   "x": 3400,
+   "y": 0,
+   "w": 380,
+   "h": 540,
+   "title": "Small users grouped as Others"
+  },
+  "Filter-1.dc.html": {
+   "x": 0,
+   "y": 720,
+   "w": 380,
+   "h": 540,
+   "title": "User picked, donut"
+  },
+  "Filter-2.dc.html": {
+   "x": 440,
+   "y": 720,
+   "w": 380,
+   "h": 540,
+   "title": "User picked, bar"
+  },
+  "Filter-3.dc.html": {
+   "x": 880,
+   "y": 720,
+   "w": 380,
+   "h": 540,
+   "title": "Pointer over a user"
+  },
+  "Filter-4.dc.html": {
+   "x": 1320,
+   "y": 720,
+   "w": 380,
+   "h": 540,
+   "title": "Pointer over free memory"
+  },
+  "Filter-5.dc.html": {
+   "x": 1760,
+   "y": 720,
+   "w": 380,
+   "h": 540,
+   "title": "Lists and treemap for one user"
+  },
+  "State-loading.dc.html": {
+   "x": 0,
+   "y": 1380,
+   "w": 380,
+   "h": 540,
+   "title": "Before the first sample"
+  },
+  "State-empty.dc.html": {
+   "x": 440,
+   "y": 1380,
+   "w": 380,
+   "h": 540,
+   "title": "No data"
+  },
+  "State-hint.dc.html": {
+   "x": 880,
+   "y": 1380,
+   "w": 380,
+   "h": 540,
+   "title": "Critical memory, a user growing fast"
+  },
+  "State-error.dc.html": {
+   "x": 1320,
+   "y": 1380,
+   "w": 380,
+   "h": 540,
+   "title": "Sampling failed"
+  },
+  "Quit-menu.dc.html": {
+   "x": 0,
+   "y": 2040,
+   "w": 380,
+   "h": 540,
+   "title": "Right-click, your own process"
+  },
+  "Quit-other.dc.html": {
+   "x": 440,
+   "y": 2040,
+   "w": 380,
+   "h": 540,
+   "title": "Right-click, another user"
+  },
+  "Quit-protected.dc.html": {
+   "x": 880,
+   "y": 2040,
+   "w": 380,
+   "h": 540,
+   "title": "Right-click, protected process"
+  },
+  "Quit-app.dc.html": {
+   "x": 1320,
+   "y": 2040,
+   "w": 380,
+   "h": 540,
+   "title": "Right-click, another user's app"
+  },
+  "Quit-confirm.dc.html": {
+   "x": 1760,
+   "y": 2040,
+   "w": 380,
+   "h": 540,
+   "title": "Confirm in a list"
+  },
+  "Quit-force.dc.html": {
+   "x": 2200,
+   "y": 2040,
+   "w": 380,
+   "h": 540,
+   "title": "Confirm Force Quit"
+  },
+  "Quit-force-pid.dc.html": {
+   "x": 2640,
+   "y": 2040,
+   "w": 380,
+   "h": 540,
+   "title": "Confirm Force Quit in processes"
+  },
+  "Quit-helper.dc.html": {
+   "x": 3080,
+   "y": 2040,
+   "w": 380,
+   "h": 540,
+   "title": "Confirm an app with no Dock icon"
+  },
+  "Quit-force-map.dc.html": {
+   "x": 3520,
+   "y": 2040,
+   "w": 380,
+   "h": 540,
+   "title": "Confirm over a treemap"
+  },
+  "Quit-progress.dc.html": {
+   "x": 3960,
+   "y": 2040,
+   "w": 380,
+   "h": 540,
+   "title": "Quitting, list"
+  },
+  "Quit-progress-map.dc.html": {
+   "x": 4400,
+   "y": 2040,
+   "w": 380,
+   "h": 540,
+   "title": "Quitting, treemap"
+  },
+  "Quit-failed.dc.html": {
+   "x": 4840,
+   "y": 2040,
+   "w": 380,
+   "h": 540,
+   "title": "Still running, list"
+  },
+  "Quit-failed-map.dc.html": {
+   "x": 5280,
+   "y": 2040,
+   "w": 380,
+   "h": 540,
+   "title": "Not running anymore, treemap"
+  },
+  "Quit-fails.dc.html": {
+   "x": 5720,
+   "y": 2040,
+   "w": 380,
+   "h": 270,
+   "title": "Every failure text"
+  },
+  "Bar-menu.dc.html": {
+   "x": 0,
+   "y": 2700,
+   "w": 440,
+   "h": 250,
+   "title": "Options menu"
+  },
+  "Bar-approval.dc.html": {
+   "x": 500,
+   "y": 2700,
+   "w": 440,
+   "h": 250,
+   "title": "Options, login needs approval"
+  },
+  "Bar-states.dc.html": {
+   "x": 1000,
+   "y": 2700,
+   "w": 440,
+   "h": 228,
+   "title": "Menu bar item states"
+  },
+  "Set-1.dc.html": {
+   "x": 0,
+   "y": 3070,
+   "w": 440,
+   "h": 1150,
+   "title": "Settings, default (the window shows 734 pt, the rest scrolls)"
+  },
+  "Set-2.dc.html": {
+   "x": 500,
+   "y": 3070,
+   "w": 440,
+   "h": 1272,
+   "title": "Settings, changed, login needs approval"
+  },
+  "Alert-1.dc.html": {
+   "x": 1000,
+   "y": 3070,
+   "w": 440,
+   "h": 300,
+   "title": "Login needs approval"
+  },
+  "Alert-2.dc.html": {
+   "x": 1500,
+   "y": 3070,
+   "w": 440,
+   "h": 300,
+   "title": "Login could not change"
+  },
+  "Vi-1.dc.html": {
+   "x": 0,
+   "y": 4462,
+   "w": 380,
+   "h": 540,
+   "title": "Popover"
+  },
+  "Vi-2.dc.html": {
+   "x": 440,
+   "y": 4462,
+   "w": 380,
+   "h": 540,
+   "title": "Lists"
+  },
+  "Vi-3.dc.html": {
+   "x": 880,
+   "y": 4462,
+   "w": 380,
+   "h": 540,
+   "title": "Confirm Force Quit"
+  },
+  "Vi-4.dc.html": {
+   "x": 1320,
+   "y": 4462,
+   "w": 440,
+   "h": 250,
+   "title": "Options menu"
+  },
+  "Vi-5.dc.html": {
+   "x": 1820,
+   "y": 4462,
+   "w": 440,
+   "h": 1150,
+   "title": "Settings"
+  }
+ },
+ "sections": [
+  {
+   "title": "Popover",
+   "boards": [
+    "Pop-1.dc.html",
+    "Pop-2.dc.html",
+    "Pop-3.dc.html",
+    "Pop-4.dc.html",
+    "Pop-5.dc.html",
+    "Pop-6.dc.html",
+    "Pop-7.dc.html"
+   ]
+  },
+  {
+   "title": "One user",
+   "boards": [
+    "Filter-1.dc.html",
+    "Filter-2.dc.html",
+    "Filter-3.dc.html",
+    "Filter-4.dc.html",
+    "Filter-5.dc.html"
+   ]
+  },
+  {
+   "title": "States",
+   "boards": [
+    "State-loading.dc.html",
+    "State-empty.dc.html",
+    "State-hint.dc.html",
+    "State-error.dc.html"
+   ]
+  },
+  {
+   "title": "Quit a process",
+   "boards": [
+    "Quit-menu.dc.html",
+    "Quit-other.dc.html",
+    "Quit-protected.dc.html",
+    "Quit-app.dc.html",
+    "Quit-confirm.dc.html",
+    "Quit-force.dc.html",
+    "Quit-force-pid.dc.html",
+    "Quit-helper.dc.html",
+    "Quit-force-map.dc.html",
+    "Quit-progress.dc.html",
+    "Quit-progress-map.dc.html",
+    "Quit-failed.dc.html",
+    "Quit-failed-map.dc.html",
+    "Quit-fails.dc.html"
+   ]
+  },
+  {
+   "title": "Menu bar",
+   "boards": [
+    "Bar-menu.dc.html",
+    "Bar-approval.dc.html",
+    "Bar-states.dc.html"
+   ]
+  },
+  {
+   "title": "Settings",
+   "boards": [
+    "Set-1.dc.html",
+    "Set-2.dc.html",
+    "Alert-1.dc.html",
+    "Alert-2.dc.html"
+   ]
+  },
+  {
+   "title": "Vietnamese",
+   "boards": [
+    "Vi-1.dc.html",
+    "Vi-2.dc.html",
+    "Vi-3.dc.html",
+    "Vi-4.dc.html",
+    "Vi-5.dc.html"
+   ]
+  }
+ ]
+}

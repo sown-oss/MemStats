@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>User picked, donut</title>
+<script src="./support.js"></script>
+<script>
+function theme(){document.documentElement.classList.toggle('dark',location.hash==='#dark')}
+theme();addEventListener('hashchange',theme);
+</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+:root{--win:#fff;--box:#f7f7f7;--btn:#ebebeb;--fbtn:#e4e4e4;--line:#e6e6e6;--fline:#ebebeb;--ink:rgba(0,0,0,.85);
+--mid:rgba(0,0,0,.5);--dim:rgba(0,0,0,.26);--grid:rgba(0,0,0,.27);--empty:rgba(0,0,0,.08);--hover:rgba(0,0,0,.08);
+--gray:#8e8e93;--green:#34c759;--orange:#ff8d28;--red:#ff383c;--teal:#00c3d0;--mint:#00c8b3;--brown:#ac7f5e;
+--rest:#636366;--accent:#007aff;--mat:rgba(238,238,238,.8);--menu:rgba(246,246,246,.92);--edge:rgba(0,0,0,.16);
+--off:#dcdcdc;--glass:rgba(255,255,255,.52);--wall:linear-gradient(160deg,#9cc3ee,#c9b6ea 55%,#f2b9b4)}
+.dark{--win:#1e1e1e;--box:#252525;--btn:#303030;--fbtn:#363636;--line:#343434;--fline:#2f2f2f;--ink:rgba(255,255,255,.85);
+--mid:rgba(255,255,255,.55);--dim:rgba(255,255,255,.25);--grid:rgba(255,255,255,.25);--empty:rgba(255,255,255,.08);
+--hover:rgba(255,255,255,.08);--gray:#98989d;--green:#30d158;--orange:#ff9230;--red:#ff4245;--teal:#00d2e0;--mint:#00dac3;
+--brown:#b78a66;--rest:#c6c6c9;--mat:rgba(44,44,44,.8);--menu:rgba(44,44,44,.92);--edge:rgba(255,255,255,.22);
+--off:#424242;--glass:rgba(30,30,30,.52);--wall:linear-gradient(160deg,#1d3557,#3b2a5e 55%,#6b2f42);color-scheme:dark}
+*{box-sizing:border-box}body{margin:0}
+.screen{position:relative;overflow:hidden;background:var(--win);color:var(--ink);
+font:10px/13px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.r{display:flex;align-items:center}.g{flex:1}.m{color:var(--mid)}.b{font-weight:600}.w{white-space:nowrap}
+.top{height:45px;border-bottom:1px solid var(--line);padding:0 16px;position:relative}
+.top b{position:absolute;left:0;right:0;text-align:center;font:600 15px/20px -apple-system,system-ui,sans-serif}
+.body{padding:14px 16px 0}
+.sec{margin-bottom:10px}
+.head{height:20px;margin-bottom:1px;padding-left:10px;gap:8px}
+.head h3{margin:0;font:700 13px/16px -apple-system,system-ui,sans-serif;white-space:nowrap}.head h3 i{font-style:normal;color:var(--mid);font-weight:600}
+.btn{height:20px;border-radius:5px;background:var(--btn);padding:0 10px;font-size:11px;line-height:20px;white-space:nowrap}
+.box{background:var(--box);border-radius:12px;padding:5px;position:relative}
+.list>*+*{margin-top:8px}
+.sw{width:10px;height:10px;border-radius:2px;flex:none}
+.th{font-weight:600;color:var(--mid)}
+.row{height:16px;border-radius:4px}.row.on{background:var(--hover);box-shadow:0 0 0 3px var(--hover)}
+.num{text-align:right;color:var(--mid);flex:none}
+.mono{font-family:ui-monospace,Menlo,monospace;color:var(--mid)}
+.tile{position:absolute;border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+gap:1px;overflow:hidden;white-space:nowrap}
+.tile .r{gap:3px;font-weight:600}.tile::before{content:"";position:absolute;inset:0;background:var(--t);opacity:var(--o)}
+.tile>*{position:relative}
+.ask{border-radius:6px;border:1px solid color-mix(in srgb,var(--red) 50%,transparent);padding:8px;
+background:color-mix(in srgb,var(--red) 2%,var(--mat));backdrop-filter:blur(8px)}
+.ask p{margin:0 0 4px}.ask .r{justify-content:flex-end;gap:8px}
+.ask .btn{background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.ask .btn.go{background:var(--red);color:#fff}
+.err{color:var(--red)}
+.pill{background:var(--mat);border-radius:9px;padding:2px 6px;gap:4px;display:inline-flex;align-items:center;backdrop-filter:blur(8px)}
+.menu{position:absolute;background:var(--menu);border:1px solid var(--edge);border-radius:12px;padding:5px;
+box-shadow:0 8px 24px rgba(0,0,0,.28);font-size:13px;line-height:22px;backdrop-filter:blur(20px);z-index:3}
+.menu div{display:flex;padding:0 11px;white-space:nowrap;border-radius:6px}.menu.tick div{padding-left:22px;position:relative}
+.menu.tick i{position:absolute;left:7px;font-style:normal}.menu .off{color:var(--dim)}
+.menu kbd{font:inherit;color:var(--mid);margin-left:auto;padding-left:28px}.menu hr{border:0;border-top:1px solid var(--edge);margin:5px 11px}
+.form{padding:20px;font-size:13px;line-height:16px}
+.grp{background:var(--box);border-radius:10px;padding:0 10px}
+.grp>.r{height:37.5px}.grp>.r.tall{height:45px}.grp>*+*{border-top:1px solid var(--fline)}
+.foot{font-size:10px;line-height:13px;color:var(--mid);padding:10px 10px 0;width:392px}
+.pick{width:20px;height:20px;border-radius:10px;background:var(--fbtn);display:flex;align-items:center;justify-content:center;margin:0 3px 0 12px}
+.fbtn{height:24px;border-radius:6px;background:var(--fbtn);padding:0 12px;line-height:24px}
+.tog{width:36px;height:16px;border-radius:8px;background:var(--off);padding:1px;display:flex}
+.tog::after{content:"";width:21px;height:14px;border-radius:7px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tog.on{background:var(--accent);justify-content:flex-end}
+.chk{width:16px;height:16px;border-radius:4px;background:var(--off);margin-right:5px;display:flex;align-items:center;justify-content:center}
+.chk.on{background:var(--accent);color:#fff}
+.bar{height:32px;padding:0 10px;font:600 13px/32px -apple-system,system-ui,sans-serif;gap:8px}
+.dot{width:12px;height:12px;border-radius:6px}
+.wall{position:absolute;inset:0;background:var(--wall)}
+.mb{position:absolute;left:0;right:0;top:0;height:28px;padding:0 14px;gap:16px;justify-content:flex-end;
+background:color-mix(in srgb,var(--win) 35%,transparent);font-size:13px;line-height:28px}
+.mem{gap:5px;padding:0 7px;height:22px;line-height:22px;border-radius:5px;font-weight:500}
+.pop{position:absolute;width:380px;height:540px;border-radius:14px;overflow:hidden;background:var(--win);
+box-shadow:0 0 0 .5px var(--edge),0 12px 40px rgba(0,0,0,.35)}
+.arrow{position:absolute;width:20px;height:10px;background:var(--win);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.gl .pop,.gl .arrow{background:var(--glass)}.gl .pop{backdrop-filter:blur(30px)}
+.gl .box{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.alert{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:260px;border-radius:18px;padding:18px 16px 16px;
+background:var(--menu);box-shadow:0 0 0 .5px var(--edge),0 16px 50px rgba(0,0,0,.35);font-size:11px;line-height:14px}
+.alert b{display:block;font-size:13px;line-height:16px;margin:12px 0 6px}
+.alert .do{height:28px;border-radius:14px;background:var(--fbtn);font-size:13px;line-height:28px;text-align:center;margin-top:8px}
+.alert .do.go{background:var(--accent);color:#fff}
+</style>
+</helmet>
+<div class="screen" style="width:380px;height:540px">
+<div class="r top"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;margin-left:4px"><path d="M2 13h4l2-5 3 13 4-18 2.5 10H22"/></svg><b>MemStats</b><span class="g"></span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;margin-right:16px"><path d="M20 13a8 8 0 1 1-4.500-7.200M12 2l4.200 3.800L12 9.500"/></svg><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round" style="flex:none;display:block;margin-right:4.500px"><path d="M20.6 12.0L22.7 14.7L22.4 15.7L19.2 16.8L18.1 18.1L17.6 21.5L16.7 21.9L13.7 20.4L12.0 20.6L9.3 22.7L8.3 22.4L7.2 19.2L5.9 18.1L2.5 17.6L2.1 16.7L3.6 13.7L3.4 12.0L1.3 9.3L1.6 8.3L4.8 7.2L5.9 5.9L6.4 2.5L7.3 2.1L10.3 3.6L12.0 3.4L14.7 1.3L15.7 1.6L16.8 4.8L18.1 5.9L21.5 6.4L21.9 7.3L20.4 10.3ZM15.6 12a3.6 3.6 0 1 1-7.2 0a3.6 3.6 0 1 1 7.2 0"/></svg></div><div class="body"><div class="sec"><div class="r head"><h3>Top Users</h3><span class="g"></span><span class="btn">Clear Filter</span><span class="btn">Bar</span></div><div class="box" style=""><div class="r" style="gap:12px"><div style="position:relative;width:130px;height:130px;flex:none"><svg width="130" height="130" style="display:block"><path d="M66.00 0.01A65 65 0 0 1 107.12 114.50L89.62 93.28A37.500 37.500 0 0 0 66.00 27.51Z" fill="var(--brown)" opacity="1"/><path d="M102.72 112.30A60.5 60.5 0 0 1 43.76 121.65L52.19 100.24A37.500 37.500 0 0 0 88.08 94.56Z" fill="var(--teal)" opacity="0.35"/><path d="M41.90 120.92A60.5 60.5 0 0 1 22.49 108.04L38.92 91.95A37.500 37.500 0 0 0 50.33 99.51Z" fill="var(--mint)" opacity="0.35"/><path d="M21.09 106.62A60.5 60.5 0 0 1 7.07 82.45L29.21 76.18A37.500 37.500 0 0 0 37.52 90.52Z" fill="var(--rest)" opacity="0.35"/><path d="M6.53 80.52A60.5 60.5 0 0 1 64.00 4.51L64.00 27.51A37.500 37.500 0 0 0 28.66 74.26Z" fill="var(--green)" opacity="0.35"/></svg><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span class="m" style="font-weight:500">alice</span><span class="b">39%</span></div></div><div class="list g"><div class="r" style="height:13px;border-radius:4px;"><span class="sw" style="background:var(--brown)"></span><span class="g w b" style="padding-left:6px">alice</span><span class="num">6.24 GB</span><span class="num" style="width:38px">39%</span></div><div class="r" style="height:13px;border-radius:4px;"><span class="sw" style="background:var(--teal)"></span><span class="g w" style="padding-left:6px">bob</span><span class="num">2.71 GB</span><span class="num" style="width:38px">17%</span></div><div class="r" style="height:13px;border-radius:4px;"><span class="sw" style="background:var(--mint)"></span><span class="g w" style="padding-left:6px">carol</span><span class="num">1.07 GB</span><span class="num" style="width:38px">7%</span></div><div class="r" style="height:13px;border-radius:4px;"><span class="sw" style="background:var(--rest)"></span><span class="g w" style="padding-left:6px">Unattributed Used</span><span class="num">1.27 GB</span><span class="num" style="width:38px">8%</span></div></div></div><div class="r" style="padding-top:10px;height:24px"><span class="b g">alice</span><span class="m">6.24 GB / Used 11.30 GB</span></div></div></div><div class="sec"><div class="r head"><h3>History (36)</h3><span class="g"></span><span class="btn">Heatmap</span></div><div class="box" style=""><div class="r"><span class="g">Sampling</span><span>Active (5s)</span></div><div style="padding-top:8px"><svg width="338" height="145" style="display:block;overflow:visible" font-size="11" fill="var(--mid)"><path d="M35 127.0H338" stroke="var(--grid)" stroke-width=".7"/><text x="30.500" y="131.0" text-anchor="end">0 GB</text><path d="M35 95.2H338" stroke="var(--grid)" stroke-width=".7"/><text x="30.500" y="99.2" text-anchor="end">4 GB</text><path d="M35 63.5H338" stroke="var(--grid)" stroke-width=".7"/><text x="30.500" y="67.5" text-anchor="end">8 GB</text><path d="M35 31.8H338" stroke="var(--grid)" stroke-width=".7"/><text x="30.500" y="35.8" text-anchor="end">12 GB</text><path d="M35 0.0H338" stroke="var(--grid)" stroke-width=".7"/><text x="30.500" y="4.0" text-anchor="end">16 GB</text><path d="M51.5 0V127" stroke="var(--grid)" stroke-width=".7" stroke-dasharray="3 3"/><text x="55.5" y="142">10:28:17</text><path d="M126.2 0V127" stroke="var(--grid)" stroke-width=".7" stroke-dasharray="3 3"/><text x="130.2" y="142">10:28:47</text><path d="M201.0 0V127" stroke="var(--grid)" stroke-width=".7" stroke-dasharray="3 3"/><text x="205.0" y="142">10:29:17</text><path d="M275.7 0V127" stroke="var(--grid)" stroke-width=".7" stroke-dasharray="3 3"/><text x="279.7" y="142">10:29:47</text><path d="M39.0 36.5L51.5 36.8L63.9 37.3L76.4 37.9L88.8 38.5L101.3 39.2L113.8 39.9L126.2 40.6L138.7 41.3L151.1 42.0L163.6 42.6L176.0 43.1L188.5 43.5L201.0 43.8L213.4 44.0L225.9 44.1L238.3 44.0L250.8 43.8L263.2 43.4L275.7 43.0L288.2 42.5L300.6 41.9L313.1 41.2L325.5 40.5L338.0 37.3V127H39.0Z" fill="var(--green)" opacity=".18"/><path d="M39.0 36.5L51.5 36.8L63.9 37.3L76.4 37.9L88.8 38.5L101.3 39.2L113.8 39.9L126.2 40.6L138.7 41.3L151.1 42.0L163.6 42.6L176.0 43.1L188.5 43.5L201.0 43.8L213.4 44.0L225.9 44.1L238.3 44.0L250.8 43.8L263.2 43.4L275.7 43.0L288.2 42.5L300.6 41.9L313.1 41.2L325.5 40.5L338.0 37.3" fill="none" stroke="var(--green)" stroke-width="2"/><path d="M39 77.5H338" stroke="var(--brown)" stroke-width="1.500" stroke-dasharray="5 3"/></svg></div><div class="m" style="display:flex;flex-wrap:wrap;gap:4px 10px;padding-top:8px"><span class="r w" style="gap:4px"><span class="sw" style="background:var(--green)"></span>Used 11.30 GB</span><span class="r w" style="gap:4px"><span class="sw" style="background:var(--gray)"></span>Swap 512 MB</span><span class="r w" style="gap:4px"><span class="sw" style="background:var(--green)"></span>Pressure Normal</span><span class="r w" style="gap:4px"><span class="sw" style="background:var(--brown)"></span>Selected</span></div></div></div><div class="sec"><div class="r head"><h3>Top Apps (4) <i>· alice</i></h3><span class="g"></span><span class="btn">Treemap</span></div><div class="box" style=""><div class="list"><div class="r th"><span class="g" style="padding-left:22px">APP</span><span style="width:50px;text-align:right">PROCS</span><span style="width:72px;text-align:right">MEM</span></div><div class="r row"><svg aria-hidden="true" width="16" height="16" viewBox="-.5 -.5 17 17" style="flex:none"><rect width="16" height="16" rx="4" fill="#f4f6f8" stroke="rgba(128,128,128,.35)" stroke-width=".5"/><circle cx="8" cy="8" r="5.900" fill="#1e8cf0"/><path d="M11.500 4.500L9 9 7 7z" fill="#ff4b3e"/><path d="M4.500 11.500L7 7l2 2z" fill="#fff"/></svg><span class="g" style="padding-left:6px">Safari</span><span class="num" style="width:50px">2</span><span class="num" style="width:72px">3.22 GB</span></div><div class="r row"><svg aria-hidden="true" width="16" height="16" viewBox="-.5 -.5 17 17" style="flex:none"><rect width="16" height="16" rx="4" fill="#2a8df7" stroke="rgba(128,128,128,.35)" stroke-width=".5"/><rect x="3" y="4.700" width="10" height="6.800" rx="1" fill="#fff"/><path d="M3.300 5.200L8 9l4.700-3.800" fill="none" stroke="#2a8df7"/></svg><span class="g" style="padding-left:6px">Mail</span><span class="num" style="width:50px">1</span><span class="num" style="width:72px">1.27 GB</span></div><div class="r row"><svg aria-hidden="true" width="16" height="16" viewBox="-.5 -.5 17 17" style="flex:none"><rect width="16" height="16" rx="4" fill="#1d1f21" stroke="rgba(128,128,128,.35)" stroke-width=".5"/><path d="M3 4.500h4" stroke="#36c76a"/></svg><span class="g" style="padding-left:6px">node</span><span class="num" style="width:50px">1</span><span class="num" style="width:72px">1.12 GB</span></div><div class="r row"><svg aria-hidden="true" width="16" height="16" viewBox="-.5 -.5 17 17" style="flex:none"><rect width="16" height="16" rx="4" fill="#fb3350" stroke="rgba(128,128,128,.35)" stroke-width=".5"/><path d="M6 11.500V4.800l5-1v6.700" fill="none" stroke="#fff" stroke-width="1.200"/><circle cx="4.900" cy="11.500" r="1.400" fill="#fff"/><circle cx="9.900" cy="10.500" r="1.400" fill="#fff"/></svg><span class="g" style="padding-left:6px">Music</span><span class="num" style="width:50px">1</span><span class="num" style="width:72px">650 MB</span></div></div></div></div><div class="sec"><div class="r head"><h3>Top Processes (5) <i>· alice</i></h3><span class="g"></span><span class="btn">Treemap</span></div><div class="box" style=""><div class="list"><div class="r th"><span style="width:66px">USER</span><span style="width:80px">PID</span><span class="g">PROCESS</span><span>MEM</span></div><div class="r row"><span class="mono" style="width:66px">alice</span><span class="m" style="width:58px">501</span><svg aria-hidden="true" width="16" height="16" viewBox="-.5 -.5 17 17" style="flex:none"><rect width="16" height="16" rx="4" fill="#f4f6f8" stroke="rgba(128,128,128,.35)" stroke-width=".5"/><circle cx="8" cy="8" r="5.900" fill="#1e8cf0"/><path d="M11.500 4.500L9 9 7 7z" fill="#ff4b3e"/><path d="M4.500 11.500L7 7l2 2z" fill="#fff"/></svg><span class="g" style="padding-left:6px">Safari</span><span class="num">2.34 GB</span></div><div class="r row"><span class="mono" style="width:66px">alice</span><span class="m" style="width:58px">502</span><svg aria-hidden="true" width="16" height="16" viewBox="-.5 -.5 17 17" style="flex:none"><rect width="16" height="16" rx="4" fill="#2a8df7" stroke="rgba(128,128,128,.35)" stroke-width=".5"/><rect x="3" y="4.700" width="10" height="6.800" rx="1" fill="#fff"/><path d="M3.300 5.200L8 9l4.700-3.800" fill="none" stroke="#2a8df7"/></svg><span class="g" style="padding-left:6px">Mail</span><span class="num">1.27 GB</span></div><div class="r row"><span class="mono" style="width:66px">alice</span><span class="m" style="width:58px">812</span><svg aria-hidden="true" width="16" height="16" viewBox="-.5 -.5 17 17" style="flex:none"><rect width="16" height="16" rx="4" fill="#1d1f21" stroke="rgba(128,128,128,.35)" stroke-width=".5"/><path d="M3 4.500h4" stroke="#36c76a"/></svg><span class="g" style="padding-left:6px">node</span><span class="num">1.12 GB</span></div><div class="r row"><span class="mono" style="width:66px">alice</span><span class="m" style="width:58px">511</span><svg aria-hidden="true" width="16" height="16" viewBox="-.5 -.5 17 17" style="flex:none"><rect width="16" height="16" rx="4" fill="#f4f6f8" stroke="rgba(128,128,128,.35)" stroke-width=".5"/><circle cx="8" cy="8" r="5.900" fill="#1e8cf0"/><path d="M11.500 4.500L9 9 7 7z" fill="#ff4b3e"/><path d="M4.500 11.500L7 7l2 2z" fill="#fff"/></svg><span class="g" style="padding-left:6px">com.apple….ebContent</span><span class="num">900 MB</span></div><div class="r row"><span class="mono" style="width:66px">alice</span><span class="m" style="width:58px">503</span><svg aria-hidden="true" width="16" height="16" viewBox="-.5 -.5 17 17" style="flex:none"><rect width="16" height="16" rx="4" fill="#fb3350" stroke="rgba(128,128,128,.35)" stroke-width=".5"/><path d="M6 11.500V4.800l5-1v6.700" fill="none" stroke="#fff" stroke-width="1.200"/><circle cx="4.900" cy="11.500" r="1.400" fill="#fff"/><circle cx="9.900" cy="10.500" r="1.400" fill="#fff"/></svg><span class="g" style="padding-left:6px">Music</span><span class="num">650 MB</span></div></div></div></div></div>
+</div>
+</x-dc>
+</body>
+</html>
