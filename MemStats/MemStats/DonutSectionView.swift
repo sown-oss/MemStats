@@ -5,6 +5,7 @@ import SwiftUI
 /// redraws this section, and only when the hovered slice changes.
 struct DonutSectionView: View {
   let slices: [DonutSlice]
+  let userColorIndexes: [String: Int]
   let stats: MemoryStats?
   let selectedUser: String?
   let language: AppLanguage
@@ -125,7 +126,7 @@ struct DonutSectionView: View {
       HStack(spacing: spacing) {
         ForEach(slices) { slice in
           Rectangle()
-            .fill(PopoverStyle.sliceColor(slice))
+            .fill(PopoverStyle.sliceColor(slice, userIndexes: userColorIndexes))
             .opacity(shouldDim(slice) ? 0.35 : 1)
             .frame(width: width * slice.angleValue / total)
             .contentShape(Rectangle())
@@ -153,7 +154,7 @@ struct DonutSectionView: View {
     let isSelected = selectedSlice?.id == slice.id
     return HStack(spacing: 6) {
       RoundedRectangle(cornerRadius: 2)
-        .fill(PopoverStyle.sliceColor(slice))
+        .fill(PopoverStyle.sliceColor(slice, userIndexes: userColorIndexes))
         .frame(width: 10, height: 10)
       Text(displayName(slice))
         .fontWeight(isSelected ? .semibold : .regular)
@@ -188,7 +189,7 @@ struct DonutSectionView: View {
         outerRadius: focusSlice?.id == slice.id ? .ratio(1.0) : .ratio(0.93),
         angularInset: 1
       )
-      .foregroundStyle(PopoverStyle.sliceColor(slice))
+      .foregroundStyle(PopoverStyle.sliceColor(slice, userIndexes: userColorIndexes))
       .opacity(shouldDim(slice) ? 0.35 : 1)
     }
     .chartLegend(.hidden)

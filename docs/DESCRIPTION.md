@@ -210,7 +210,7 @@ Process timer (top):                        default every 5s, setting 3-60s
 * If slice < 2% → merge into "Others"
 * Memory not covered by sampled processes → "Unattributed Used"
 * Sort users by memory DESC
-* User colors are picked with a stable hash (FNV-1a) so a user keeps the same color across launches
+* User colors are picked with a stable hash (FNV-1a) so a user keeps the same color across launches. When two users with their own slice hash to the same color, the newcomer (or the later name, when both appear together) takes a free color, and nobody changes color while visible. With more than 8 such users, colors repeat
 * "Others" is system gray; "Unattributed Used" is an opaque gray that is darker in light mode and lighter in dark mode, so it stays distinct from "Others" and keeps at least 3:1 contrast with the background
 
 ### Chart style

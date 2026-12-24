@@ -682,6 +682,46 @@ struct MemStatsTests {
     #expect(DonutDataBuilder.paletteIndex(for: "root", paletteCount: 0) == 0)
   }
 
+  @Test func donutPaletteAssignmentGivesVisibleUsersDifferentColors() {
+    func assign(_ users: [String], _ previous: [String: Int] = [:]) -> [String: Int] {
+      DonutDataBuilder.assignPaletteIndexes(
+        visibleUsers: users, previous: previous, paletteCount: 8)
+    }
+
+    // These two hash to the same color.
+    #expect(
+      DonutDataBuilder.paletteIndex(for: "root", paletteCount: 8)
+        == DonutDataBuilder.paletteIndex(for: "_windowserver", paletteCount: 8))
+    let pair = assign(["root", "_windowserver"])
+    #expect(pair["root"] != pair["_windowserver"])
+    #expect(assign(["_windowserver", "root"]) == pair)
+
+    let eight = (0..<8).map { "user\($0)" }
+    #expect(Set(assign(eight).values).count == 8)
+    #expect(assign(eight + ["extra"]).values.allSatisfy { (0..<8).contains($0) })
+
+    // Still true once colors run out and have to repeat.
+    let full = assign(eight)
+    let crowded = assign(eight + ["aaa"], full)
+    let settled = assign(eight + ["aaa"], crowded)
+    #expect(settled == crowded)
+    #expect(eight.allSatisfy { settled[$0] == full[$0] })
+
+    // A newcomer never changes the color of a user already shown.
+    let root = assign(["root"])
+    let grown = assign(["_windowserver", "root"], root)
+    #expect(grown["root"] == root["root"])
+    #expect(grown["_windowserver"] != grown["root"])
+
+    // A user that drops out gets the same color back.
+    let without = assign(["_windowserver"], grown)
+    #expect(assign(["_windowserver", "root"], without) == grown)
+    #expect(
+      DonutDataBuilder.assignPaletteIndexes(
+        visibleUsers: ["root"], previous: [:], paletteCount: 0
+      ).isEmpty)
+  }
+
   @Test func historySegmentsPairAdjacentSamplesAndUseEndPressure() {
     let start = Date(timeIntervalSince1970: 1_000)
     let samples = [

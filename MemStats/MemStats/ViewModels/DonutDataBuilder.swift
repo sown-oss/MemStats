@@ -151,6 +151,45 @@ struct DonutDataBuilder {
     return Int(hash % UInt64(paletteCount))
   }
 
+  /// Palette index per user, with no two `visibleUsers` sharing one while the palette lasts.
+  /// A user starts from the stable hash and moves on only when that color is taken. Earlier
+  /// picks are kept, so a color never changes while its user stays visible.
+  static func assignPaletteIndexes(
+    visibleUsers: [String],
+    previous: [String: Int],
+    paletteCount: Int
+  ) -> [String: Int] {
+    guard paletteCount > 0 else { return [:] }
+
+    var indexes: [String: Int] = [:]
+    var taken: Set<Int> = []
+    // By name, not size, so the same users get the same colors on every launch.
+    let users = visibleUsers.sorted()
+    for user in users {
+      // Kept even when shared, which only happens with more users than colors.
+      if let index = previous[user] {
+        taken.insert(index)
+        indexes[user] = index
+      }
+    }
+    for user in users where indexes[user] == nil {
+      let start = paletteIndex(for: user, paletteCount: paletteCount)
+      // Steps of 3 reach all 8 colors and skip the similar one next door (teal and cyan).
+      let index =
+        (0..<paletteCount).lazy
+        .map { (start + $0 * 3) % paletteCount }
+        .first { !taken.contains($0) } ?? start
+      taken.insert(index)
+      indexes[user] = index
+    }
+    // Users that dropped out keep their color for when they return, unless it was taken.
+    for (user, index) in previous.sorted(by: { $0.key < $1.key })
+    where indexes[user] == nil && taken.insert(index).inserted {
+      indexes[user] = index
+    }
+    return indexes
+  }
+
   static func sliceForSelection(angleValue: Double?, in slices: [DonutSlice]) -> DonutSlice? {
     guard let angleValue else { return nil }
 
