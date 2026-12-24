@@ -14,6 +14,7 @@ final class SettingsStore: ObservableObject {
   static let defaultRowCount = 8
   static let defaultTheme: AppTheme = .system
   static let defaultLanguage: AppLanguage = .system
+  static let defaultTopUsersStyle: TopUsersStyle = .donut
   static let defaultHistoryChartStyle: HistoryChartStyle = .line
   static let defaultTopListStyle: TopListStyle = .list
   static let defaultGlassBackground = false
@@ -27,6 +28,7 @@ final class SettingsStore: ObservableObject {
   static let topProcessesCountKey = "topProcessesCount"
   static let themeKey = "theme"
   static let languageKey = "language"
+  static let topUsersStyleKey = "topUsersStyle"
   static let historyChartStyleKey = "historyChartStyle"
   static let topAppsStyleKey = "topAppsStyle"
   static let topProcessesStyleKey = "topProcessesStyle"
@@ -78,6 +80,12 @@ final class SettingsStore: ObservableObject {
   @Published var language: AppLanguage {
     didSet {
       defaults.set(language.rawValue, forKey: Self.languageKey)
+    }
+  }
+
+  @Published var topUsersStyle: TopUsersStyle {
+    didSet {
+      defaults.set(topUsersStyle.rawValue, forKey: Self.topUsersStyleKey)
     }
   }
 
@@ -157,6 +165,7 @@ final class SettingsStore: ObservableObject {
       fallback: Self.defaultRowCount)
     theme = Self.readTheme(from: defaults)
     language = Self.readLanguage(from: defaults)
+    topUsersStyle = Self.readTopUsersStyle(from: defaults)
     historyChartStyle = Self.readHistoryChartStyle(from: defaults)
     topAppsStyle = Self.readTopListStyle(Self.topAppsStyleKey, from: defaults)
     topProcessesStyle = Self.readTopListStyle(Self.topProcessesStyleKey, from: defaults)
@@ -219,6 +228,15 @@ final class SettingsStore: ObservableObject {
       return defaultLanguage
     }
     return language
+  }
+
+  private static func readTopUsersStyle(from defaults: UserDefaults) -> TopUsersStyle {
+    guard let rawValue = defaults.string(forKey: topUsersStyleKey),
+      let style = TopUsersStyle(rawValue: rawValue)
+    else {
+      return defaultTopUsersStyle
+    }
+    return style
   }
 
   private static func readHistoryChartStyle(from defaults: UserDefaults) -> HistoryChartStyle {

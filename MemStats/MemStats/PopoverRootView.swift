@@ -196,6 +196,7 @@ struct PopoverRootView: View {
         language: settings.language,
         glassBackgroundEnabled: useGlassBackground,
         glassOpacity: settings.glassOpacity,
+        style: $settings.topUsersStyle,
         onSelectUser: { processVM.selectedUser = $0 }
       )
     case .history:
@@ -1080,13 +1081,14 @@ private struct QuitAccessibilityActions: ViewModifier {
 }
 
 /// A light background under the row the mouse is over, so it reads as one right-clickable row.
-private struct RowHoverHighlight: ViewModifier {
+struct RowHoverHighlight: ViewModifier {
+  var isEnabled = true
   @State private var isHovered = false
 
   func body(content: Content) -> some View {
     content
       .background {
-        if isHovered {
+        if isHovered, isEnabled {
           // Slightly wider than the row, so the text does not touch the edge.
           RoundedRectangle(cornerRadius: 4)
             .fill(Color.primary.opacity(0.08))

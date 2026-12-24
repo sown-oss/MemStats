@@ -213,12 +213,23 @@ Process timer (top):                        default every 5s, setting 3-60s
 * User colors are picked with a stable hash (FNV-1a) so a user keeps the same color across launches
 * "Others" is system gray; "Unattributed Used" is an opaque gray that is darker in light mode and lighter in dark mode, so it stays distinct from "Others" and keeps at least 3:1 contrast with the background
 
-### Center label
+### Chart style
+
+* Two styles: `Donut` (default, the user list sits to its right) and `Bar` (one horizontal bar, the user list sits below it)
+* A bordered button in the header and the Top Users row of Settings > Popover sections switch it, the same way as the other sections. Both write `topUsersStyle`. `Clear Filter` shows to the left of that button, so the button never moves
+* The bar uses the same slices, order, colors, hover and click as the donut
+
+### User list
+
+* One row per slice except "Free": swatch, name, memory and % of total RAM, in slice order. Long names truncate and show in full on hover
+* Hovering a row highlights its slice, and clicking a user row filters like clicking the slice. The selected user is semibold
+
+### Center label (donut only)
 
 * Default: `% used RAM`
 * Focused slice (hover or selected): slice label + `%`
 
-### Info row (below the donut)
+### Info row (below the chart and list)
 
 * Left: `All Users`, or the focused slice label
 * Right:
@@ -285,7 +296,7 @@ Process timer (top):                        default every 5s, setting 3-60s
 ### Chart style
 
 * Two styles: `Line` (default, described below) and `Heatmap`
-* A small bordered button in the History header (same placement as Clear Filter in Top Users, overlaid so it does not shift the layout) switches style; the History row of Settings > Popover sections has a matching picker. Both write the same persisted setting (`historyChartStyle`), so they never disagree
+* A small bordered button in the History header (overlaid so it does not shift the layout) switches style; the History row of Settings > Popover sections has a matching picker. Both write the same persisted setting (`historyChartStyle`), so they never disagree
 * Heatmap is a GitHub-style grid of 7 rows, filled column by column, newest sample in the last column; slots without a sample stay empty. It shows as many of the newest samples as fit the width
 * Green intensity has 4 levels, scaled to the lowest and highest used RAM in the visible samples (a flat window shows one mid level). Warning and critical samples use their pressure color instead
 * The heatmap is not scrollable and has no selected user series; its legend shows one Less to More key (4 green levels, then orange for warning and red for critical), used RAM and the pressure badge. VoiceOver reads the same "Memory history" summary as the line chart
@@ -579,6 +590,7 @@ closes the popover. When the popup is open, ⌘, opens Settings directly and clo
 | Update interval for top processes (`top`) | 3, 5, 10, 15, 30, 60s | 5s |
 | Popover sections: shown | Top Users, History, Top Apps, Top Processes | all shown |
 | Popover sections: order | Move Up / Move Down | Top Users, History, Top Apps, Top Processes |
+| Top users style (Top Users row) | Donut / Bar | Donut |
 | History chart style (History row) | Line / Heatmap | Line |
 | Top apps style (Top Apps row) | List / Treemap | List |
 | Top processes style (Top Processes row) | List / Treemap | List |
@@ -591,7 +603,7 @@ closes the popover. When the popup is open, ⌘, opens Settings directly and clo
 * `top` takes about 1.4s per run, so the process interval starts at 3s. Short intervals cost more CPU, mostly for the process timer.
 * Window: a self-managed `NSWindow` + `NSHostingView` (the app is an `LSUIElement` accessory, and opening a SwiftUI `Settings` scene from an `NSMenu` is not reliable). Opening it activates the app and brings the window to the front; reopening reuses the same window. Its content is released after it closes and rebuilt when it opens, so it does not redraw while hidden. ⌘Q and ⌘W close Settings only, without terminating the app. The popup handles the same shortcuts locally. The app is terminated from the context menu's Quit item, including its ⌘Q equivalent while the menu is open.
 * Layout: `Form` with `.formStyle(.grouped)` and `.menu` pickers, grouped by topic (theme and language, popover sections, glass, intervals, row counts, Open at Login + Show System Users, About, Support Us). The context menu's `Support Us…` and the Settings button `Sponsor this project` open the GitHub repository page, whose Sponsor button lists the funding options from `.github/FUNDING.yml`.
-* Popover sections: one row per section with a checkbox (a long translated name truncates with "…" and shows in full on hover), a style picker in a fixed-width column (Top Users has none, so its slot stays empty to keep the move buttons aligned), then Move Up and Move Down. The picker is greyed out while its section is hidden. The last shown section's checkbox is disabled, so the popover is never empty. Reset to Default restores all sections in the default order; it keeps the chart styles.
+* Popover sections: one row per section with a checkbox (a long translated name truncates with "…" and shows in full on hover), a style picker in a fixed-width column, then Move Up and Move Down. The picker is greyed out while its section is hidden. The last shown section's checkbox is disabled, so the popover is never empty. Reset to Default restores all sections in the default order; it keeps the chart styles.
 * About section: the app version and build, plus two buttons that only open the browser (the app makes no network request):
   * Check for Updates… opens `github.com/sown-oss/MemStats/releases/latest`. There is no version check; the user compares it with the version shown above.
   * Report a Bug… opens the issue form `.github/ISSUE_TEMPLATE/bug_report.yml` (`issues/new?template=bug_report.yml`) with a `[Bug] ` title, the `bug` label and its Environment field (id `environment`) filled in: app version and build, macOS version, Mac model and architecture, the app language with the first three macOS languages, and the memory and process intervals, History style and glass setting. The form also asks for the kind of problem, a zipped `.ips` crash report and `footprint` / `ps` readings. A unit test checks that the form still has the field id the app fills in. `config.yml` keeps blank issues enabled, because Report a Bug in 1.3.0 and earlier opens a blank issue with a filled-in `body`.

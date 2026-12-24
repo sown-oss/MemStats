@@ -808,6 +808,8 @@ struct MemStatsTests {
     #expect(HistoryHeatmapView.columnCount(for: 328) == 23)
     #expect(HistoryChartStyle.line.toggled == .heatmap)
     #expect(TopListStyle.list.toggled == .treemap)
+    #expect(TopUsersStyle.donut.toggled == .bar)
+    #expect(TopUsersStyle.bar.toggled == .donut)
     #expect(HistoryHeatmapView.columnCount(for: 10) == 0)
     #expect(HistoryHeatmapView.columnCount(for: 11) == 1)
     #expect(HistoryHeatmapView.columnCount(for: 24) == 1)
@@ -825,6 +827,14 @@ struct MemStatsTests {
     let critical = HistoryHeatmapCell(level: 2, pressureLevel: .critical)
     #expect(HistoryHeatmapView.color(for: normal) == HistoryHeatmapView.levelColor(2))
     #expect(HistoryHeatmapView.color(for: critical) != HistoryHeatmapView.levelColor(2))
+  }
+
+  @Test func settingsStoreFallsBackToDonutForInvalidTopUsersStyle() {
+    let suiteName = "MemStatsTests.SettingsStore.TopUsersStyle"
+    let defaults = UserDefaults(suiteName: suiteName)!
+    defaults.removePersistentDomain(forName: suiteName)
+    defaults.set("bogus", forKey: SettingsStore.topUsersStyleKey)
+    #expect(SettingsStore(defaults: defaults).topUsersStyle == .donut)
   }
 
   @Test func settingsStoreFallsBackToLineForInvalidHistoryChartStyle() {
@@ -847,6 +857,7 @@ struct MemStatsTests {
     #expect(store.topProcessesCount == 8)
     #expect(store.theme == .system)
     #expect(store.language == .system)
+    #expect(store.topUsersStyle == .donut)
     #expect(store.historyChartStyle == .line)
     #expect(store.topAppsStyle == .list)
     #expect(store.topProcessesStyle == .list)
@@ -859,6 +870,7 @@ struct MemStatsTests {
     store.topProcessesCount = 20
     store.theme = .dark
     store.language = .vietnamese
+    store.topUsersStyle = .bar
     store.historyChartStyle = .heatmap
     store.topAppsStyle = .treemap
     store.glassBackground = true
@@ -870,6 +882,7 @@ struct MemStatsTests {
     #expect(restored.topProcessesCount == 20)
     #expect(restored.theme == .dark)
     #expect(restored.language == .vietnamese)
+    #expect(restored.topUsersStyle == .bar)
     #expect(restored.historyChartStyle == .heatmap)
     #expect(restored.topAppsStyle == .treemap)
     #expect(restored.topProcessesStyle == .list)

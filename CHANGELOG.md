@@ -4,6 +4,11 @@ All notable changes to MemStats are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Top Users lists everyone with their memory and share, next to the chart. Click a name to filter, as with a slice.
+- Top Users has a bar style. Switch with the button in its header or in Settings, like the other sections.
+
 ### Fixed
 
 - User totals now count every process. Macs running more than 500 processes left the smallest ones out.
