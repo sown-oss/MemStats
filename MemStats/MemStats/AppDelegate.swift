@@ -16,7 +16,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
   private weak var popoverOptionsMenuAnchor: NSView?
   private let appState = MemStatsAppState()
   private let loginItemService = LoginItemService()
-  private var settingsWindow: NSWindow?
+  private var settingsWindow: SettingsWindow?
   private var cancellables: Set<AnyCancellable> = []
   private var lastDisplayedUsedBytes: UInt64?
   private var lastDisplayedPressureLevel: MemoryPressureLevel?
@@ -504,20 +504,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     let window = settingsWindow ?? makeSettingsWindow()
     settingsWindow = window
+    window.installContent()
     NSApp.activate()
     window.makeKeyAndOrderFront(nil)
   }
 
-  private func makeSettingsWindow() -> NSWindow {
-    let content = NSHostingView(
-      rootView: SettingsView(
-        appState: appState,
-        loginItemService: loginItemService,
-        onToggleOpenAtLogin: { [weak self] in
-          self?.toggleOpenAtLogin()
-        }
-      )
-    )
+  private func makeSettingsWindow() -> SettingsWindow {
     let window = SettingsWindow(
       contentRect: NSRect(x: 0, y: 0, width: 440, height: 702),
       styleMask: [.titled, .closable],
@@ -536,14 +528,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     background.preferenceEnabled = appState.settings.glassBackground
     background.glassOpacity = appState.settings.glassOpacity
     window.contentView = background
-    content.translatesAutoresizingMaskIntoConstraints = false
-    background.addSubview(content)
-    NSLayoutConstraint.activate([
-      content.leadingAnchor.constraint(equalTo: background.leadingAnchor),
-      content.trailingAnchor.constraint(equalTo: background.trailingAnchor),
-      content.topAnchor.constraint(equalTo: background.topAnchor),
-      content.bottomAnchor.constraint(equalTo: background.bottomAnchor),
-    ])
+    window.makeContent = { [appState, loginItemService, weak self] in
+      NSHostingView(
+        rootView: SettingsView(
+          appState: appState,
+          loginItemService: loginItemService,
+          onToggleOpenAtLogin: { self?.toggleOpenAtLogin() }
+        )
+      )
+    }
+    window.installContent()
     window.setContentSize(NSSize(width: 440, height: 702))
     window.center()
     return window
@@ -660,7 +654,38 @@ enum WindowDismissShortcut {
   }
 }
 
-private final class SettingsWindow: NSWindow {
+/// Builds its content when it opens and releases it after it closes, so nothing in it keeps
+/// updating while it is hidden. The window itself is reused and keeps its position.
+final class SettingsWindow: NSWindow {
+  var makeContent: (() -> NSView)?
+  private(set) var installedContent: NSView?
+
+  func installContent() {
+    guard installedContent == nil, let background = contentView, let content = makeContent?()
+    else { return }
+
+    content.translatesAutoresizingMaskIntoConstraints = false
+    background.addSubview(content)
+    NSLayoutConstraint.activate([
+      content.leadingAnchor.constraint(equalTo: background.leadingAnchor),
+      content.trailingAnchor.constraint(equalTo: background.trailingAnchor),
+      content.topAnchor.constraint(equalTo: background.topAnchor),
+      content.bottomAnchor.constraint(equalTo: background.bottomAnchor),
+    ])
+    installedContent = content
+  }
+
+  override func close() {
+    super.close()
+    // Waits for the current event, which can come from the content. Reopening before then
+    // keeps the content.
+    DispatchQueue.main.async { [weak self] in
+      guard let self, !self.isVisible else { return }
+      self.installedContent?.removeFromSuperview()
+      self.installedContent = nil
+    }
+  }
+
   override func performKeyEquivalent(with event: NSEvent) -> Bool {
     if WindowDismissShortcut.matches(event) {
       performClose(nil)

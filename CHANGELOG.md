@@ -8,6 +8,7 @@ All notable changes to MemStats are documented here.
 
 - User totals now count every process. Macs running more than 500 processes left the smallest ones out.
 - History could show a false "jumped" hint after a slow process update on a busy Mac.
+- The Settings window no longer keeps updating after it is closed.
 
 ## [1.3.2] - 15/12/2026
 

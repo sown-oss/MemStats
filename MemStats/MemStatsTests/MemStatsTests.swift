@@ -1731,6 +1731,79 @@ struct MemStatsTests {
     #expect(window.frame.height > 0)
   }
 
+  /// Content left in the closed window would keep redrawing on every sample.
+  @MainActor @Test func settingsWindowReleasesContentAfterClose() async throws {
+    let window = SettingsWindow(
+      contentRect: NSRect(x: 0, y: 0, width: 440, height: 702),
+      styleMask: [.titled, .closable],
+      backing: .buffered,
+      defer: false
+    )
+    window.isReleasedWhenClosed = false
+    window.contentView = NSView()
+    window.makeContent = { NSHostingView(rootView: Text(verbatim: "Settings")) }
+    window.installContent()
+    window.orderFront(nil)
+    weak let firstContent = window.installedContent
+    #expect(firstContent != nil)
+
+    window.close()
+    // Reopened before the release runs, so the content stays.
+    window.orderFront(nil)
+    try await Task.sleep(for: .milliseconds(50))
+    #expect(window.installedContent != nil)
+
+    window.close()
+    try await Task.sleep(for: .milliseconds(200))
+    #expect(window.installedContent == nil)
+    #expect(window.contentView?.subviews.isEmpty == true)
+    #expect(firstContent == nil)
+
+    window.installContent()
+    #expect(window.installedContent != nil)
+  }
+
+  /// Rebuilding the content must not resize the reused window.
+  @MainActor @Test func settingsWindowKeepsItsSizeAfterReopen() async throws {
+    let suiteName = "settings-window-size-\(UUID())"
+    let defaults = try #require(UserDefaults(suiteName: suiteName))
+    defer { defaults.removePersistentDomain(forName: suiteName) }
+    let appState = MemStatsAppState(startSampling: false, defaults: defaults)
+    let window = SettingsWindow(
+      contentRect: NSRect(x: 0, y: 0, width: 440, height: 702),
+      styleMask: [.titled, .closable],
+      backing: .buffered,
+      defer: false
+    )
+    window.isReleasedWhenClosed = false
+    window.contentView = NSView()
+    window.makeContent = {
+      NSHostingView(
+        rootView: SettingsView(
+          appState: appState,
+          loginItemService: LoginItemService(defaults: defaults),
+          onToggleOpenAtLogin: {}
+        )
+      )
+    }
+    window.installContent()
+    window.setContentSize(NSSize(width: 440, height: 702))
+    window.orderFront(nil)
+    try await Task.sleep(for: .milliseconds(300))
+    let firstFrame = window.frame
+
+    window.close()
+    try await Task.sleep(for: .milliseconds(100))
+    #expect(window.installedContent == nil)
+
+    window.installContent()
+    window.orderFront(nil)
+    defer { window.close() }
+    try await Task.sleep(for: .milliseconds(300))
+    #expect(window.frame == firstFrame)
+    #expect(window.contentView?.frame.size == NSSize(width: 440, height: 702))
+  }
+
   @Test func commandQAndWAreWindowDismissShortcuts() throws {
     let commandQ = try #require(
       NSEvent.keyEvent(
