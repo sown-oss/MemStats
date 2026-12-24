@@ -234,8 +234,9 @@ struct DonutSectionView: View {
     }
     .padding(.horizontal, 2)
     .padding(.vertical, 4)
-    // Stays inside the hole, so a long user name truncates instead of covering the ring.
-    .frame(maxWidth: Self.donutSize * 0.56)
+    // Narrow enough that the corners stay inside the hole (62% of the donut), so the box never
+    // covers the ring. A long user name truncates.
+    .frame(maxWidth: Self.donutSize * 0.49)
     .background(
       GlassSurfaceStyle.centerOverlayColor(
         glassEnabled: glassBackgroundEnabled,
