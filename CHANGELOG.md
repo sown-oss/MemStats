@@ -2,7 +2,9 @@
 
 All notable changes to MemStats are documented here.
 
-## [Unreleased]
+## [1.4.0] - 25/12/2026
+
+Top Users now lists every user and has a bar style, and the menu bar item comes in 5 styles.
 
 ### Added
 
