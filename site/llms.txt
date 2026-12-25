@@ -1,6 +1,6 @@
 # MemStats
 
-> MemStats is a free, open source (MIT) memory monitor for the macOS menu bar. It shows who is using the RAM: used memory split by user account, top apps with their helper processes grouped in, top processes, memory pressure, swap and a short history, all in one popover. Version 1.3.2, macOS 14 Sonoma or later, Apple Silicon and Intel.
+> MemStats is a free, open source (MIT) memory monitor for the macOS menu bar. It shows who is using the RAM: used memory split by user account, top apps with their helper processes grouped in, top processes, memory pressure, swap and a short history, all in one popover. Version 1.4.0, macOS 14 Sonoma or later, Apple Silicon and Intel.
 
 - Memory only. It does not show CPU, GPU, disk, network, sensors or fans. Stats and iStat Menus cover those, and MemStats can run next to them.
 - Made for Macs shared by several user accounts (labs, build machines, family Macs), and useful on any Mac.

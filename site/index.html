@@ -44,7 +44,7 @@
       "url": "https://memstats.chungxon.dev/",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "macOS 14 Sonoma or later",
-      "softwareVersion": "1.3.2",
+      "softwareVersion": "1.4.0",
       "downloadUrl": "https://github.com/sown-oss/MemStats/releases/latest",
       "image": "https://memstats.chungxon.dev/assets/og.png",
       "screenshot": "https://memstats.chungxon.dev/assets/demo-poster.webp",
@@ -341,7 +341,7 @@ footer a.author { text-decoration: underline; text-underline-offset: 3px; text-d
         <a class="btn primary" href="https://github.com/sown-oss/MemStats/releases/latest">Download for macOS</a>
         <a class="btn" href="https://github.com/sown-oss/MemStats">View on GitHub</a>
       </div>
-      <p class="note">Version 1.3.2. Requires macOS 14 Sonoma or later. Apple Silicon and Intel.</p>
+      <p class="note">Version 1.4.0. Requires macOS 14 Sonoma or later. Apple Silicon and Intel.</p>
     </div>
     <div class="shot">
       <video id="demo" autoplay muted loop playsinline width="720" height="720" poster="assets/demo-poster.webp" aria-label="MemStats demo: the menu bar RAM climbs, then memory by user, history, top apps, quitting a process and settings">
@@ -363,7 +363,7 @@ footer a.author { text-decoration: underline; text-underline-offset: 3px; text-d
     <h2>Why MemStats?</h2>
     <p class="sub">Most system monitors try to show everything. MemStats answers one question well: where did my memory go?</p>
     <div class="grid three">
-      <div class="card"><span class="num">01</span><h3>Per user, not just per app</h3><p>A donut chart splits RAM by user account, so you can see at a glance who is using the memory on a shared Mac. Click a slice to filter every list below. <a href="/guides/mac-memory-by-user">See RAM by user, with or without the app</a>.</p></div>
+      <div class="card"><span class="num">01</span><h3>Per user, not just per app</h3><p>A donut chart splits RAM by user account, so you can see at a glance who is using the memory on a shared Mac. Click a user to filter every list below. <a href="/guides/mac-memory-by-user">See RAM by user, with or without the app</a>.</p></div>
       <div class="card"><span class="num">02</span><h3>Helpers grouped into apps</h3><p>Chrome, VS Code and Slack spawn dozens of helper processes. MemStats rolls them up under the parent app, so Top Apps shows what you actually launched.</p></div>
       <div class="card"><span class="num">03</span><h3>Pressure you can read</h3><p><span class="dots" aria-hidden="true"><i style="background:var(--accent)"></i><i style="background:var(--warn)"></i><i style="background:var(--crit)"></i></span>The menu bar title turns green, orange or red from the same signal Activity Monitor uses. Swap sits next to it.</p></div>
       <div class="card"><span class="num">04</span><h3>Short, scrollable history</h3><p>See the last two minutes at a glance and scroll back through about ten, as a line chart or a heatmap. It is bounded on purpose, so the app stays light and nothing is written to disk.</p></div>
@@ -376,10 +376,10 @@ footer a.author { text-decoration: underline; text-underline-offset: 3px; text-d
     <h2>One popover, four answers</h2>
     <p class="sub">Click the menu bar item. Everything fits in a single 380 by 540 point window. Hide or reorder the sections in Settings.</p>
     <div class="features">
-      <div class="card"><h3>Top Users</h3><p>Donut of used RAM by user, with free memory and an "Unattributed Used" slice so the numbers add up to the system total.</p>
+      <div class="card"><h3>Top Users</h3><p>Used RAM by user as a donut or a bar, with a list of everyone's memory and share. Free memory and an "Unattributed Used" slice make the numbers add up to the system total.</p>
         <div class="shots">
-          <figure><img src="assets/users-all.webp" width="732" height="470" loading="lazy" decoding="async" alt="Donut chart of used RAM split by user, with 83% used in the center"><figcaption>All users</figcaption></figure>
-          <figure><img src="assets/users-selected.webp" width="732" height="470" loading="lazy" decoding="async" alt="Donut chart with one user selected, showing 79% and a Clear Filter button"><figcaption>Click a slice to filter everything below</figcaption></figure>
+          <figure><img src="assets/users-donut.webp" width="732" height="408" loading="lazy" decoding="async" alt="Donut chart of used RAM split by user, with 84% used in the center and a list of users with their memory and share"><figcaption>Donut (default)</figcaption></figure>
+          <figure><img src="assets/users-bar.webp" width="732" height="418" loading="lazy" decoding="async" alt="Bar of used RAM split by user with bob selected, the user list below it and a Clear Filter button"><figcaption>Bar. Click a user to filter everything below</figcaption></figure>
         </div>
       </div>
       <div class="card"><h3>History</h3><p>Used RAM colored by pressure at each sample, plus a dashed line for the user you selected, swap and growth hints. Switch to a GitHub-style heatmap with one button in the header.</p>
@@ -406,9 +406,9 @@ footer a.author { text-decoration: underline; text-underline-offset: 3px; text-d
           <figure><img src="assets/quit-confirm.webp" width="732" height="424" loading="lazy" decoding="async" alt="Confirmation bar in place of the process row, asking to quit node with PID 812, with Cancel and Quit buttons"><figcaption>Confirm at the row</figcaption></figure>
         </div>
       </div>
-      <div class="card"><h3>Settings</h3><p>Theme, language, which popover sections to show with their order and style, glass background and opacity, update intervals and how many rows to show. Open it from the gear in the popover.</p>
+      <div class="card"><h3>Settings</h3><p>Theme, language, what the menu bar shows (icon, RAM, percent or size), which popover sections to show with their order and style, glass background and opacity, update intervals and how many rows to show. Open it from the gear in the popover.</p>
         <div class="shots wide">
-          <figure><img src="assets/settings.webp" width="880" height="890" loading="lazy" decoding="async" alt="MemStats Settings window with theme, language and popover sections, each with a checkbox, move up and down buttons and, where available, a style picker"><figcaption>Settings</figcaption></figure>
+          <figure><img src="assets/settings.webp" width="880" height="968" loading="lazy" decoding="async" alt="MemStats Settings window with theme, language, menu bar style and popover sections, each with a checkbox, a style picker and move up and down buttons"><figcaption>Settings</figcaption></figure>
         </div>
       </div>
     </div>
