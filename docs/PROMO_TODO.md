@@ -62,3 +62,10 @@ Already listed: Unikorn, YouTube, Product Hunt, AlternativeTo.
 ## Feedback
 
 - Per-app RAM alert request: <https://github.com/sown-oss/MemStats/issues/14>. Waiting for comments before deciding.
+
+## Demo video, README GIF and `og.png` show the Top Users of 1.3
+
+Seen at the 1.4.0 release (2026-12-25). They show the donut alone in the middle, with no user list and no Bar button. Nothing in them is wrong, only older.
+
+- [ ] `docs/promo/src/ui/Users.tsx`: move the donut to the left (`DONUT`), add the user list and the style button. The pointer path in `src/scenes/Features.tsx` follows `DONUT`. Then render as in `docs/promo/README.md` (video, poster, GIF).
+- [ ] `site/assets/og.png`: draw it again with the new Top Users and made-up numbers. It has no source in the repo, so keep one this time.

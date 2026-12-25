@@ -111,7 +111,8 @@ its history is in `main` under `site/`.)
    (`settings.webp` shows the Popover sections footer): dark appearance, fake data (users alice, bob and carol),
    one section cropped to 732 px wide, saved as WebP with `cwebp -q 85`. Give every `<img>` its
    real `width` and `height`, `loading="lazy"`, `decoding="async"` and a descriptive `alt`.
-   To render the popover with fake data, add a temporary Swift Testing file to `MemStatsTests`
+   `docs/promo/site-shots/` draws the Top Users and Settings ones: follow its README.
+   To render the popover with fake data for the others, add a temporary Swift Testing file to `MemStatsTests`
    that hosts `PopoverRootView` in a borderless window with a stub `ProcessTerminating` and a
    process provider that never returns, so no real `top` output reaches the image. Capture the
    window with `screencapture -l <windowNumber>`, then delete the file before committing.
