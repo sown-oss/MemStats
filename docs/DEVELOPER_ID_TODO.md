@@ -31,6 +31,8 @@ paid Apple Developer account of their own yet. The app stays outside the Mac App
   does it stay on, and does System Settings > Login Items show the app once. Settings live in
   `UserDefaults` by bundle ID, so they should stay. MemStats uses no Keychain, no TCC permission
   and no sandbox, so nothing else is tied to the signature
+  - 2026-12-25, 1.3.1 replaced by 1.4.0 on macOS 26.6: settings stayed, and System Events still
+    lists MemStats once as a login item. Left to check: that it opens after the next login
 
 - [ ] Debug builds and tests sign with the personal free team `XU63Q33Z25`, which has no
   certificate on the Mac used on 2026-12-15, so `xcodebuild test` fails to sign there. Tests ran

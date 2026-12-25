@@ -6,6 +6,8 @@ Seen on 2026-12-23, same Mac (M1, 16 GB, macOS 26.6), 1.3.1 running for 40 days:
 
 Seen on 2026-12-25, unreleased Release build (`dc9c1c2`), a few minutes only: `footprint` 18 MB before the popover was first opened, 58 MB closed after opening it several times, still 58 MB after 6 more open and close cycles (68 MB at one point). So opening the popover leaves memory behind once, not on every open. It does not explain the growth over days.
 
-- [ ] Install 1.4.0 (released 2026-12-25), use it normally for a few days, and note `footprint MemStats` daily, plus before and after opening the popover 20 times.
+1.4.0 was installed on that Mac on 2026-12-25: `footprint` 17 MB just after launch. The 1.3.1 it replaced was at 120 MB after 42 days.
+
+- [ ] Use 1.4.0 normally for a few days, and note `footprint MemStats` daily, plus before and after opening the popover 20 times.
 - [ ] If it grows: find what is kept (Instruments Allocations, or `heap` before and after).
 - [ ] If it settles above 35 MB: change the claim everywhere listed above and say how long it was measured.
