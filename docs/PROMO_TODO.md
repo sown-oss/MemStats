@@ -59,6 +59,10 @@ Already listed: Unikorn, YouTube, Product Hunt, AlternativeTo.
 
 - [x] Alerts 2 (`ws`) and 3 (`semver`) in `docs/promo/package-lock.json`: fixed on 2026-12-28 by Remotion 4.0.551. Only the promo tooling uses them, the app does not ship them. On 2026-12-29 all three videos rendered the same as before, frame by frame.
 
+## Drive link in the promo README
+
+- [ ] Ask the owner: remove the Drive folder link from `docs/promo/README.md`? The repo is public and the folder asks for a sign-in (checked 2026-12-29), so the link is of no use to others.
+
 ## Feedback
 
 - Per-app RAM alert request: <https://github.com/sown-oss/MemStats/issues/14>. Waiting for comments before deciding.
