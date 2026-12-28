@@ -1,5 +1,7 @@
 # MemStats - Review Fixes Plan (2026-10-03)
 
+> Closed on 2026-12-29, kept for history. Manual checks left: `MANUAL_TEST_TODO.md`.
+
 ## Scope
 
 Plan này tổng hợp kết quả review ngày 2026-10-03 (spec conformance, bug, UI). Mỗi task là **1 commit riêng**. Sau mỗi task: build, chạy unit test, check linter các file đã sửa, review bằng subagent, rồi commit.
@@ -41,7 +43,7 @@ Bug: trên màn hình đang active, text menu bar luôn màu đen/trắng; màn 
 
 - [x] Dùng `attributedTitle` với `foregroundColor` tường minh thay cho `contentTintColor`.
 - [x] Icon dùng symbol non-template với `SymbolConfiguration(paletteColors:)`.
-- [~] Kiểm tra trên cả màn hình active và inactive, light và dark (chờ anh kiểm tra thủ công, em không chụp được màn hình).
+- Chuyển sang `MANUAL_TEST_TODO.md`: kiểm tra trên cả màn hình active và inactive, light và dark.
 
 Commit: `fix(menubar): render pressure color explicitly on all displays`
 

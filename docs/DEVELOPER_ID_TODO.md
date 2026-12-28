@@ -5,7 +5,7 @@ launch needed Open Anyway. From the release after 1.3.1, the GitHub Releases zip
 the Developer ID of the company team, INSPIREUI COMPANY LIMITED, Team ID `S9RPAM8224`, and
 notarized. The owner has no
 paid Apple Developer account of their own yet. The app stays outside the Mac App Store
-(`docs/PLAN_RELEASE.md`), so App Store Connect app transfer does not apply.
+(`docs/archived/PLAN_RELEASE.md`), so App Store Connect app transfer does not apply.
 
 ## Done
 

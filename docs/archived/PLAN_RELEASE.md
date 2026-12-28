@@ -1,5 +1,7 @@
 # MemStats - Release Plan (2026-10-03)
 
+> Closed on 2026-12-29, kept for history. Manual checks left: `MANUAL_TEST_TODO.md`.
+
 ## Scope
 
 Plan này tổng hợp kết quả review trước release ngày 2026-10-03 (spec conformance, bug/release readiness, UI), đã đối chiếu lại với commit `909a1b1`. Mỗi task là **1 commit riêng**. Sau mỗi task: build, chạy unit test, check linter các file đã sửa, review bằng subagent, rồi commit.
@@ -199,7 +201,7 @@ Commit: `feat(settings): add check for updates and bug report links`
 
 ## Task 7 - Publish Release On GitHub
 
-Release automation is available at [`scripts/release.sh`](../scripts/release.sh). The script reads
+Release automation is available at [`scripts/release.sh`](../../scripts/release.sh). The script reads
 `MARKETING_VERSION` from the Xcode project, creates the archive and zip, verifies the app signature,
 writes a SHA-256 checksum, and can create a local annotated tag with `--tag`.
 
@@ -207,21 +209,17 @@ Build và đóng gói:
 
 - [x] Thêm script archive, zip, signature verification và checksum.
 - [x] Chạy `./scripts/release.sh` để tạo artifact trong `dist/`.
-- [ ] Chạy `./scripts/release.sh --tag` sau khi đã commit mọi thay đổi release để tạo tag local.
+- [x] Chạy `./scripts/release.sh --tag` sau khi đã commit mọi thay đổi release để tạo tag local.
 
-GitHub Release:
+GitHub Release (1.0.0 phát hành 2026-10-06):
 
-- [ ] Push branch và tag `v1.0.0` lên `sown-oss/MemStats`, tạo release, đính kèm `dist/MemStats-1.0.0.zip` và ghi checksum.
-- [ ] Làm theo quy trình đầy đủ trong [`docs/RELEASING.md`](RELEASING.md).
-- [ ] Release notes: tính năng chính, yêu cầu macOS, hướng dẫn mở lần đầu (giống README).
+- [x] Push branch và tag `v1.0.0` lên `sown-oss/MemStats`, tạo release, đính kèm `dist/MemStats-1.0.0.zip` và ghi checksum.
+- [x] Làm theo quy trình đầy đủ trong [`docs/RELEASING.md`](../RELEASING.md).
+- [x] Release notes: tính năng chính, yêu cầu macOS, hướng dẫn mở lần đầu (giống README).
 - [x] Đưa demo GIF vào `assets/output.gif` và nhúng vào README cho public release.
 
-Kiểm tra:
-
-- [ ] Kiểm tra trên máy sạch, cài từ zip tải trên GitHub về (có quarantine): mở lần đầu theo README, Open at Login, Show System Users, Settings, About (đúng version), Quit.
-- [ ] Test trên các bản macOS: 14 (min, dùng máy ảo), 26.6 (máy dev), 27 (mới nhất). Chú ý: parse output `top`, pressure sysctl, Open at Login, giao diện control hệ thống và màu menu bar.
-- [ ] Chạy 30-60 phút, xác nhận Real/Private Memory ổn định (theo README).
-- [ ] Đóng mục manual verify còn `[~]` ở `PLAN_REVIEW_FIXES.md` Task 3 (màu menu bar trên màn hình active).
+Kiểm tra: chuyển sang `MANUAL_TEST_TODO.md` (máy sạch, các bản macOS, màu menu bar) và
+`RESOURCE_USAGE_TODO.md` (RAM khi chạy lâu).
 
 ---
 
@@ -320,7 +318,7 @@ Hiện trạng: khi popover đóng, `top` vẫn chạy mỗi `max(setting, 15s)`
 
 - [x] Chốt interval của process timer khi popover đóng (anh chốt 2026-10-06: tối thiểu 60s, chỉ riêng process timer, memory timer giữ 15s). Đổi lại history theo user thưa hơn khi đóng popover và growth hint "12 sample liên tiếp" kéo dài thành khoảng 12 phút. Sau khi mở lại popover, history theo user lẫn sample 60s và sample theo setting, nên 12 sample không còn ứng với một khoảng thời gian cố định (copy "over the last N samples" vẫn đúng).
 - [x] Tách `idleMinimumInterval` thành 2 giá trị cho memory và process (`SamplingKind.idleMinimumInterval`).
-- [ ] Đo CPU/thời gian sample trước và sau (popover mở và đóng). Ước tính từ thời gian `top` đo được (khoảng 1.9s CPU mỗi lần, `user + sys`): khi đóng popover giảm từ khoảng 13% xuống khoảng 3% một core. Cần đo thật trên máy nhiều user.
+- Chuyển sang `MANUAL_TEST_TODO.md`: đo CPU/thời gian sample trước và sau (popover mở và đóng). Ước tính từ thời gian `top` đo được (khoảng 1.9s CPU mỗi lần, `user + sys`): khi đóng popover giảm từ khoảng 13% xuống khoảng 3% một core. Cần đo thật trên máy nhiều user.
 - [x] `effectiveInterval` nhận thêm loại timer (memory hoặc process).
 - [x] Dòng Sampling trong History hiện đúng khi 2 timer khác nhau lúc idle, ví dụ `Idle (15s, processes 60s)`.
 - [x] Settings: sửa câu "both update at most every 15 seconds" và chuỗi dịch tương ứng trong `Localizable.xcstrings`.
@@ -339,7 +337,7 @@ Repo chuyển từ `chungxon/MemStats` sang org `sown-oss` (2026-10-10). GitHub 
 - [x] Cập nhật link trong README, `docs/DESCRIPTION.md`, `docs/PLAN_FEATURES.md`, `docs/RELEASING.md`, Task 16 và Task 7.
 - [x] Branch `page`: cập nhật link repo trong `index.html` (cả JSON-LD) và `404.html`. Giữ `author.url` là `github.com/chungxon`.
 - [x] Cập nhật `repo_url` và link OSS trong 2 PR awesome list (`open-source-mac-os-apps#1556`, `awesome-mac#3315`).
-- [ ] Phát hành bản sau 1.0.0 để app trỏ thẳng sang `sown-oss/MemStats`.
+- [x] Phát hành bản sau 1.0.0 để app trỏ thẳng sang `sown-oss/MemStats`.
 
 Giữ nguyên: bundle id `com.chungxon.MemStats`, label `DispatchQueue` `com.chungxon.memstats.*`, `FUNDING.yml` (Sponsors theo tài khoản cá nhân), domain `memstats.chungxon.dev`. Không tạo hay fork repo tên `MemStats` dưới `chungxon` hoặc `SownOS`, vì sẽ phá redirect.
 
