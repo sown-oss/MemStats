@@ -1,5 +1,7 @@
 # MemStats - Remediation Plan (Post Review)
 
+> Closed on 2026-12-29, kept for history.
+
 ## Scope
 
 Plan này tổng hợp toàn bộ issue từ vòng review gần nhất và chia thành các task nhỏ để triển khai an toàn.

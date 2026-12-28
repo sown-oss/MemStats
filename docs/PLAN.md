@@ -1,5 +1,7 @@
 # MemStats - Project Plan
 
+> Closed on 2026-12-29, kept for history. Manual checks left: `MANUAL_TEST_TODO.md`.
+
 ## Goal
 
 Build a lightweight macOS menu bar app that monitors RAM usage by user, memory pressure, swap, short history, and top processes in a single native popover UI.
@@ -333,7 +335,7 @@ the previous appearance, language and Glass implementation was removed.
 - [x] Feature Task 1 - Support Us
 - [x] Feature Task 2 - Theme
 - [x] Feature Task 3 - Common languages
-- [ ] Feature Task 4 - Glass background
+- [x] Feature Task 4 - Glass background (on-device check moved to `MANUAL_TEST_TODO.md`)
 
 Review gate: each feature task is a separate implementation and review step. Update both
 checklists after each task, run lint/build/tests for changed files, ask the reviewer subagent

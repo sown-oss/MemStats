@@ -133,5 +133,5 @@ its history is in `main` under `site/`.)
 
 List the release URL, tag, zip checksum, the landing page commit and its deploy status, and
 anything left for the user. Smoke-testing the downloaded app on a Mac is in
-`docs/RELEASING.md` section 5. Keep that and any unchecked on-device tasks from the plan docs in
-the report until they are done.
+`docs/RELEASING.md` section 5. Keep that and any unchecked items of
+`docs/MANUAL_TEST_TODO.md` in the report until they are done.

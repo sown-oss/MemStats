@@ -1,5 +1,7 @@
 # MemStats Feature Plan: Popover Section Layout
 
+> Closed on 2026-12-29, kept for history.
+
 Let users choose which popover sections are shown and in which order, from Settings.
 
 ## Product decisions

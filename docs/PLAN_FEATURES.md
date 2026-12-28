@@ -1,5 +1,7 @@
 # MemStats Feature Plan: Support Us, Theme, Languages and Glass
 
+> Closed on 2026-12-29, kept for history. Manual checks left: `MANUAL_TEST_TODO.md`.
+
 This plan replaces the removed implementation and is intentionally split into four reviewable
 tasks. No task should be marked complete until its code, tests and documentation are reviewed.
 
@@ -80,7 +82,7 @@ TODO:
 - [x] Add the Settings picker.
 - [x] Apply the theme to the popover and self-managed Settings window.
 - [x] Add focused mapping and persistence tests.
-- [ ] Verify readable controls, charts, menus and alerts in all three modes.
+- Moved to `MANUAL_TEST_TODO.md`: verify readable controls, charts, menus and alerts in all three modes.
 
 Acceptance criteria:
 
@@ -178,7 +180,7 @@ TODO:
 - [x] Add Reduce Transparency fallback and tests for the resolver.
 - [x] Keep popup cards and chart overlays on solid surfaces when Reduce Transparency is enabled.
 - [x] Resolve Glass tint and solid fallback in the window's selected Light or Dark appearance.
-- [ ] Verify the desktop is visibly seen through both windows and readability is preserved on-device.
+- Moved to `MANUAL_TEST_TODO.md`: verify the desktop is visibly seen through both windows and readability is preserved on-device.
 
 Acceptance criteria:
 
@@ -198,4 +200,4 @@ Review gate: stop for final QA and documentation review.
 - [x] Feature Task 1 - Support Us
 - [x] Feature Task 2 - Theme
 - [x] Feature Task 3 - Common languages
-- [ ] Feature Task 4 - Glass background
+- [x] Feature Task 4 - Glass background (on-device check moved to `MANUAL_TEST_TODO.md`)

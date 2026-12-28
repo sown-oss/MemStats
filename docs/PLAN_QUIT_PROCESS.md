@@ -1,5 +1,7 @@
 # MemStats Feature Plan: Quit and Force Quit
 
+> Closed on 2026-12-29, kept for history. Manual checks left: `MANUAL_TEST_TODO.md`.
+
 Let users quit or force quit an app or a process from Top Apps and Top Processes, without
 opening Activity Monitor.
 
@@ -38,7 +40,7 @@ Rules:
 - [x] Task 9 - Code review
 - [x] Task 10 - Review fixes: sample start time for the PID check, signals for agents, Force Quit
   signals the whole app, Esc cancels the confirmation first, VoiceOver actions
-- [ ] Task 11 - Verify on device: right-click menu in List and Treemap, bar at the row and over
+- Task 11 - Moved to `MANUAL_TEST_TODO.md`. Verify on device: right-click menu in List and Treemap, bar at the row and over
   the treemap, Return and Esc, `Quitting…` and the 10s error (an app asking to save), Quit and
   Force Quit of a GUI app and a CLI process, disabled items for another user's process
 - [x] Task 12 - Fix: Quit on an app that updated itself while running crashed its helpers
