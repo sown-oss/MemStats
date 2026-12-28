@@ -57,7 +57,7 @@ Already listed: Unikorn, YouTube, Product Hunt, AlternativeTo.
 
 ## Dependabot alert on the promo video tools
 
-- [ ] Alert 2 (high, open on 2026-12-15): `ws` in `docs/promo/package-lock.json`, "Memory exhaustion DoS via unbounded automatic pong responses", fixed in `8.23.0`. Only the Remotion tooling uses it, the app does not ship it. Update the lock file (`npm update ws` or bump the Remotion packages), check that a render still works, then close the alert: <https://github.com/sown-oss/MemStats/security/dependabot/2>
+- [x] Alerts 2 (`ws`) and 3 (`semver`) in `docs/promo/package-lock.json`: fixed on 2026-12-28 by Remotion 4.0.551. Only the promo tooling uses them, the app does not ship them. On 2026-12-29 all three videos rendered the same as before, frame by frame.
 
 ## Feedback
 
