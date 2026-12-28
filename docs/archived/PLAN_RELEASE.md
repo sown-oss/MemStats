@@ -201,7 +201,7 @@ Commit: `feat(settings): add check for updates and bug report links`
 
 ## Task 7 - Publish Release On GitHub
 
-Release automation is available at [`scripts/release.sh`](../scripts/release.sh). The script reads
+Release automation is available at [`scripts/release.sh`](../../scripts/release.sh). The script reads
 `MARKETING_VERSION` from the Xcode project, creates the archive and zip, verifies the app signature,
 writes a SHA-256 checksum, and can create a local annotated tag with `--tag`.
 
@@ -214,7 +214,7 @@ Build và đóng gói:
 GitHub Release (1.0.0 phát hành 2026-10-06):
 
 - [x] Push branch và tag `v1.0.0` lên `sown-oss/MemStats`, tạo release, đính kèm `dist/MemStats-1.0.0.zip` và ghi checksum.
-- [x] Làm theo quy trình đầy đủ trong [`docs/RELEASING.md`](RELEASING.md).
+- [x] Làm theo quy trình đầy đủ trong [`docs/RELEASING.md`](../RELEASING.md).
 - [x] Release notes: tính năng chính, yêu cầu macOS, hướng dẫn mở lần đầu (giống README).
 - [x] Đưa demo GIF vào `assets/output.gif` và nhúng vào README cho public release.
 

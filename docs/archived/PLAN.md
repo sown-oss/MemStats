@@ -329,7 +329,7 @@ Review gate:
 ## Next Feature Batch
 
 The implementation plan for the next four user-facing tasks is maintained in
-[docs/PLAN_FEATURES.md](PLAN_FEATURES.md). The order is intentional and has been reset after
+[PLAN_FEATURES.md](PLAN_FEATURES.md). The order is intentional and has been reset after
 the previous appearance, language and Glass implementation was removed.
 
 - [x] Feature Task 1 - Support Us

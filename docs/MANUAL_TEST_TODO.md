@@ -1,7 +1,7 @@
 # Manual tests still to do
 
 Checks that need a person, a clean Mac or another macOS version. Collected on 2026-12-29 from the
-plan docs, which are now closed. Write the date, macOS version and app version when ticking one.
+plan docs, now closed in `archived/`. Write the date, macOS version and app version when ticking one.
 
 Memory use over several days is in `RESOURCE_USAGE_TODO.md`. Open at Login after an update is in
 `DEVELOPER_ID_TODO.md`.
