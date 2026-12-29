@@ -72,6 +72,30 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "How do I see which user is using RAM on a Mac?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open MemStats from the menu bar. Top Users splits used memory by account, and clicking a user filters the history, apps and processes. Without an app, use Activity Monitor's User column or a Terminal command: the guide shows both."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is MemStats free and open source?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It is free, with no account, and the source code is on GitHub under the MIT license."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is it different from Stats?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Stats monitors the whole Mac: CPU, GPU, disk, network, sensors and RAM. MemStats only does memory, and shows which user is using it. Stats does not split RAM by user. See the full comparison."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Does macOS ask before the first launch?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -454,6 +478,9 @@ footer a.author { text-decoration: underline; text-underline-offset: 3px; text-d
 
   <section id="faq">
     <h2>Questions</h2>
+    <details><summary>How do I see which user is using RAM on a Mac?</summary><p>Open MemStats from the menu bar. Top Users splits used memory by account, and clicking a user filters the history, apps and processes. Without an app, use Activity Monitor's User column or a Terminal command: <a href="/guides/mac-memory-by-user">the guide shows both</a>.</p></details>
+    <details><summary>Is MemStats free and open source?</summary><p>Yes. It is free, with no account, and the source code is <a href="https://github.com/sown-oss/MemStats">on GitHub</a> under the MIT license.</p></details>
+    <details><summary>How is it different from Stats?</summary><p>Stats monitors the whole Mac: CPU, GPU, disk, network, sensors and RAM. MemStats only does memory, and shows which user is using it. Stats does not split RAM by user. See <a href="/compare">the full comparison</a>.</p></details>
     <details><summary>Does macOS ask before the first launch?</summary><p>Once. MemStats is notarized by Apple, so macOS only asks whether to open an app downloaded from the internet: click Open. Version 1.3.1 and earlier were not notarized and need Open Anyway in System Settings, Privacy and Security.</p></details>
     <details><summary>Why do the numbers differ from Activity Monitor?</summary><p>MemStats uses the same formula for Memory Used and the same pressure signal, but process memory comes from <code>top</code>, which reports in a different unit and accounts shared memory differently. Values are indicative. The gaps are documented in the repository.</p></details>
     <details><summary>Does it collect data or use the network?</summary><p>No. Sampling is local, and history is kept in memory only. "Check for Updates" and "Report a Bug" just open your browser.</p></details>
