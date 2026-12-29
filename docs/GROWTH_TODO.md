@@ -20,8 +20,8 @@ Not verified: Google Search Console and Bing (indexing, queries, clicks), Cloudf
 | Topics `menu-bar-app` + `memory` | #4 of 26 by stars |
 | Homebrew | No cask. 30-day installs of others: Stats 51,027, iStat Menus 1,177, MenuMeters 166 |
 | Competitor | exelban/stats: 44,306 stars, popups and menu screenshots at the top of the README, DMG and `brew install stats` |
-| Listed on | awesome-mac (merged 2026-10-09), open-source-mac-os-apps (merged 2026-10-09), Product Hunt (0 reviews), AlternativeTo (1 like, no screenshots seen), Unikorn, YouTube |
-| Not found on | Hacker News (no MemStats story in Algolia search), awesome-swift-macos-apps, iCHAIT/awesome-macOS |
+| Listed on | awesome-mac (merged 2026-10-09), awesome-swift-macos-apps (seen 2026-12-29, old `chungxon/MemStats` link, which redirects), open-source-mac-os-apps (merged 2026-10-09), Product Hunt (0 reviews), AlternativeTo (1 like, no screenshots seen), Unikorn, YouTube |
+| Not found on | Hacker News (no MemStats story in Algolia search), iCHAIT/awesome-macOS |
 
 What already works: title and description, canonical, sitemap, real 404, `SoftwareApplication` + `FAQPage` JSON-LD, `sameAs`, llms.txt with a `Link` header, content signals, a compare page, a per-user guide, WebM/MP4 hero instead of a GIF.
 
@@ -37,16 +37,16 @@ What already works: title and description, canonical, sitemap, real 404, `Softwa
 
 - [x] (2026-12-29) Add a download button to `/compare`. The page has no download button, only a small footer "Releases" link (`site/compare.html:310`). This is the page a visitor with buying intent lands on. Impact med, effort S, dev.
 - [x] (2026-12-29, also a step in `docs/RELEASING.md`) Refresh `/compare` for 1.4.0: it says "MemStats 1.3.2" (`site/compare.html:255`). Recheck Stats and iStat Menus, then update `dateModified` and `sitemap.xml`. Do this at each release (add to `docs/RELEASING.md`). Impact med, effort S, dev.
-- [ ] New guide "Why is my Mac using so much RAM" or "Activity Monitor alternative for memory". One page, one intent. Keep it different from the per-user guide. Check who ranks first (not done here). Impact med, effort M, dev.
+- [ ] New guide "Why is my Mac using so much RAM" or "Activity Monitor alternative for memory". One page, one intent. Keep it different from the per-user guide. Check who ranks first (not done here). Start after Google indexes the two current pages. Topic notes: `docs/GUIDES_TODO.md`. Impact med, effort M, dev.
 - [ ] (Search Console, 2026-12-29: sitemap submitted since 2026-10-10, last read 2026-12-14. Both pages were "Crawled - currently not indexed", indexing requested for both. Recheck after 2027-01-12. Bing: under `chungxon.dev`, last crawl 2026-12-26, Success, 5 URLs.) Submit the sitemap in Search Console and Bing, request indexing of `/compare` and the guide (both new 2026-12-23). Status not verified. A brand search in the US web search tool did not return the site. Impact high if not done, effort S, owner.
 - [ ] Redraw `og.png` with the new Top Users and keep its source (`docs/PROMO_TODO.md:75`). Use the same image as the GitHub social preview (none set today). Impact low, effort S, dev and owner.
-- [ ] Add footer links to Compare and the guide on `compare.html`, the guide and legal pages. The home footer has them, `compare.html` does not. Impact low, effort S, dev.
+- [x] (2026-12-29) Add footer links to Compare and the guide on `compare.html`, the guide and legal pages. The home footer has them, `compare.html` does not. Impact low, effort S, dev.
 
 ## Directory and store
 
 - [x] (Done 2026-12-29, without `macos-menubar`) GitHub description: "Free macOS menu bar RAM monitor: memory per user and per app, pressure and swap". The old text had no "RAM". Add topics `ram-monitor`, `memory-monitor`, `system-monitor`, `menubar`, `macos-menubar`. Impact med, effort S, owner.
 - [ ] Ask for likes on AlternativeTo and a first review on Product Hunt from real users. Both have almost none. Never write them ourselves. Impact low, effort S, owner.
-- [ ] PRs to more lists: `jaywcjlove/awesome-swift-macos-apps`, `iCHAIT/awesome-macOS`. Read each `CONTRIBUTING.md` first. Impact low to med, effort S, dev drafts, owner approves.
+- [ ] PR to one more list: `iCHAIT/awesome-macOS` (no MemStats entry or PR on 2026-12-29). Read each `CONTRIBUTING.md` first. Impact low to med, effort S, dev drafts, owner approves.
 - [ ] MacUpdate listing (current state not checked). Impact low, effort S, owner.
 - [ ] Vietnamese communities (`docs/PROMO_TODO.md:51`). J2TEAM Launch is one more place to check. Impact med, effort S, owner.
 - [ ] Mac App Store: not possible with the current design (sandbox off, `docs/archived/PLAN_RELEASE.md`). No action. Setapp not researched.
@@ -57,7 +57,7 @@ What a user might type into an AI assistant: "how to see which user is using RAM
 
 - [ ] Get third-party pages to say "splits RAM by user": Show HN, Reddit, AlternativeTo comments, Apple and Stack Exchange answers where it truly helps, with "I am the developer". Our own pages already say it. Impact high, effort M, owner.
 - [x] (2026-12-29) Add FAQ entries, visible and in JSON-LD: "How do I see which user is using RAM on a Mac?", "Is MemStats free and open source?", "How is it different from Stats?". The 8 current questions are mostly support ones (`site/index.html:69`). Impact med, effort S, dev.
-- [ ] Add the Unikorn and YouTube URLs to `sameAs` (`site/index.html:63`) after item 1. Impact low, effort S, dev.
+- [x] (2026-12-29, Unikorn only: `sameAs` is for pages about the app itself, a video is not one) Add the Unikorn and YouTube URLs to `sameAs` (`site/index.html:63`) after item 1. Impact low, effort S, dev.
 - [x] (2026-12-29: now ~50 MB) Keep the "~35 MB" claim true. It was measured on 1.3.1, and 1.4.0 showed 50 MB after 3 days (`docs/RESOURCE_USAGE_TODO.md`). AI answers quote such numbers. Finish that TODO, then update site, llms.txt, README. Impact med, effort M, dev.
 
 ## Adoption and revenue
