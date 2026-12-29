@@ -46,7 +46,7 @@ I'm the developer. Happy to hear feedback, especially if you also share a Mac wi
 
 Already listed: Unikorn, YouTube, Product Hunt, AlternativeTo.
 
-- [ ] AlternativeTo: check that the listing has screenshots. `docs/promo/unikorn/` has usable ones.
+- [ ] AlternativeTo: images 01, 03, 04 and 05 of `docs/promo/unikorn/` sent on 2026-12-29. Check that they were approved.
 - [ ] Show HN, with the Mac Studio story and the GitHub link.
 - [ ] Vietnamese communities (Facebook groups, Tinhte, Voz), the same story in Vietnamese. Check each one's posting rules first.
 
