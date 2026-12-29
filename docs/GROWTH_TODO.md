@@ -66,7 +66,7 @@ The app is free and MIT. The only money path is donations (`.github/FUNDING.yml`
 
 - [x] (2026-12-29, one link to chungxon.dev/#support) Add a "Support" section to the README with Sponsor, Buy Me a Coffee and MoMo links, and a star request. It has none today. Impact low, effort S, dev.
 - [ ] Offer a direct zip download from the site, so one click downloads instead of opening GitHub. Needs a stable asset name such as `MemStats.zip` in `scripts/release.sh` and the release steps (proposal). Count stays visible in GitHub downloads. Impact med, effort S, dev.
-- [ ] Update notice. There is no auto-update, so users stay on old versions. 1.3.1 and earlier are still not notarized. Options: Homebrew tap (item 2), or Sparkle. Sparkle adds network requests and breaks the "0 network requests" claim, so ask the owner first. Impact med, effort M.
+- [ ] Update notice. (Owner, 2026-12-29: later. Users can watch the repo for releases. If it comes back: one daily request to GitHub's latest release, a row in Settings and a menu item, no popup, download still opens GitHub. It ends the "0 network requests" claim on the site and in Privacy, FAQ, README and `llms.txt`.) There is no auto-update, so users stay on old versions. 1.3.1 and earlier are still not notarized. Options: Homebrew tap (item 2), or Sparkle. Sparkle adds network requests and breaks the "0 network requests" claim, so ask the owner first. Impact med, effort M.
 - [ ] Per-app growth alert (issue #14, `docs/LEFT_OUT_OF_1.4.0_TODO.md`). Compare says Stats and iStat Menus have memory notifications and MemStats does not. Wait for user votes. Impact low for now, effort M, owner decides.
 
 ## How to measure
