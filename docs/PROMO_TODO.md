@@ -71,5 +71,6 @@ Already listed: Unikorn, YouTube, Product Hunt, AlternativeTo.
 
 Seen at the 1.4.0 release (2026-12-25). They show the donut alone in the middle, with no user list and no Bar button. Nothing in them is wrong, only older.
 
+- [ ] In the same pass, change ~35 MB to ~50 MB (owner, 2026-12-29: fix them all at once): `docs/promo/src/scenes/Light.tsx`, the table in `docs/promo/README.md`, `docs/promo/unikorn/06-wide-1094.jpg`, then replace image 6 on the live Unikorn listing and the video on YouTube.
 - [ ] `docs/promo/src/ui/Users.tsx`: move the donut to the left (`DONUT`), add the user list and the style button. The pointer path in `src/scenes/Features.tsx` follows `DONUT`. Then render as in `docs/promo/README.md` (video, poster, GIF).
 - [ ] `site/assets/og.png`: draw it again with the new Top Users and made-up numbers. It has no source in the repo, so keep one this time.
