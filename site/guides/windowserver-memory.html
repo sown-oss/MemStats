@@ -229,6 +229,9 @@ h1 { font-size: clamp(30px, 5vw, 42px); }
 ol { margin: 0 0 14px; padding-left: 22px; }
 pre { margin: 0 0 14px; }
 pre.out { user-select: auto; }
+.cmd { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; padding: 8px 8px 8px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.cmd pre { flex: 1; min-width: 0; margin: 0; padding: 0; border: 0; }
+.cmd .copy { flex: none; min-width: 76px; margin: 0; }
 figure { margin: 20px 0; }
 figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
 figcaption { margin-top: 8px; text-align: center; font-size: 13.5px; color: var(--muted); }
@@ -273,7 +276,7 @@ figcaption { margin-top: 8px; text-align: center; font-size: 13.5px; color: var(
     <h2>How much is normal</h2>
     <p>Apple gives no figure. On my M1 Mac, with those two displays and four days without a restart, it moved between 1.0 and 1.3 GB in one afternoon. Treat that as one example, not a limit.</p>
     <p>The trend says more than one reading. Run this now and again in a few hours, with about the same windows open:</p>
-    <pre>top -l 1 -stats pid,command,mem | grep WindowServer</pre>
+    <div class="cmd"><pre id="cmd-top">top -l 1 -stats pid,command,mem | grep WindowServer</pre><button class="copy" type="button" data-copy="cmd-top" aria-live="polite">Copy</button></div>
     <p>If the number keeps climbing, something is probably leaking. If it goes up and down with your windows, it is doing its job.</p>
 
     <h2>Why your tools disagree</h2>
@@ -323,6 +326,22 @@ figcaption { margin-top: 8px; text-align: center; font-size: 13.5px; color: var(
     try { localStorage.setItem('theme', mode); } catch (e) {}
   });
 })();
+
+// Copy buttons. If the browser refuses, select the command so Cmd+C works.
+document.querySelectorAll('.copy').forEach(function (btn) {
+  var timer;
+  btn.addEventListener('click', function () {
+    var el = document.getElementById(btn.dataset.copy);
+    var show = function (text) {
+      btn.textContent = text;
+      clearTimeout(timer);
+      timer = setTimeout(function () { btn.textContent = 'Copy'; }, 1800);
+    };
+    var fail = function () { window.getSelection().selectAllChildren(el); show('Press Cmd+C'); };
+    if (!navigator.clipboard) { fail(); return; }
+    navigator.clipboard.writeText(el.textContent).then(function () { show('Copied'); }, fail);
+  });
+});
 </script>
 </body>
 </html>

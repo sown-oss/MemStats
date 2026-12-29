@@ -229,6 +229,9 @@ h1 { font-size: clamp(30px, 5vw, 42px); }
 ol { margin: 0 0 14px; padding-left: 22px; }
 pre { margin: 0 0 14px; }
 pre.out { user-select: auto; }
+.cmd { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; padding: 8px 8px 8px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.cmd pre { flex: 1; min-width: 0; margin: 0; padding: 0; border: 0; }
+.cmd .copy { flex: none; min-width: 76px; margin: 0; }
 figure { margin: 20px 0; }
 figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
 figcaption { margin-top: 8px; text-align: center; font-size: 13.5px; color: var(--muted); }
@@ -273,7 +276,7 @@ figcaption { margin-top: 8px; text-align: center; font-size: 13.5px; color: var(
 
     <h2 id="terminal">2. Terminal: a total for each user</h2>
     <p>Paste this into Terminal. It needs no admin password and changes nothing.</p>
-    <pre>ps -axo user=,rss= | awk '{m[$1]+=$2} END {for (u in m) printf "%8.2f GB  %s\n", m[u]/1048576, u}' | sort -rn | head -5</pre>
+    <div class="cmd"><pre id="cmd-ps">ps -axo user=,rss= | awk '{m[$1]+=$2} END {for (u in m) printf "%8.2f GB  %s\n", m[u]/1048576, u}' | sort -rn | head -5</pre><button class="copy" type="button" data-copy="cmd-ps" aria-live="polite">Copy</button></div>
     <p>The output looks like this (example names and numbers):</p>
     <pre class="out">    7.43 GB  alice
     2.10 GB  bob
@@ -321,6 +324,22 @@ figcaption { margin-top: 8px; text-align: center; font-size: 13.5px; color: var(
     try { localStorage.setItem('theme', mode); } catch (e) {}
   });
 })();
+
+// Copy buttons. If the browser refuses, select the command so Cmd+C works.
+document.querySelectorAll('.copy').forEach(function (btn) {
+  var timer;
+  btn.addEventListener('click', function () {
+    var el = document.getElementById(btn.dataset.copy);
+    var show = function (text) {
+      btn.textContent = text;
+      clearTimeout(timer);
+      timer = setTimeout(function () { btn.textContent = 'Copy'; }, 1800);
+    };
+    var fail = function () { window.getSelection().selectAllChildren(el); show('Press Cmd+C'); };
+    if (!navigator.clipboard) { fail(); return; }
+    navigator.clipboard.writeText(el.textContent).then(function () { show('Copied'); }, fail);
+  });
+});
 </script>
 </body>
 </html>
