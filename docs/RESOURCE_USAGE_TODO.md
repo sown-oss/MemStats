@@ -16,3 +16,10 @@ Same process after 4 days (2026-12-29): `footprint` 49 to 50 MB, peak still 78 M
 - [ ] If it grows: find what is kept (Instruments Allocations, or `heap` before and after).
 - [x] It settled above 35 MB: the site, README, `llms.txt` and Unikorn copy say about 50 MB since 2026-12-29. The promo video still shows ~35 MB.
 - [ ] Check again after 30 days: 1.3.1 only showed its growth (114 MB) after 40 days.
+
+## Lower the memory use (later, noted 2026-12-29)
+
+Goal: closer to the 17 MB seen at launch. Not urgent: on the same Mac, Stats used 141 MB, Hidden Bar 116 MB and MonitorControl 22 MB.
+
+- [ ] Find what stays after the popover first opens (17 MB to about 50 MB). `heap -s` lists 16 MB as "non-object": run once with `MallocStackLogging=1` to see who allocated it.
+- [ ] Measure before and after each idea, popover closed: free the popover's SwiftUI view and hosting controller on close, drop cached app icons or keep them small, and call `malloc_zone_pressure_relief` after closing (about 9 MB of `MALLOC_SMALL` is not live data). None is tested, and part may already be done: read the code first.

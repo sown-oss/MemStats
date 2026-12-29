@@ -28,15 +28,15 @@ What already works: title and description, canonical, sitemap, real 404, `Softwa
 ## Do first
 
 - [ ] 1. Fix the live Unikorn listing. It still says the app is not notarized and needs "Open Anyway" (https://unikorn.vn/p/memstats, seen 2026-12-29). This is wrong since 1.3.2 and scares users. Already open in `docs/DEVELOPER_ID_TODO.md:52`. New text is in `docs/promo/unikorn/listing.md:61`. Impact high, effort S, owner.
-- [ ] 2. Add a Homebrew tap (`brew install --cask sown-oss/tap/memstats`, proposal, needs owner approval). The blocker (no notarization) is gone. `homebrew/cask` is not possible yet: a self-submission needs 90 forks, 90 watchers or 225 stars ([Package Acceptance Policy](https://docs.brew.sh/Package-Acceptance-Policy), read 2026-12-29). Open in `docs/DEVELOPER_ID_TODO.md:53`. Impact high, effort M, owner decides, dev.
-- [ ] 3. Show HN, then r/macapps once the account has 200 karma. Story and drafts exist (`docs/PROMO_TODO.md:25`). Reddit already sends visits. Put the 2-user screenshot first. Do item 4 before posting. Impact high, effort S, owner.
-- [ ] 4. Rework the top of the README: one line with "free, open source RAM monitor", a static screenshot of Top Users with 2 or 3 users, a download link, `brew` line (after item 2), a short "vs Stats and iStat Menus" table linking to `/compare`, and a "Star / Sponsor" line. Today it opens with a lead that has no "free" or "open source" (`README.md:3`), has no comparison, and the only image is a 1.6 MB GIF showing the 1.3 Top Users (`README.md:9`). Impact high, effort S, dev.
+- [ ] 2. Add MemStats to the owner's tap, `chungxon/homebrew-tap` (`brew install --cask chungxon/tap/memstats`, approved 2026-12-29, https://github.com/chungxon/homebrew-tap/pull/1). The blocker (no notarization) is gone. `homebrew/cask` is not possible yet: a self-submission needs 90 forks, 90 watchers or 225 stars ([Package Acceptance Policy](https://docs.brew.sh/Package-Acceptance-Policy), read 2026-12-29). Open in `docs/DEVELOPER_ID_TODO.md:53`. Impact high, effort M, owner decides, dev.
+- [ ] 3. (The owner posts it.) Show HN, then r/macapps once the account has 200 karma. Story and drafts exist (`docs/PROMO_TODO.md:25`). Reddit already sends visits. Put the 2-user screenshot first. Do item 4 before posting. Impact high, effort S, owner.
+- [x] 4. (Done 2026-12-29. The demo GIF stays, owner's decision.) Rework the top of the README: one line with "free, open source RAM monitor", a static screenshot of Top Users with 2 or 3 users, a download link, `brew` line (after item 2), a short "vs Stats and iStat Menus" table linking to `/compare`, and a "Star / Sponsor" line. Today it opens with a lead that has no "free" or "open source" (`README.md:3`), has no comparison, and the only image is a 1.6 MB GIF showing the 1.3 Top Users (`README.md:9`). Impact high, effort S, dev.
 - [ ] 5. AlternativeTo: add screenshots from `docs/promo/unikorn/`. Open in `docs/PROMO_TODO.md:49`. An AlternativeTo page fed one web search answer about MemStats (2026-12-29). Impact med, effort S, owner.
 
 ## SEO
 
-- [ ] Add a download button to `/compare`. The page has no download button, only a small footer "Releases" link (`site/compare.html:310`). This is the page a visitor with buying intent lands on. Impact med, effort S, dev.
-- [ ] Refresh `/compare` for 1.4.0: it says "MemStats 1.3.2" (`site/compare.html:255`). Recheck Stats and iStat Menus, then update `dateModified` and `sitemap.xml`. Do this at each release (add to `docs/RELEASING.md`). Impact med, effort S, dev.
+- [x] (2026-12-29) Add a download button to `/compare`. The page has no download button, only a small footer "Releases" link (`site/compare.html:310`). This is the page a visitor with buying intent lands on. Impact med, effort S, dev.
+- [x] (2026-12-29, also a step in `docs/RELEASING.md`) Refresh `/compare` for 1.4.0: it says "MemStats 1.3.2" (`site/compare.html:255`). Recheck Stats and iStat Menus, then update `dateModified` and `sitemap.xml`. Do this at each release (add to `docs/RELEASING.md`). Impact med, effort S, dev.
 - [ ] New guide "Why is my Mac using so much RAM" or "Activity Monitor alternative for memory". One page, one intent. Keep it different from the per-user guide. Check who ranks first (not done here). Impact med, effort M, dev.
 - [ ] Submit the sitemap in Search Console and Bing, request indexing of `/compare` and the guide (both new 2026-12-23). Status not verified. A brand search in the US web search tool did not return the site. Impact high if not done, effort S, owner.
 - [ ] Redraw `og.png` with the new Top Users and keep its source (`docs/PROMO_TODO.md:75`). Use the same image as the GitHub social preview (none set today). Impact low, effort S, dev and owner.
@@ -58,13 +58,13 @@ What a user might type into an AI assistant: "how to see which user is using RAM
 - [ ] Get third-party pages to say "splits RAM by user": Show HN, Reddit, AlternativeTo comments, Apple and Stack Exchange answers where it truly helps, with "I am the developer". Our own pages already say it. Impact high, effort M, owner.
 - [ ] Add FAQ entries, visible and in JSON-LD (proposal, needs owner approval): "How do I see which user is using RAM on a Mac?", "Is MemStats free and open source?", "How is it different from Stats?". The 8 current questions are mostly support ones (`site/index.html:69`). Impact med, effort S, dev.
 - [ ] Add the Unikorn and YouTube URLs to `sameAs` (`site/index.html:63`) after item 1. Impact low, effort S, dev.
-- [ ] Keep the "~35 MB" claim true. It was measured on 1.3.1, and 1.4.0 showed 50 MB after 3 days (`docs/RESOURCE_USAGE_TODO.md`). AI answers quote such numbers. Finish that TODO, then update site, llms.txt, README. Impact med, effort M, dev.
+- [x] (2026-12-29: now ~50 MB) Keep the "~35 MB" claim true. It was measured on 1.3.1, and 1.4.0 showed 50 MB after 3 days (`docs/RESOURCE_USAGE_TODO.md`). AI answers quote such numbers. Finish that TODO, then update site, llms.txt, README. Impact med, effort M, dev.
 
 ## Adoption and revenue
 
 The app is free and MIT. The only money path is donations (`.github/FUNDING.yml`, site "Support us", app "Support Us"). With 100 downloads, reach matters more than payment changes. Do not add a paid tier now.
 
-- [ ] Add a "Support" section to the README with Sponsor, Buy Me a Coffee and MoMo links, and a star request. It has none today. Impact low, effort S, dev.
+- [x] (2026-12-29, one link to chungxon.dev/#support) Add a "Support" section to the README with Sponsor, Buy Me a Coffee and MoMo links, and a star request. It has none today. Impact low, effort S, dev.
 - [ ] Offer a direct zip download from the site, so one click downloads instead of opening GitHub. Needs a stable asset name such as `MemStats.zip` in `scripts/release.sh` and the release steps (proposal). Count stays visible in GitHub downloads. Impact med, effort S, dev.
 - [ ] Update notice. There is no auto-update, so users stay on old versions. 1.3.1 and earlier are still not notarized. Options: Homebrew tap (item 2), or Sparkle. Sparkle adds network requests and breaks the "0 network requests" claim, so ask the owner first. Impact med, effort M.
 - [ ] Per-app growth alert (issue #14, `docs/LEFT_OUT_OF_1.4.0_TODO.md`). Compare says Stats and iStat Menus have memory notifications and MemStats does not. Wait for user votes. Impact low for now, effort M, owner decides.
@@ -72,7 +72,7 @@ The app is free and MIT. The only money path is donations (`.github/FUNDING.yml`
 ## How to measure
 
 - Every Monday, or at least every 2 weeks: save GitHub traffic (only 14 days are kept), stars and release downloads in a table here. `gh api repos/sown-oss/MemStats/traffic/popular/referrers` and `.../releases`.
-- Tag every posted site link with `?utm_source=<channel>`. Cloudflare Web Analytics does not log query strings, so read channels by referrer. Posts that link to GitHub show up in GitHub referrers.
+- Read channels by referrer: Cloudflare Web Analytics does not log query strings, so `?utm_source=` measures nothing today. Posts that link to GitHub show up in GitHub referrers.
 - Homebrew tap: it has no public install counter for third-party taps (not verified). Use release download counts.
 - Search Console: impressions and clicks for `/compare` and the guide after 4 weeks.
 - GEO: once a month, ask the 5 questions above in ChatGPT, Perplexity and Google, and note whether MemStats is named and which source is cited. Baseline not taken yet.
@@ -82,4 +82,5 @@ The app is free and MIT. The only money path is donations (`.github/FUNDING.yml`
 
 - `homebrew/cask` once stars reach 225.
 - A second compare row set against Activity Monitor.
+- A docs site: not needed, the README and the guide are enough (owner, 2026-12-29).
 - Localized pages (the app has 8 languages, the site is English only). Only after English pages get impressions.

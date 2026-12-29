@@ -50,7 +50,7 @@ The site goes live on each push to `main`, so change these with the release, not
 - [x] `site/llms.txt`: "The build is not notarized yet..." (1.3.2)
 - [x] `docs/promo/unikorn/listing.md` step 3 (1.3.2)
 - [ ] The live Unikorn listing, if it is already posted: same step 3 change
-- [ ] Ask the owner: bring back Homebrew (own tap or `homebrew/cask`), dropped on 2026-10-04
+- [x] Bring back Homebrew (own tap `chungxon/homebrew-tap`, approved 2026-12-29), dropped on 2026-10-04
   because the app was not notarized
 
 ## Moving to the owner's own account later

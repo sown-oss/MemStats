@@ -30,6 +30,8 @@ release notes.
    List only user-visible changes (Added, Changed, Fixed). Do not copy the `Distribution` block
    from an older entry.
 3. Update `README.md` or the planning docs if the release changes requirements or installation.
+   Recheck Stats and iStat Menus in `site/compare.html`, then update its "Checked" line,
+   `dateModified` and `site/sitemap.xml`. The Homebrew cask updates itself once a day.
 4. Run the checks from the repository root:
 
    ```bash
