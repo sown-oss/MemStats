@@ -231,7 +231,8 @@ pre { margin: 0 0 14px; }
 pre.out { user-select: auto; }
 .cmd { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; padding: 8px 8px 8px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
 .cmd pre { flex: 1; min-width: 0; margin: 0; padding: 0; border: 0; }
-.cmd .copy { flex: none; display: grid; place-items: center; min-width: 36px; height: 36px; margin: 0; padding: 0 9px; }
+.cmd .copy { flex: none; display: grid; place-items: center; min-width: 36px; height: 36px; margin: 0; padding: 0 9px; background: transparent; border-color: transparent; }
+.cmd .copy:hover { background: var(--surface); border-color: var(--line); filter: none; }
 .copy svg { width: 18px; height: 18px; }
 .copy .i-done, .copy span, .copy[data-state="done"] .i-copy, .copy[data-state="failed"] .i-copy { display: none; }
 .copy[data-state="done"] .i-done, .copy[data-state="failed"] span { display: block; }
