@@ -98,7 +98,7 @@
           "name": "How much CPU and memory does it use?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Memory sampling is cheap. Each process update runs top, about 1.4 seconds of work, so the process interval is the setting that matters. While the popover is closed, RAM updates at most every 15 seconds and processes every 60. MemStats itself uses about 35 MB of memory with the popover closed, a bit more while it is open, and frees the popover's content when it closes."
+            "text": "Memory sampling is cheap. Each process update runs top, about 1.4 seconds of work, so the process interval is the setting that matters. While the popover is closed, RAM updates at most every 15 seconds and processes every 60. MemStats itself uses about 50 MB of memory after days of normal use, and a bit more while the popover is open."
           }
         },
         {
@@ -352,12 +352,12 @@ footer a.author { text-decoration: underline; text-underline-offset: 3px; text-d
   </header>
 
   <div class="facts" role="list">
-    <div class="fact" role="listitem"><b>~35 MB</b><span>memory*</span></div>
+    <div class="fact" role="listitem"><b>~50 MB</b><span>memory*</span></div>
     <div class="fact" role="listitem"><b>0.2%</b><span>CPU*</span></div>
     <div class="fact" role="listitem"><b>8</b><span>languages</span></div>
     <div class="fact" role="listitem"><b>0</b><span>network requests</span></div>
   </div>
-  <p class="fine">* MemStats 1.3.1 with the popover closed, averaged over 30 minutes on an M1 MacBook Pro with macOS 26.6. Memory as shown in Activity Monitor. Details are in the README.</p>
+  <p class="fine">* On an M1 MacBook Pro with macOS 26.6. Memory: 1.4.0 after 4 days of use, as shown in Activity Monitor. CPU: 1.3.1 over 30 minutes, popover closed. Details are in the README.</p>
 
   <section id="why">
     <h2>Why MemStats?</h2>
@@ -456,7 +456,7 @@ footer a.author { text-decoration: underline; text-underline-offset: 3px; text-d
     <details><summary>Does macOS ask before the first launch?</summary><p>Once. MemStats is notarized by Apple, so macOS only asks whether to open an app downloaded from the internet: click Open. Version 1.3.1 and earlier were not notarized and need Open Anyway in System Settings, Privacy and Security.</p></details>
     <details><summary>Why do the numbers differ from Activity Monitor?</summary><p>MemStats uses the same formula for Memory Used and the same pressure signal, but process memory comes from <code>top</code>, which reports in a different unit and accounts shared memory differently. Values are indicative. The gaps are documented in the repository.</p></details>
     <details><summary>Does it collect data or use the network?</summary><p>No. Sampling is local, and history is kept in memory only. "Check for Updates" and "Report a Bug" just open your browser.</p></details>
-    <details><summary>How much CPU and memory does it use?</summary><p>Memory sampling is cheap. Each process update runs <code>top</code>, about 1.4 seconds of work, so the process interval is the setting that matters. While the popover is closed, RAM updates at most every 15 seconds and processes every 60. MemStats itself uses about 35 MB of memory with the popover closed, a bit more while it is open, and frees the popover's content when it closes.</p></details>
+    <details><summary>How much CPU and memory does it use?</summary><p>Memory sampling is cheap. Each process update runs <code>top</code>, about 1.4 seconds of work, so the process interval is the setting that matters. While the popover is closed, RAM updates at most every 15 seconds and processes every 60. MemStats itself uses about 50 MB of memory after days of normal use, and a bit more while the popover is open.</p></details>
     <details><summary>Can I quit an app from MemStats?</summary><p>Yes. Right-click it in Top Apps or Top Processes and pick Quit or Force Quit. Only your own processes can be quit. Other users' processes and system processes such as WindowServer are shown with the reason instead, and MemStats never asks for an admin password.</p></details>
     <details><summary>Which languages are supported?</summary><p>English, German, Spanish, French, Japanese, Korean, Simplified Chinese and Vietnamese.</p></details>
     <details><summary>How do I update?</summary><p>There is no automatic update. Open Settings, click Check for Updates, then download the latest release and replace the app.</p></details>

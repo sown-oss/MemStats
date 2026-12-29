@@ -84,11 +84,11 @@ xcodebuild -project MemStats/MemStats.xcodeproj -scheme MemStats -destination 'p
 
 ## Resource Usage
 
-Measured on MemStats 1.3.1 (Release) on 2026-11-13: M1 MacBook Pro, 16 GB, macOS 26.6, memory every 3 s and processes every 5 s, popover closed, sampled once a minute for 30 minutes.
+Measured on an M1 MacBook Pro, 16 GB, macOS 26.6. Memory: MemStats 1.4.0 after 4 days of normal use (2026-12-29). CPU: MemStats 1.3.1 with the popover closed, memory every 3 s and processes every 5 s, for 30 minutes (2026-11-13).
 
 | Metric | Value | Notes |
 | --- | --- | --- |
-| Memory (footprint) | 35 MB, flat | The Memory column in Activity Monitor. A minimal SwiftUI + AppKit app usually sits at 30 to 60 MB |
+| Memory (footprint) | About 50 MB | The Memory column in Activity Monitor. 17 MB just after launch, before the popover is first opened |
 | % CPU | 0.16 average | CPU time divided by run time. Shorter intervals, mostly the top processes one, use more |
 
 Opening the popover builds its charts and lists, so memory rises while it is open and drops back when it closes. To check for leaks on your Mac, leave MemStats running with the popover closed and confirm `footprint MemStats` stays flat, then open and close the popover a few times and confirm it returns to the same level.

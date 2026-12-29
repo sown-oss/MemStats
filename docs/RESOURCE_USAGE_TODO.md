@@ -10,6 +10,9 @@ Seen on 2026-12-25, unreleased Release build (`dc9c1c2`), a few minutes only: `f
 
 Same 1.4.0 process after 3 days and 10 hours of normal use (2026-12-29): `footprint` 50 MB, peak 78 MB. A reading an hour and a half earlier was 49 MB. Whether the popover was open was not noted. That is below the 58 MB of the 2026-12-25 test, so no growth is shown yet, but it is above 35 MB.
 
+Same process after 4 days (2026-12-29): `footprint` 49 to 50 MB, peak still 78 MB. `heap` counts 25 MB of live objects, and `MALLOC_SMALL` holds about 34 MB, so part of it is free space the allocator keeps. CPU time 4:29 in 96 hours, sleep included.
+
 - [ ] Use 1.4.0 normally for a few days, and note `footprint MemStats` daily, plus before and after opening the popover 20 times.
 - [ ] If it grows: find what is kept (Instruments Allocations, or `heap` before and after).
-- [ ] If it settles above 35 MB: change the claim everywhere listed above and say how long it was measured.
+- [x] It settled above 35 MB: the site, README, `llms.txt` and Unikorn copy say about 50 MB since 2026-12-29. The promo video still shows ~35 MB.
+- [ ] Check again after 30 days: 1.3.1 only showed its growth (114 MB) after 40 days.

@@ -63,7 +63,7 @@ The backdrop and the menu bar run under the whole video. Its RAM item follows `r
 | `Apps` | 165 | Helpers roll up into apps, then the list turns into a treemap |
 | `Quit` | 180 | Right-click node, Force Quit, confirm at the row with Return; RAM drops to green |
 | `Settings` | 140 | History to heatmap, hide Top Apps, move Top Processes up |
-| `Light` | 120 | ~35 MB, 0.2% CPU, 8 languages, 0 network requests (the site's numbers) |
+| `Light` | 120 | ~35 MB, 0.2% CPU, 8 languages, 0 network requests (the site's numbers until 2026-12-29, now ~50 MB: change `Light.tsx` at the next render) |
 | `Outro` | 150 | Icon, name, line, requirements, memstats.chungxon.dev |
 
 - `src/timeline.ts`: scene lengths (`LEN`), their starts and the RAM of the menu bar.

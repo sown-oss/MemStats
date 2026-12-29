@@ -42,7 +42,7 @@ Chỉnh tần suất cập nhật, số dòng hiển thị, giao diện sáng ho
 Có 8 ngôn ngữ, gồm tiếng Việt.
 
 NHẸ VÀ RIÊNG TƯ
-Khoảng 35 MB RAM, CPU trung bình 0,16% (đo trên MacBook Pro M1, popover đóng).
+Khoảng 50 MB RAM sau nhiều ngày dùng, CPU trung bình 0,16% khi đóng popover (đo trên MacBook Pro M1).
 Không gửi dữ liệu ra ngoài, không cần tài khoản.
 
 AI NÊN DÙNG

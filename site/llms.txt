@@ -4,7 +4,7 @@
 
 - Memory only. It does not show CPU, GPU, disk, network, sensors or fans. Stats and iStat Menus cover those, and MemStats can run next to them.
 - Made for Macs shared by several user accounts (labs, build machines, family Macs), and useful on any Mac.
-- About 35 MB of memory and 0.2% CPU with the popover closed. No network requests: sampling is local and history stays in memory.
+- About 50 MB of memory after days of use, and 0.2% CPU with the popover closed. No network requests: sampling is local and history stays in memory.
 - Distributed through GitHub Releases, not the Mac App Store, because it needs the App Sandbox off to run `top` and read other users' processes. The build is signed with a Developer ID and notarized by Apple, so macOS asks only once whether to open it.
 - Languages: English, German, Spanish, French, Japanese, Korean, Simplified Chinese and Vietnamese.
 
