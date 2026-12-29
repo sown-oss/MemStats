@@ -8,6 +8,6 @@ Notes for later posts on the site (`site/guides/`). Started 2026-12-29. A new gu
 - [ ] Measure whether Reduce transparency lowers its memory. The guide says this is not measured.
 - [ ] After a restart, note its memory on day 1 and day 4 with the same windows, and add it to the guide.
 
-## Why is my Mac using so much RAM
+## Why is my Mac using so much RAM: done
 
-- [ ] The broad guide from `docs/GROWTH_TODO.md`: cached files, pressure against used memory, swap, which app or user. Link to the WindowServer page instead of repeating it.
+- [x] (2026-12-29) `site/guides/mac-using-so-much-ram.html`, listed on `/guides`. Links to the WindowServer and per-user guides.
