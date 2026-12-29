@@ -231,7 +231,11 @@ pre { margin: 0 0 14px; }
 pre.out { user-select: auto; }
 .cmd { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; padding: 8px 8px 8px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
 .cmd pre { flex: 1; min-width: 0; margin: 0; padding: 0; border: 0; }
-.cmd .copy { flex: none; min-width: 76px; margin: 0; }
+.cmd .copy { flex: none; display: grid; place-items: center; min-width: 36px; height: 36px; margin: 0; padding: 0 9px; }
+.copy svg { width: 18px; height: 18px; }
+.copy .i-done, .copy span, .copy[data-state="done"] .i-copy, .copy[data-state="failed"] .i-copy { display: none; }
+.copy[data-state="done"] .i-done, .copy[data-state="failed"] span { display: block; }
+.copy[data-state="done"] { color: var(--accent); }
 figure { margin: 20px 0; }
 figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
 figcaption { margin-top: 8px; text-align: center; font-size: 13.5px; color: var(--muted); }
@@ -276,7 +280,7 @@ figcaption { margin-top: 8px; text-align: center; font-size: 13.5px; color: var(
 
     <h2 id="terminal">2. Terminal: a total for each user</h2>
     <p>Paste this into Terminal. It needs no admin password and changes nothing.</p>
-    <div class="cmd"><pre id="cmd-ps">ps -axo user=,rss= | awk '{m[$1]+=$2} END {for (u in m) printf "%8.2f GB  %s\n", m[u]/1048576, u}' | sort -rn | head -5</pre><button class="copy" type="button" data-copy="cmd-ps" aria-live="polite">Copy</button></div>
+    <div class="cmd"><pre id="cmd-ps">ps -axo user=,rss= | awk '{m[$1]+=$2} END {for (u in m) printf "%8.2f GB  %s\n", m[u]/1048576, u}' | sort -rn | head -5</pre><button class="copy" type="button" data-copy="cmd-ps" aria-label="Copy command" title="Copy command"><svg class="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Press Cmd+C</span></button></div>
     <p>The output looks like this (example names and numbers):</p>
     <pre class="out">    7.43 GB  alice
     2.10 GB  bob
@@ -330,14 +334,19 @@ document.querySelectorAll('.copy').forEach(function (btn) {
   var timer;
   btn.addEventListener('click', function () {
     var el = document.getElementById(btn.dataset.copy);
-    var show = function (text) {
-      btn.textContent = text;
-      clearTimeout(timer);
-      timer = setTimeout(function () { btn.textContent = 'Copy'; }, 1800);
+    var show = function (state, label) {
+      btn.dataset.state = state;
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
     };
-    var fail = function () { window.getSelection().selectAllChildren(el); show('Press Cmd+C'); };
+    var done = function (state, label) {
+      show(state, label);
+      clearTimeout(timer);
+      timer = setTimeout(function () { show('', 'Copy command'); }, 1800);
+    };
+    var fail = function () { window.getSelection().selectAllChildren(el); done('failed', 'Press Cmd+C'); };
     if (!navigator.clipboard) { fail(); return; }
-    navigator.clipboard.writeText(el.textContent).then(function () { show('Copied'); }, fail);
+    navigator.clipboard.writeText(el.textContent).then(function () { done('done', 'Copied'); }, fail);
   });
 });
 </script>
