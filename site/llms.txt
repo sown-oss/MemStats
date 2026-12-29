@@ -13,6 +13,7 @@
 - [Home](https://memstats.chungxon.dev/): features, comparison with Stats, iStat Menus and Menu Stats, install steps and FAQ
 - [Compare](https://memstats.chungxon.dev/compare): Stats, iStat Menus and MemStats side by side, and why the numbers differ from Activity Monitor
 - [Guides](https://memstats.chungxon.dev/guides): all guides about memory on a Mac
+- [Why a Mac uses so much RAM](https://memstats.chungxon.dev/guides/mac-using-so-much-ram): when it is normal, what the Activity Monitor numbers mean, how to find the cause, and why a memory cleaner rarely helps
 - [RAM by user on a Mac](https://memstats.chungxon.dev/guides/mac-memory-by-user): Activity Monitor steps, a Terminal command that totals RAM per user, and what to do next
 - [WindowServer memory on a Mac](https://memstats.chungxon.dev/guides/windowserver-memory): what it does, how much is normal, why `ps` and `top` disagree, and what to do instead of force quitting it
 - [Privacy](https://memstats.chungxon.dev/privacy): no data collected, no network use

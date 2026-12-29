@@ -21,4 +21,10 @@ cwebp -q 85 docs/promo/site-shots/activity-monitor-windowserver.png -o site/asse
 
 To take it again, type `WindowServer` in the search field, note the window id and run `screencapture -x -o -l <id> out.png`. A second copy of Activity Monitor opens with an empty list, so use the one that is already open.
 
+`activity-monitor-edge.webp` (the "so much RAM" guide) was taken the same way on 2026-12-29, searched for `Microsoft Edge`:
+
+```sh
+cwebp -q 85 docs/promo/site-shots/activity-monitor-edge.png -o site/assets/activity-monitor-edge.webp
+```
+
 If an image changes size, update its `width` and `height` in `site/`.
