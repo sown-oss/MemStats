@@ -46,7 +46,7 @@ What already works: title and description, canonical, sitemap, real 404, `Softwa
 
 - [x] (Done 2026-12-29, without `macos-menubar`) GitHub description: "Free macOS menu bar RAM monitor: memory per user and per app, pressure and swap". The old text had no "RAM". Add topics `ram-monitor`, `memory-monitor`, `system-monitor`, `menubar`, `macos-menubar`. Impact med, effort S, owner.
 - [ ] Ask for likes on AlternativeTo and a first review on Product Hunt from real users. Both have almost none. Never write them ourselves. Impact low, effort S, owner.
-- [ ] PR to one more list: `iCHAIT/awesome-macOS` (no MemStats entry or PR on 2026-12-29). Read each `CONTRIBUTING.md` first. Impact low to med, effort S, dev drafts, owner approves.
+- [ ] Blocked: PR to `iCHAIT/awesome-macOS`. Since late October 2026 only its collaborators can open PRs (checked 2026-12-29). The entry is ready on branch `add-memstats` of the fork `chungxon/awesome-macOS`; open the PR if they allow it again. Read each `CONTRIBUTING.md` first. Impact low to med, effort S, dev drafts, owner approves.
 - [ ] MacUpdate listing (current state not checked). Impact low, effort S, owner.
 - [ ] Vietnamese communities (`docs/PROMO_TODO.md:51`). J2TEAM Launch is one more place to check. Impact med, effort S, owner.
 - [ ] Mac App Store: not possible with the current design (sandbox off, `docs/archived/PLAN_RELEASE.md`). No action. Setapp not researched.
