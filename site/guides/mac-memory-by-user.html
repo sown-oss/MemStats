@@ -279,7 +279,7 @@ figcaption { margin-top: 8px; text-align: center; font-size: 13.5px; color: var(
     2.10 GB  bob
     1.52 GB  root
     0.31 GB  _windowserver</pre>
-    <p>Accounts such as <code>root</code> and names starting with <code>_</code> belong to macOS.</p>
+    <p>Accounts such as <code>root</code> and names starting with <code>_</code> belong to macOS. The last one draws the screen: see <a href="/guides/windowserver-memory">why WindowServer uses so much memory</a>.</p>
     <p><strong>Treat the totals as approximate.</strong> <code>ps</code> reports resident memory. Memory shared between processes is counted more than once, and compressed or swapped memory is left out. It is good for ranking users, not for matching Activity Monitor.</p>
 
     <h2>3. The menu bar: MemStats</h2>

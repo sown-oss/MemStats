@@ -14,6 +14,7 @@
 - [Compare](https://memstats.chungxon.dev/compare): Stats, iStat Menus and MemStats side by side, and why the numbers differ from Activity Monitor
 - [Guides](https://memstats.chungxon.dev/guides): all guides about memory on a Mac
 - [RAM by user on a Mac](https://memstats.chungxon.dev/guides/mac-memory-by-user): Activity Monitor steps, a Terminal command that totals RAM per user, and what to do next
+- [WindowServer memory on a Mac](https://memstats.chungxon.dev/guides/windowserver-memory): what it does, how much is normal, why `ps` and `top` disagree, and what to do instead of force quitting it
 - [Privacy](https://memstats.chungxon.dev/privacy): no data collected, no network use
 - [Terms](https://memstats.chungxon.dev/terms)
 

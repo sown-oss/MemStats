@@ -13,4 +13,12 @@ rm MemStats/MemStatsTests/SiteShotsTests.swift
 bash docs/promo/site-shots/shots.sh   # needs cwebp
 ```
 
+`activity-monitor-windowserver.webp` (WindowServer guide) is a real capture of Activity Monitor, 2026-12-29, Memory tab, searched for `WindowServer`. The PNG is next to this file:
+
+```sh
+cwebp -q 85 docs/promo/site-shots/activity-monitor-windowserver.png -o site/assets/activity-monitor-windowserver.webp
+```
+
+To take it again, type `WindowServer` in the search field, note the window id and run `screencapture -x -o -l <id> out.png`. A second copy of Activity Monitor opens with an empty list, so use the one that is already open.
+
 If an image changes size, update its `width` and `height` in `site/`.
