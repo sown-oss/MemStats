@@ -1,12 +1,23 @@
 # MemStats
 
-A lightweight macOS menu bar app that shows which users, apps and processes are using your RAM, plus memory pressure, swap and a short history, all in one popover.
+Free, open source RAM monitor for the macOS menu bar. See which user, app or process is using your memory, plus memory pressure, swap and a short history, all in one popover.
 
-Website: [memstats.chungxon.dev](https://memstats.chungxon.dev/)
+[Download](https://github.com/sown-oss/MemStats/releases/latest) | [Website](https://memstats.chungxon.dev/) | [Compare](https://memstats.chungxon.dev/compare)
 
 ## Demo
 
 ![MemStats menu bar app showing memory usage, history and top users](assets/output.gif)
+
+## MemStats, Stats or iStat Menus
+
+| | MemStats | Stats | iStat Menus |
+| --- | --- | --- | --- |
+| Price | Free, open source | Free, open source | Paid |
+| RAM split by user | Yes | No | Not listed |
+| Memory notifications | No | Yes | Yes |
+| CPU, disk, network, sensors | No | Yes | Yes |
+
+Pick MemStats if you only care about RAM, or share a Mac. [Full comparison](https://memstats.chungxon.dev/compare).
 
 ## Requirements
 
@@ -14,6 +25,14 @@ Website: [memstats.chungxon.dev](https://memstats.chungxon.dev/)
 * Apple Silicon or Intel Mac
 
 ## Install
+
+With [Homebrew](https://brew.sh):
+
+```bash
+brew install --cask chungxon/tap/memstats
+```
+
+Or by hand:
 
 1. Download `MemStats-<version>.zip` from [GitHub Releases](https://github.com/sown-oss/MemStats/releases).
 2. Unzip it and drag `MemStats.app` into `/Applications`.
@@ -57,7 +76,9 @@ Short intervals use more CPU, mostly the top processes interval, since each upda
 
 ## Update
 
-There is no automatic update. Open Settings and click "Check for Updates…" to open the latest release on [GitHub Releases](https://github.com/sown-oss/MemStats/releases), compare it with the version shown in Settings, then download and replace the app.
+With Homebrew: `brew upgrade --cask memstats`, then open MemStats again.
+
+There is no automatic update. Without Homebrew, open Settings and click "Check for Updates…" to open the latest release on [GitHub Releases](https://github.com/sown-oss/MemStats/releases), compare it with the version shown in Settings, then download and replace the app.
 
 ## Report a Bug
 
@@ -92,6 +113,10 @@ Measured on an M1 MacBook Pro, 16 GB, macOS 26.6. Memory: MemStats 1.4.0 after 4
 | % CPU | 0.16 average | CPU time divided by run time. Shorter intervals, mostly the top processes one, use more |
 
 Opening the popover builds its charts and lists, so memory rises while it is open and drops back when it closes. To check for leaks on your Mac, leave MemStats running with the popover closed and confirm `footprint MemStats` stays flat, then open and close the popover a few times and confirm it returns to the same level.
+
+## Support
+
+MemStats is free. If it helps you, star the repo or [support the work](https://chungxon.dev/#support).
 
 ## License
 
